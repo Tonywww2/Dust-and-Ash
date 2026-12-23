@@ -5,11 +5,11 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "A reactor requires one $(item)Fission Reactor Controller$(), a casing frame, at least one $(item)Fission Reactor Fuel Cell$(), one $(item)Fission Reactor Interface$(), valid wall blocks and, where needed, $(item)Fission Reactor Cooling Cells$().$(br2)Valid wall blocks belong to $(item)#dustandash:fission_reactor_wall$(); Gray Stained Glass is one example."
+      "text": "A reactor requires one $(item)Fission Reactor Controller$(), a casing frame, at least one $(item)Fission Reactor Fuel Cell$(), one $(item)Fission Reactor Interface$(), valid wall blocks and, where needed, $(item)Fission Reactor Cooling Cells$().$(br2)Valid wall blocks belong to $(item)#dustandash:fission_reactor_wall$()."
     },
     {
       "type": "patchouli:text",
-      "text": "Build a square casing frame with equal odd length and width; height may differ. Place Fuel Cells and Cooling Cells inside, then close every wall with valid reactor wall blocks.$(br2)The Controller belongs at the center of the top face. Place the Interface at the center of any side wall."
+      "text": "Build a square casing frame with equal odd length and width; height may differ. Place Fuel Cells and Cooling Cells inside, then close every wall with Gray Stained Glass, Gray Concrete or storage blocks such as Blocks of Iron. They may be mixed.$(br2)The Controller belongs at the center of the top face. Place the Interface at the center of any side wall."
     },
     {
       "type": "patchouli:text",

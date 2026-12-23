@@ -1,72 +1,105 @@
-# 多版本构建与平台层
+# 多版本构建
 
-项目使用 Stonecutter 维护同一套业务源码，分别生成以下两个目标：
+项目用 Stonecutter 维护一套源码，生成四个目标。代码怎样分层、版本差异写在哪里，见 [代码结构](ARCHITECTURE.md)。
 
-| 目标 | 构建后端 | 编译／运行 Java |
-| --- | --- | --- |
-| `1.20.1-forge` | Architectury Loom | 17 |
-| `1.21.1-neoforge` | ModStitch + ModDevGradle，NeoForge **21.1.233** | 21 |
+| 目标 | 构建后端 | Java | 加载器 | GeckoLib | Curios | JEI | Patchouli |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `1.20.1-forge` | Architectury Loom | 17 | Forge 47.3.22 | 4.4.4 | 5.14.1 | 15.20.0.105 | 84 |
+| `1.21.1-neoforge` | ModStitch + ModDevGradle | 21 | NeoForge 21.1.233 | 4.9.2 | 9.5.1 | 19.25.0.322 | 92 |
+| `26.1.2-neoforge` | ModStitch + ModDevGradle | 25 | NeoForge 26.1.2.130 | 5.5.3 | 15.0.1 | 29.54.0.123 | 94（测试版） |
+| `26.4.1-neoforge` | ModStitch + ModDevGradle | 25 | NeoForge 26.4.1.5-beta | 5.6 | 18.0.0-beta.2 | 32.5.0.18（测试版） | 没有 |
 
-Gradle 守护进程使用 Java 25，配置位于 `gradle/gradle-daemon-jvm.properties`。这与各目标的 Java toolchain 独立；首次构建可能下载对应 JDK 和 Minecraft 开发依赖。
+版本号集中在 `versions/<目标>/gradle.properties`。Gradle 自身使用 Java 25（`gradle/gradle-daemon-jvm.properties`），与各目标编译和运行用的 Java 无关；首次构建会下载缺少的 JDK 和 Minecraft 开发依赖。
 
-## 构建
+26.4.1 的 NeoForge、Curios 和 JEI 目前只有测试版，它们更新时可能需要跟着修改代码。Patchouli 没有 26.4.1 的版本，所以这个目标没有指南书；书的合成配方带有“已安装 Patchouli”的条件，不会报错。
 
-在项目根目录执行：
-
-```powershell
-.\gradlew.bat :1.20.1-forge:build :1.21.1-neoforge:build
-.\gradlew.bat :1.21.1-neoforge:runClient
-.\gradlew.bat :1.21.1-neoforge:runServer
-```
-
-发行包位于各自的 `versions/<目标>/build/libs/`。Forge 保持原有 `run/` 目录，NeoForge 默认使用 `run/neoforge/`。可通过 `'-Pdustandash.runDir=相对项目根目录的路径'` 指定独立运行目录。
-
-CurseForge 项目 `972493` 的双版本发布入口为 `scripts/publish.ps1`，演练入口为 `scripts/dryrun.ps1`；配置与命令见 [发布说明](PUBLISHING.md)。
-
-NeoForge 对应依赖版本为 GeckoLib 4.9.2、Curios 9.5.1+1.21.1、JEI 19.25.0.322、Patchouli 1.21.1-92-NEOFORGE，集中配置在目标的 `gradle.properties`。
-
-## 源码结构
-
-`com.tonywww.dustandash.platform` 是版本和加载器差异的唯一 Java 边界。该包统一封装注册、配置、事件、网络、库存与能量能力、物品数据、配方 Codec、方块实体生命周期，以及 GUI 和渲染 API。条件注释全部放在此包中。
-
-业务目录继续承担原有职责：
-
-- `registry`：物品、方块、实体、菜单、粒子和配方注册声明，使用平台注册接口。
-- `block/custom` 与 `block/entity`：机器交互、加工流程与反应堆逻辑。
-- `item`：物品行为；需要 GeckoLib 版本适配的两个武器保留公开入口类，并委托平台基类。
-- `data/recipes`：四类机器配方模型和校验，通过平台层适配 Container／RecipeInput、RecipeHolder 和序列化。
-- `menu`、`screen`、`client`：菜单数据、界面布局、提示与渲染；加载器注册入口集中在平台层。
-- `platform/datagen`：Forge 数据生成器。
-
-新增跨版本 API 时，先在平台包提供稳定接口，再让业务类调用；避免向业务类加入加载器导入和条件注释。Forge 是当前 Stonecutter 活跃源码版本，NeoForge 生成代码位于其 `build/generated/stonecutter/`，不要直接修改生成代码。
-
-## 数据资源
-
-Forge 数据生成结果 `src/generated/resources` 是统一来源，仍可用 `:1.20.1-forge:runData` 更新。NeoForge `processResources` 对打包副本执行以下转换，不改写来源：
-
-- 1.21.1 的单数数据目录、`pack_format=34` 和原版物品 ID 改名。
-- 公共标签从 `forge` 迁到 `c`，并映射 cobblestones／gravels。
-- 原版配方结果的 `item` 字段迁到 `id`，条件配方迁到 `neoforge:conditions`。
-- NBT 物品条件迁到组件；中子条件通过 `PlatformNbtIngredient` 保持部分 NBT 匹配。
-- Patchouli 书籍配方使用 `patchouli:book` 组件。
-
-`placeholder` 的原配方产出 2 个、物品默认不可堆叠。NeoForge 对该配方结果附加 `minecraft:max_stack_size=2`，保留产出数量并满足新版本的结果校验。
-
-新增旧版 NBT 条件时，需要在构建脚本中显式补充组件映射；不支持的格式会在构建阶段报错。
-
-## 自动服务器检查
-
-`platform/PortSmokeChecks.java` 默认从编译和发行包排除。添加 `'-Pdustandash.smokeChecks'` 后，它在服务器启动时检查四类共 123 条机器配方及网络往返、物品数据与大整数计数、中子条件、不可损坏组件、9 类机器能力和库存存档恢复、反应堆能量能力，然后自动保存并停止服务器。
-
-机器附件检查覆盖四档离心加速器的六面邻接、最高档生效、实际加工时长和最短时长；回收器的四向背面连接、全部碎屑类型、默认开启、非碎屑与输入输出保护、满库存、六面存取、开关及库存存档、菜单按钮数据同步与范围校验、原版按钮网络包往返、距离与断开校验、拆除后的完整库存掉落。掉落实体断言在出生区域的已跟踪区块中执行。
-
-在独立目录准备 `eula.txt` 与 `server.properties` 后执行：
+## 构建与运行
 
 ```powershell
-.\gradlew.bat :1.20.1-forge:runServer '-Pdustandash.runDir=build/smoke/forge' '-Pdustandash.smokeChecks'
-.\gradlew.bat :1.21.1-neoforge:runServer '-Pdustandash.runDir=build/smoke/neoforge' '-Pdustandash.smokeChecks'
+# 一次构建全部目标
+.\gradlew.bat buildAllVersions
+
+# 单个目标
+.\gradlew.bat :26.4.1-neoforge:build
+.\gradlew.bat :26.4.1-neoforge:runClient
+.\gradlew.bat :26.4.1-neoforge:runServer
 ```
 
-运行目录中的 `port-smoke-result.txt` 必须为 `PASS`，日志必须出现 `PORT_SMOKE_PASS`，并检查资源解析错误；不能仅凭 Gradle 返回成功判断运行验证通过。最终发行构建不要带 `dustandash.smokeChecks` 参数。
+发行包在 `versions/<目标>/build/libs/`。
 
-服务器检查不覆盖客户端画面、实际玩家联机和第三方模组组合；发布前仍需对机器 GUI、GeckoLib 武器动画、Curios 效果、HUD 与网络交互进行实机检查。
+各目标的运行目录互相独立，因为旧版本打不开新版本的存档：Forge 用 `run/`，1.21.1 用 `run/neoforge/`，之后的版本用 `run/neoforge-<版本>/`。可以用 `'-Pdustandash.runDir=相对项目根目录的路径'` 另行指定。
+
+发布见 [发布说明](PUBLISHING.md)。
+
+## 源码与版本
+
+`1.20.1-forge` 是 Stonecutter 的活动版本，源码里直接可见的就是它的代码；其他版本的代码写在条件注释里，并且只写在 `platform` 包中。各目标编译的源码由 Stonecutter 生成到 `versions/<目标>/build/generated/stonecutter/`，不要修改那里的文件。
+
+条件的写法：`forge`、`neoforge` 判断加载器，`>=26.1`、`<26.1`、`>=26.4` 判断版本。
+
+## 资源
+
+资源只有一份，采用 Forge 1.20.1 的格式：手写的在 `src/main/resources`，生成的在 `src/generated/resources`。生成的文件由 `:1.20.1-forge:runData` 更新，数据生成只在这个目标存在。
+
+构建 NeoForge 目标时，`gradle/neoforge-resources.gradle.kts` 转换打包用的副本，不改动来源：
+
+- 数据目录改为单数，`pack.mcmeta` 换成对应版本的格式号。
+- 公共标签从 `forge` 改到 `c`，其中 `cobblestone`、`glass`、`gravel`、`obsidian`、`sand`、`stone` 换成新的复数名称。
+- 改名的原版物品：`grass`、`scute`，26.1 起还有 `chain`。
+- 配方结果的 `item` 改为 `id`，切石机配方的数量移进结果；条件配方改为 `neoforge:conditions`。
+- 进度图标的 `item` 改为 `id`，附带的 NBT 改为组件。
+- 要求物品 NBT 的原料改为组件原料；中子数量这种只看一部分数据的原料改为本模组的 `dustandash:custom_data`。
+- 指南书的合成配方改为普通无序配方，并加上“已安装 Patchouli”的条件。
+
+从 26.1 起另外：
+
+- 原料改用简写，例如 `"#c:ingots"`。
+- 每个物品生成一个 `items/<名称>.json`，每套盔甲生成一个 `equipment/<名称>.json`。
+- GeckoLib 的模型和动画移到 `geckolib/`。
+- 进度背景改用不带 `textures/` 和 `.png` 的写法。
+- 检查模型：面的 UV 超出贴图（0 到 16）时构建报错，因为新版本不载入这样的模型。
+
+新增带 NBT 的配方时，如果转换脚本不认识这种 NBT，构建会报错，需要在脚本的 `components` 里补上对应的组件。
+
+`placeholder` 的配方一次产出 2 个，而物品本身不可堆叠。NeoForge 会拒绝这样的结果，所以脚本给它加上 `minecraft:max_stack_size=2`。
+
+## 游戏内测试
+
+测试在真正的服务器里运行，写在 `dev/gametest`，四个目标使用同一套：
+
+```powershell
+.\gradlew.bat :1.20.1-forge:runGameTestServer
+.\gradlew.bat :1.21.1-neoforge:runGameTestServer
+.\gradlew.bat :26.1.2-neoforge:runGameTestServer
+.\gradlew.bat :26.4.1-neoforge:runGameTestServer
+```
+
+服务器在 `run/gametest/<目标>/` 里建立空白世界，跑完自动退出，有测试失败时 Gradle 任务也失败。它取代了以前的 `-Pdustandash.smokeChecks`，不需要准备 `eula.txt`，也不会留在发行包里。
+
+| 测试 | 检查的内容 |
+| --- | --- |
+| `recipe/*` | 四种机器共 123 个配方全部载入，经网络往返后不变，展示的物品确实能用；工作台配方能用展示的物品合成 |
+| `item/*` | 武器计数、中子数量、不可破坏 |
+| `equipment/*` | 连续命中、附魔、饰品属性、纳米机器能改造什么 |
+| `machine/*` | 各机器的库存经存档恢复后不变；聚合方块自动收集什么 |
+| `centrifuge/*` | 四档加速器的六面邻接、取最高档、实际加工时长；存档后接着加工，加工途中拆除时掉落原料 |
+| `recycler/*` | 回收器的连接方向、收集范围、满库存、六面存取、按钮、存档、掉落 |
+| `reactor/*` | 最小反应堆的结构判定、可用的墙体、燃料与冷却剂槽位、中子槽、运行、能量接口 |
+
+改动代码后还应运行架构测试：`.\gradlew.bat :1.20.1-forge:test`。
+
+测试不覆盖画面。发布前仍需在客户端里检查机器界面、GeckoLib 武器、盔甲和饰品的外观、HUD、JEI 和指南书，并实际联机。
+
+## 各版本的差别
+
+- 26.4.1 没有指南书。
+- 从 1.21.1 起，物品能接受哪些附魔由标签决定，盔甲也因此可以加锻造纹饰。
+- 从 26.1 起，GeckoLib 绘制的两把武器（疾风大太刀、鲜血君王）在物品栏里的图标超出格子的部分会被裁掉。
+- 26.4.1 的加载器把 `common` 类配置改名为 `local`；本模组仍使用 `dustandash-common.toml`，各版本的配置文件名称一致。
+
+## 新增一个版本
+
+1. 在 `settings.gradle.kts` 里加上目标，在 `versions/<目标>/gradle.properties` 里填写依赖版本、版本范围和资源格式号（`vers.packFormat`，26.1 起写成 `资源..数据`）。没有 Patchouli 时把 `deps.patchouli` 留空。
+2. 运行 `:<目标>:compileJava`，在 `platform` 里补上缺少的分支。
+3. 运行 `:<目标>:runGameTestServer`，再启动客户端检查画面。
+4. 更新本文件、[发布说明](PUBLISHING.md) 和 `CHANGELOG.md`。

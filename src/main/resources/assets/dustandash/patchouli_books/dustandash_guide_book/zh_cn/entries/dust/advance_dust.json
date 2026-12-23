@@ -10,9 +10,7 @@
     {
       "type": "patchouli:spotlight",
       "title" : "进阶尘",
-      "item": {
-        "tag": "dustandash:lv3_dust"
-      },
+      "item": "tag:dustandash:lv3_dust",
       "text": "进阶尘用于更具体的加工与合成。名称说明其配方分支，不会替代五种基础尘。"
     }
 

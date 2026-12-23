@@ -17,7 +17,7 @@ if ($ProjectId) {
 $selectedJava = Select-PublishJava $context $JavaHome
 Assert-PublishConfiguration $context -DryRun
 Write-Host "JDK 25: $selectedJava" -ForegroundColor Green
-Write-Host "Gradle daemon: Java 25; Minecraft toolchains: 17 / 21."
+Write-Host "Gradle daemon: Java 25; Minecraft toolchains: 17 / 21 / 25."
 if ($context.TokenConfigured) { Write-Host 'CurseForge token: configured (value hidden).' -ForegroundColor Green }
 else { Write-Host 'CurseForge token: missing. Set CURSEFORGE_TOKEN or user-level curseforge.token.' -ForegroundColor Yellow }
 if ($context.ProjectId) { Write-Host "CurseForge project ID: $($context.ProjectId)" }

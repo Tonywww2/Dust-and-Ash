@@ -15,9 +15,6 @@ tasks.register("validateCurseForgePublish") {
     group = "publishing"
     description = "Checks release configuration without uploading."
     doLast {
-        check(!providers.gradleProperty("dustandash.smokeChecks").isPresent) {
-            "Smoke-check builds cannot be published. Use the default build."
-        }
         val dryRun = providers.gradleProperty("publish.dryRun").map { it.toBooleanStrict() }.getOrElse(false)
         val id = providers.gradleProperty("curseforge.projectId").getOrElse("").trim()
         check(id.matches(Regex("[1-9][0-9]*"))) { "Set a numeric curseforge.projectId in gradle.properties." }

@@ -1,0 +1,74 @@
+# The layers and modules of Dust and Ash, read by ArchitectureTest. docs/ARCHITECTURE.md explains them.
+#
+#   layer <id> <open|closed> <description>   starts a layer; layers are listed from the bottom up
+#   <module> <pattern> [<pattern>...]         a module of that layer and the packages it is made of
+#
+# A pattern is a package (its own classes only), a package followed by ".." (with all its subpackages), <root> (the classes of
+# com.tonywww.dustandash itself) or a class (last segment in upper case), which then belongs to this module whatever its
+# package. The longest matching pattern decides. A package without a module fails the test, so a new package has to be placed
+# here first. A platform subpackage with the name of a business package is the other half of that module: platform.machine goes
+# with core.machine.
+#
+# R1  A class may use its own module and every module in a lower layer. In an open layer the modules may also use each other, in
+#     a closed layer they may not. Nothing uses a higher layer.
+# R2  The module "entry" starts the mod; only the outer layer may use it.
+# R3  Classes in a package with a "client" segment are used only by client packages, by packages declared client-only below, or
+#     inside "if (Platform.isPhysicalClient())".
+# R4  Stonecutter conditions and names of single loaders or versions occur only in the package platform.
+# R5  Packages with a "data" segment are data generation. Only data generation and the classes declared data-wiring use them.
+
+layer 0 open foundation
+  platform              platform
+  platform.item         platform.item
+  platform.player       platform.player
+  platform.entity       platform.entity
+  platform.level        platform.level
+  platform.data         platform.data
+  platform.network      platform.network
+  platform.datagen      platform.datagen
+  platform.client       platform.client..
+  core                  core
+  core.text             core.text
+
+layer 1 open tools for content
+  registry              core.registry
+  datagen               core.datagen
+  tooltips              core.text.client
+
+layer 2 open recipes of machines
+  recipe                core.recipe.. platform.recipe
+
+layer 3 open machines
+  machine               core.machine.. platform.machine
+
+layer 4 open menus
+  gui                   core.gui.. platform.gui
+# Starts the framework, so it sits on top of it.
+  core.catalogue        core.Core
+
+# Materials are the base that every other content module may use.
+layer 5a open materials
+  content.material      content.material..
+
+# Each of them stands on its own and may not use another one.
+layer 5b closed content modules
+  content.world         content.world..
+  content.machine       content.machine..
+  content.reactor       content.reactor..
+  content.equipment     content.equipment.. platform.equipment..
+
+# The recipes name the items of all modules; the catalogue (content.Content) starts all modules.
+layer 5c open recipes and catalogue
+  content.recipes       content.recipes..
+  content.catalogue     content content.data
+
+layer 6 open outer
+  compat                compat.. platform.compat..
+  dev                   dev.. platform.dev..
+  entry                 <root> platform.ModEntrypoint
+
+# The data run of the development environment starts the generators.
+data-wiring dev.DataRun
+# JEI's plugin and the views it shows exist only on the client.
+client-only platform.compat.jei compat.jei
+not-data platform.data

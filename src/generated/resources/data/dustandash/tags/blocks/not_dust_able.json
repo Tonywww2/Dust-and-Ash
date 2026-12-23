@@ -1,6 +1,5 @@
 {
   "values": [
-    "minecraft:gray_stained_glass",
-    "minecraft:gray_concrete"
+    "#forge:storage_blocks"
   ]
 }

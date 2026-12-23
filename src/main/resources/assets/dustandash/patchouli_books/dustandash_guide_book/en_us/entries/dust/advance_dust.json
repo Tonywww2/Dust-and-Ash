@@ -10,9 +10,7 @@
     {
       "type": "patchouli:spotlight",
       "title" : "Advanced Dusts",
-      "item": {
-        "tag": "dustandash:lv3_dust"
-      },
+      "item": "tag:dustandash:lv3_dust",
       "text": "These Dusts are used where a recipe requires a particular transformation rather than a basic element."
     }
 

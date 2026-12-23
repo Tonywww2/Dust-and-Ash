@@ -42,10 +42,19 @@ java {
 loom {
     silentMojangMappingsLicense()
     runConfigs.named("server") { programArgs("--nogui") }
+    // Runs the game tests in an empty world of its own and stops; the exit code is the number of failed tests.
+    runConfigs.register("gameTestServer") {
+        environment("gameTestServer")
+        forgeTemplate("gameTestServer")
+        property("forge.enabledGameTestNamespaces", modId)
+        runDir(project.relativePath(rootProject.file("run/gametest/${project.name}")))
+    }
     if (stonecutter.current.isActive) {
         runConfigs.all {
             ideConfigGenerated(true)
-            runDir(project.relativePath(rootProject.file(providers.gradleProperty("dustandash.runDir").getOrElse("run"))))
+            if (name != "gameTestServer") {
+                runDir(project.relativePath(rootProject.file(providers.gradleProperty("dustandash.runDir").getOrElse("run"))))
+            }
         }
         runConfigs.register("data") {
             data()
@@ -64,7 +73,6 @@ loom {
 sourceSets {
     main {
         resources.srcDir(rootProject.file("src/generated/resources"))
-        if (!providers.gradleProperty("dustandash.smokeChecks").isPresent) java.exclude("**/PortSmokeChecks.java")
     }
 }
 
@@ -112,6 +120,17 @@ dependencies {
     "modRuntimeOnly"("vazkii.patchouli:Patchouli:$minecraftVersion-$patchouliVersion")
 
     "modImplementation"("top.theillusivec4.curios:curios-forge:$curiosVersion")
+
+    testImplementation(platform("org.junit:junit-bom:5.11.4"))
+    testImplementation("org.junit.jupiter:junit-jupiter")
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+}
+
+// The architecture test (docs/ARCHITECTURE.md) reads the shared sources.
+tasks.test {
+    useJUnitPlatform()
+    inputs.dir(rootProject.file("src/main/java"))
+    inputs.dir(rootProject.file("src/test"))
 }
 
 tasks.configureEach {
@@ -151,7 +170,13 @@ tasks.named<ProcessResources>("processResources") {
         expand(replaceProperties + mapOf("project" to project))
     }
     exclude("META-INF/neoforge.mods.toml")
+    exclude(".cache/**")
 }
+
+// The jar leaves out what only the development environment needs: the data run and the game tests.
+val developmentClasses = listOf("dev/**", "platform/dev/**", "platform/datagen/**", "core/datagen/**", "content/**/data/**")
+    .map { "com/tonywww/dustandash/$it" }
+tasks.named<Jar>("jar") { exclude(developmentClasses) }
 
 tasks.withType<Jar>().configureEach {
     manifest {
@@ -215,8 +240,8 @@ tasks.matching { it.name == "publishCurseforge" }.configureEach {
     doFirst {
         ZipFile(releaseJar.get().asFile).use { jar ->
             check(jar.getEntry("META-INF/mods.toml") != null) { "Missing Forge mod metadata." }
-            check(jar.entries().asSequence().none { it.name.contains("PortSmokeChecks") }) {
-                "Smoke-check classes cannot be published. Rebuild without -Pdustandash.smokeChecks."
+            check(jar.entries().asSequence().none { it.name.startsWith("com/tonywww/dustandash/dev/") }) {
+                "The jar contains classes of the development environment."
             }
         }
     }

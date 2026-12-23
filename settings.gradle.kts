@@ -24,7 +24,11 @@ stonecutter {
     centralScript = "build.gradle.kts"
     create(rootProject) {
         versions("1.20.1-forge" to "1.20.1")
-        versions("1.21.1-neoforge" to "1.21.1").buildscript("build-neoforge.gradle.kts")
+        versions(
+            "1.21.1-neoforge" to "1.21.1",
+            "26.1.2-neoforge" to "26.1.2",
+            "26.4.1-neoforge" to "26.4.1",
+        ).buildscript("build-neoforge.gradle.kts")
         vcsVersion = "1.20.1-forge"
     }
 }

@@ -22,7 +22,7 @@ side="BOTH"
 [[dependencies.${mod_id}]]
 modId="geckolib"
 type="required"
-versionRange="[4.9.2,)"
+versionRange="${geckolib_version_range}"
 ordering="AFTER"
 side="BOTH"
 [[dependencies.${mod_id}]]

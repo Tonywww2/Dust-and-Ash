@@ -1,11 +1,13 @@
 # CurseForge 自动发布
 
-目标项目为 **972493**。脚本沿用 StrongerWanderer 的使用方式，自动构建并发布以下两个正式 JAR：
+目标项目为 **972493**。脚本沿用 StrongerWanderer 的使用方式，自动构建并发布 `versions/` 下全部目标的正式 JAR：
 
 | Minecraft | 加载器 | 游戏 Java | 构建任务 |
 | --- | --- | --- | --- |
 | 1.20.1 | Forge | 17 | `:1.20.1-forge:build` |
 | 1.21.1 | NeoForge | 21 | `:1.21.1-neoforge:build` |
+| 26.1.2 | NeoForge | 25 | `:26.1.2-neoforge:build` |
+| 26.4.1 | NeoForge | 25 | `:26.4.1-neoforge:build` |
 
 脚本适用于 Windows PowerShell 5.1 和 PowerShell 7。Gradle 使用 Java 25；脚本自动检查 `JAVA_HOME`、Gradle JDK 缓存和 PATH，也可以传入 `-JavaHome <JDK25目录>`。
 
@@ -25,7 +27,7 @@ Token 通过当前进程的 `CURSEFORGE_TOKEN` 环境变量或用户级 Gradle �
 # 依赖已缓存时可离线演练
 .\scripts\dryrun.ps1 -Offline
 
-# 构建并列出待发布文件，确认后上传两个版本
+# 构建并列出待发布文件，确认后上传全部版本
 .\scripts\publish.ps1
 
 # 用于已配置凭据的无人值守调用，直接上传
@@ -42,8 +44,8 @@ Token 通过当前进程的 `CURSEFORGE_TOKEN` 环境变量或用户级 Gradle �
 .\gradlew.bat publishAllVersions
 ```
 
-也可单独调用 `:1.20.1-forge:publishCurseforge` 或 `:1.21.1-neoforge:publishCurseforge`，它们同样执行构建和发布校验。直接运行 Gradle 发布任务会上传，不会交互确认；演练时必须带 `-Ppublish.dryRun=true`。
+也可以只发布一个目标，例如 `:26.1.2-neoforge:publishCurseforge`，它同样执行构建和发布校验。直接运行 Gradle 发布任务会上传，不会交互确认；演练时必须带 `-Ppublish.dryRun=true`。
 
-Forge 上传 Loom 的 `remapJar`，NeoForge 上传正式 `jar`，文件名为 `dustandash-<加载器>-<版本号>+<Minecraft版本>.jar`。不会选择旧版本包或 sources JAR。发布会校验加载器元数据，并拒绝包含 `PortSmokeChecks` 的测试包和带 `dustandash.smokeChecks` 的构建。两个上传任务顺序执行；若部分上传失败，先检查 CurseForge 上已有文件，再单独重试失败的目标，避免重复上传。
+Forge 上传 Loom 的 `remapJar`，NeoForge 上传正式 `jar`，文件名为 `dustandash-<加载器>-<版本号>+<Minecraft版本>.jar`。不会选择旧版本包或 sources JAR。发布会校验加载器元数据，并拒绝含有 `com/tonywww/dustandash/dev/`（只属于开发环境的代码）的包。各上传任务顺序执行；若部分上传失败，先检查 CurseForge 上已有文件，再单独重试失败的目标，避免重复上传。
 
-发布元数据标注客户端与服务端、对应 Minecraft / Java / 加载器版本，以及必需依赖 GeckoLib、Curios，推荐安装的可选依赖 JEI、Patchouli。依赖关系采用 [Mod Publish Plugin 的 CurseForge 配置](https://modmuss50.github.io/mod-publish-plugin/platforms/curseforge/)。
+发布元数据标注客户端与服务端、对应 Minecraft / Java / 加载器版本，以及必需依赖 GeckoLib、Curios，推荐安装的可选依赖 JEI、Patchouli（26.4.1 没有 Patchouli，不标注）。26.4.1 依赖的 NeoForge、Curios 和 JEI 目前是测试版；要把某次发布标为测试版，用 `-Pcurseforge.releaseType=beta`。依赖关系采用 [Mod Publish Plugin 的 CurseForge 配置](https://modmuss50.github.io/mod-publish-plugin/platforms/curseforge/)。

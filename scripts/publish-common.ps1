@@ -87,8 +87,8 @@ function Show-PublishFiles($Context) {
         if (-not (Test-Path -LiteralPath $node.File)) { throw "Missing release JAR: $($node.File)" }
         $zip = [IO.Compression.ZipFile]::OpenRead($node.File)
         try {
-            if (@($zip.Entries | Where-Object { $_.FullName -match 'PortSmokeChecks' }).Count -gt 0) {
-                throw "Smoke-check classes found in $($node.File). Rebuild without -Pdustandash.smokeChecks."
+            if (@($zip.Entries | Where-Object { $_.FullName -like 'com/tonywww/dustandash/dev/*' }).Count -gt 0) {
+                throw "Classes of the development environment found in $($node.File)."
             }
             $metadata = if ($node.Loader -eq 'forge') { 'META-INF/mods.toml' } else { 'META-INF/neoforge.mods.toml' }
             if (-not $zip.GetEntry($metadata)) { throw "Missing $metadata in $($node.File)." }

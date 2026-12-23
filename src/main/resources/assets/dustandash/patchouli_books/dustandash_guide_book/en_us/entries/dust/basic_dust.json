@@ -10,9 +10,7 @@
     {
       "type": "patchouli:spotlight",
       "title" : "Heavier Dusts",
-      "item": {
-        "tag": "dustandash:lv1_dust"
-      },
+      "item": "tag:dustandash:lv1_dust",
       "text": "Metal, Order and Earth Dust can be recovered by either vacuum."
     },
     {
@@ -22,9 +20,7 @@
     {
       "type": "patchouli:spotlight",
       "title" : "Lighter Dusts",
-      "item": {
-        "tag": "dustandash:lv2_dust"
-      },
+      "item": "tag:dustandash:lv2_dust",
       "text": "Life and Fire Dust require the Iron Vacuum."
     }
 

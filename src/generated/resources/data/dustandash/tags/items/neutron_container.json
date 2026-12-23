@@ -5,17 +5,6 @@
     "minecraft:iron_ingot",
     "minecraft:netherite_ingot",
     "dustandash:uranium_ingot",
-    "dustandash:rock_solid",
-    "dustandash:nano_machine",
-    "dustandash:u235_fuel",
-    "dustandash:u235_fuel_metal",
-    "dustandash:u235_fuel_life",
-    "dustandash:u235_fuel_order",
-    "dustandash:u235_fuel_fire",
-    "dustandash:u235_fuel_earth",
-    "dustandash:basic_cooling",
-    "dustandash:cooling_tier_1",
-    "dustandash:cooling_tier_2",
-    "dustandash:cooling_tier_3"
+    "dustandash:rock_solid"
   ]
 }

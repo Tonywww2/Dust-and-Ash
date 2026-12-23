@@ -1,21 +1,31 @@
 package com.tonywww.dustandash;
 
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
+import com.tonywww.dustandash.compat.Compat;
+import com.tonywww.dustandash.content.Content;
+import com.tonywww.dustandash.content.machine.MachineBlocks;
+import com.tonywww.dustandash.core.Core;
+import com.tonywww.dustandash.core.ModInfo;
+import com.tonywww.dustandash.dev.Dev;
+import com.tonywww.dustandash.platform.Platform;
+import com.tonywww.dustandash.platform.PlatformEvents;
 
-import static com.tonywww.dustandash.DustAndAsh.MOD_ID;
+/**
+ * Starts the mod: framework, content, integrations and, in the development environment, the game tests. The loader calls
+ * {@link com.tonywww.dustandash.platform.ModEntrypoint}, which calls {@link #init()}. Nothing outside the package
+ * {@code platform} contains loader imports, Stonecutter conditions or version-specific Minecraft APIs (docs/ARCHITECTURE.md).
+ */
+public final class DustAndAsh {
+    private DustAndAsh() {
+    }
 
-// The value here should match an entry in the META-INF/mods.toml file
-
-public class DustAndAsh {
-    // Directly reference a log4j logger.
-    private static final Logger LOGGER = LogManager.getLogger();
-
-    public static final String MOD_ID = "dustandash";
-
-
-    public static Logger getLogger() {
-
-        return LOGGER;
+    /** Called once while the mod is constructed. */
+    public static void init() {
+        Core.bootstrap();
+        Content.bootstrap();
+        Compat.bootstrap();
+        if (Platform.isDevelopment()) {
+            Dev.bootstrap();
+        }
+        PlatformEvents.onCommonSetup(() -> ModInfo.LOGGER.info("Dust and Ash >> {}", MachineBlocks.INTEGRATED_BLOCK.get()));
     }
 }

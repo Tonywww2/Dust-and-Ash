@@ -9,7 +9,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "有效墙体由 $(thing)dustandash:fission_reactor_wall$() 数据标签规定。当前标签继承 $(thing)forge:storage_blocks$()，因此应使用对应的金属或其他储存方块，而非玻璃。$(br2)整座反应堆的六个面都必须封闭。"
+      "text": "有效墙体由 $(thing)dustandash:fission_reactor_wall$() 数据标签规定。灰色染色玻璃、灰色混凝土，以及铁块、铜块等储存方块均可使用，也可以混用。$(br2)整座反应堆的六个面都必须封闭。"
     },
     {
       "type": "patchouli:crafting",

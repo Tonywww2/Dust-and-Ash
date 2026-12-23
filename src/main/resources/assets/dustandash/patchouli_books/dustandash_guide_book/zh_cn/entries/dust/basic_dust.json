@@ -10,9 +10,7 @@
     {
       "type": "patchouli:spotlight",
       "title" : "手摇收集",
-      "item": {
-        "tag": "dustandash:lv1_dust"
-      },
+      "item": "tag:dustandash:lv1_dust",
       "text": "金属、秩序与大地之尘可以由两种吸尘器取得。手摇式吸尘器每次成功使用都会损耗耐久。"
     },
     {
@@ -22,9 +20,7 @@
     {
       "type": "patchouli:spotlight",
       "title" : "注能收集",
-      "item": {
-        "tag": "dustandash:lv2_dust"
-      },
+      "item": "tag:dustandash:lv2_dust",
       "text": "生命与燃烧之尘只会出现在注能吸尘器的产出中。"
     },
     {
