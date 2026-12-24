@@ -1,0 +1,22 @@
+{
+  "name": "Lord Of Blood",
+  "icon": "dustandash:lord_of_blood",
+  "category": "dustandash:equipment",
+  "sortnum": 6,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(l:equipment/crystal)Forge$(/l) it from a Titanium Alloy Great Sword, an $(l:equipment/echo_activator)Echo Activator$(/l), a Glistering Melon Slice and a $(item)Parasitism Crystal$().$(br2)By default, a hit with a fully recovered attack restores a little health."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "title": "Bloodboon Ritual",
+      "item": "dustandash:lord_of_blood",
+      "text": "Hold use until the motion ends to hurt nearby creatures, recover health and store 1 layer of blood. Releasing early does nothing.$(br2)The ritual spares no one but the wielder: companions and tamed animals are hurt too."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Blood gathers up to 3 layers; each one makes the ritual hurt and heal more. The first two rituals slow nearby creatures, the second and third weaken them.$(br2)At 3 layers no further ritual is possible. The next hit spends them all and grants Saturation, Resistance and Regeneration."
+    }
+  ]
+}

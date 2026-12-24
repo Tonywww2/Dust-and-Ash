@@ -1,0 +1,22 @@
+{
+  "name": "腐败邪刃",
+  "icon": "dustandash:rotten_blade",
+  "category": "dustandash:equipment",
+  "sortnum": 7,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "在$(l:equipment/crystal)锻造$(/l)中使用钛合金镀钨直剑、$(l:fission_reactor/fuel)精炼铀$(/l)、腐肉与$(item)腐化之结晶$()。$(br2)默认在攻击冷却完全恢复后命中，剑会先伤害已记录的目标，再记录新目标。最多保留 6 条记录；同一目标可以占据多条，并分别受到伤害。"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "title": "撕开旧伤",
+      "item": "dustandash:rotten_blade",
+      "text": "使用时，再次伤害同一维度中已记录的目标，伤害低于命中时的追加伤害。持有者获得力量，自身也会受伤。$(br2)目标远离至区域停止加载后，不会受到影响。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(thing)潜行使用$()时，周围生物会受到伤害，并陷入凋零与缓慢。持有者不受这次伤害，但会中毒并陷入缓慢。$(br2)两种用法共用冷却，潜行使用后的冷却更长。"
+    }
+  ]
+}

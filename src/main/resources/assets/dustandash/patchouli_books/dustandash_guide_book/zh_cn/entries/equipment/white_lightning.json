@@ -1,0 +1,22 @@
+{
+  "name": "疾風迅雷",
+  "icon": "dustandash:white_lightning",
+  "category": "dustandash:equipment",
+  "sortnum": 5,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "在$(l:equipment/crystal)锻造$(/l)中使用钛合金镀钨直剑、$(l:material/electron)磁铁$(/l)、下界之星与$(item)银之结晶$()。$(br2)默认只有攻击冷却完全恢复后的命中才计数。每第三次命中积蓄 2 点普通充能，雷击目标周围的生物，并使持有者获得力量与速度。"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "title": "普通充能",
+      "item": "dustandash:white_lightning",
+      "text": "使用时消耗 1 点，发射雷电飞矢。最多积蓄 16 点。$(br2)潜行使用时，8 点普通充能转化为 10 点进阶充能，持有者获得速度。当前充能显示在准星下方。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(thing)进阶充能$()存在时，命中与使用都会各消耗 1 点：$(br)$(thing)命中$()：按目标当前生命追加伤害$(br)$(thing)使用$()：发射更强的飞矢，使目标陷入缓慢，并引发不破坏方块的爆炸$(br2)此时潜行使用同样会发射飞矢。进阶充能耗尽后，才能再次转化。"
+    }
+  ]
+}

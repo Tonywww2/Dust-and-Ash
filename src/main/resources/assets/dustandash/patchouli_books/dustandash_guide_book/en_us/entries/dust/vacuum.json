@@ -1,0 +1,30 @@
+{
+  "name": "Vacuums",
+  "icon": "dustandash:iron_vacuum",
+  "category": "dustandash:dust",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Use either vacuum on $(l:dust/dust_source)settled Dust$(/l). Success removes the layer and drops its residue there.$(br2)The $(item)Hand Vacuum$() succeeds only some of the time. Failure keeps the layer, costs no durability and leaves a brief pause. It recovers only Metal, Order and Earth."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "The $(item)Iron Vacuum$() always succeeds and can recover all five $(l:dust/basic_dust)Basic Dusts$(/l). $(item)Energized Dust$() must be carried in the inventory; each extraction has a chance to consume one portion.$(br2)Without it, neither the layer nor the tool is spent. Iron Ingots repair the vacuum on an anvil."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dustandash:crafting/hand_vacuum",
+      "recipe2": "dustandash:crafting/iron_vacuum"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "title": "Energized Dust",
+      "item": "dustandash:dust_with_energy",
+      "text": "Dust of Metal becomes Energized Dust in a furnace. With a Tier 3 frame, the $(l:dust/integrated_block)Integrated Block$(/l) makes 12 at once from Dust of Metal and Dust of Fire."
+    },
+    {
+      "type": "patchouli:smelting",
+      "recipe": "dustandash:smelting/dust_with_energy"
+    }
+  ]
+}

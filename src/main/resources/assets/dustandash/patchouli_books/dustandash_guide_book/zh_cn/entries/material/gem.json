@@ -1,0 +1,27 @@
+{
+  "name": "宝石",
+  "icon": "dustandash:metal_gem",
+  "category": "dustandash:material",
+  "sortnum": 8,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "一颗现有的宝石、一份$(item)一碗尘$()与七份同种$(l:dust/basic_dust)基础尘$(/l)可以合成对应的宝石。钻石、绿宝石与青金石等均可使用。$(br2)宝石用于为$(l:fission_reactor/fuel)裂变燃料$(/l)灌注性质。大地宝石与金属宝石还用于$(l:equipment/rock_solid)铜头铁臂$(/l)。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dustandash:crafting/bowl_with_dust",
+      "recipe2": "dustandash:crafting/metal_gem"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dustandash:crafting/life_gem",
+      "recipe2": "dustandash:crafting/order_gem"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dustandash:crafting/fire_gem",
+      "recipe2": "dustandash:crafting/earth_gem"
+    }
+  ]
+}

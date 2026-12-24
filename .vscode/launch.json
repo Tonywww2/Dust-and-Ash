@@ -12,13 +12,35 @@
       "projectName": "1.21.1-neoforge",
       "mainClass": "net.neoforged.devlaunch.Main",
       "args": [
-        "@C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\Dust_And_Ash_Project_1.20.1\\versions\\1.21.1-neoforge\\build\\moddev\\clientRunProgramArgs.txt"
+        "@D:\\EX-Migrated\\ForgeDev\\Dust_And_Ash_Project_1.20.1\\versions\\1.21.1-neoforge\\build\\moddev\\clientRunProgramArgs.txt"
       ],
       "vmArgs": [
-        "@C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\Dust_And_Ash_Project_1.20.1\\versions\\1.21.1-neoforge\\build\\moddev\\clientRunVmArgs.txt",
-        "-Dfml.modFolders\u003dmod%%C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\Dust_And_Ash_Project_1.20.1\\versions\\1.21.1-neoforge\\bin\\main"
+        "@D:\\EX-Migrated\\ForgeDev\\Dust_And_Ash_Project_1.20.1\\versions\\1.21.1-neoforge\\build\\moddev\\clientRunVmArgs.txt",
+        "-Dfml.modFolders\u003dmod%%D:\\EX-Migrated\\ForgeDev\\Dust_And_Ash_Project_1.20.1\\versions\\1.21.1-neoforge\\bin\\main"
       ],
       "cwd": "${workspaceFolder}\\run\\neoforge",
+      "env": {},
+      "console": "internalConsole",
+      "shortenCommandLine": "none"
+    },
+    {
+      "type": "java",
+      "request": "launch",
+      "name": "1.21.1-neoforge - GameTestServer",
+      "presentation": {
+        "group": "Mod Development - 1.21.1-neoforge",
+        "order": 1
+      },
+      "projectName": "1.21.1-neoforge",
+      "mainClass": "net.neoforged.devlaunch.Main",
+      "args": [
+        "@D:\\EX-Migrated\\ForgeDev\\Dust_And_Ash_Project_1.20.1\\versions\\1.21.1-neoforge\\build\\moddev\\gameTestServerRunProgramArgs.txt"
+      ],
+      "vmArgs": [
+        "@D:\\EX-Migrated\\ForgeDev\\Dust_And_Ash_Project_1.20.1\\versions\\1.21.1-neoforge\\build\\moddev\\gameTestServerRunVmArgs.txt",
+        "-Dfml.modFolders\u003dmod%%D:\\EX-Migrated\\ForgeDev\\Dust_And_Ash_Project_1.20.1\\versions\\1.21.1-neoforge\\bin\\main"
+      ],
+      "cwd": "${workspaceFolder}\\run\\gametest\\1.21.1-neoforge",
       "env": {},
       "console": "internalConsole",
       "shortenCommandLine": "none"
@@ -29,18 +51,150 @@
       "name": "NeoForge Server (:1.21.1-neoforge)",
       "presentation": {
         "group": "Mod Development - 1.21.1-neoforge",
-        "order": 1
+        "order": 2
       },
       "projectName": "1.21.1-neoforge",
       "mainClass": "net.neoforged.devlaunch.Main",
       "args": [
-        "@C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\Dust_And_Ash_Project_1.20.1\\versions\\1.21.1-neoforge\\build\\moddev\\serverRunProgramArgs.txt"
+        "@D:\\EX-Migrated\\ForgeDev\\Dust_And_Ash_Project_1.20.1\\versions\\1.21.1-neoforge\\build\\moddev\\serverRunProgramArgs.txt"
       ],
       "vmArgs": [
-        "@C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\Dust_And_Ash_Project_1.20.1\\versions\\1.21.1-neoforge\\build\\moddev\\serverRunVmArgs.txt",
-        "-Dfml.modFolders\u003dmod%%C:\\Users\\Tony\\Documents\\EX\\ForgeDev\\Dust_And_Ash_Project_1.20.1\\versions\\1.21.1-neoforge\\bin\\main"
+        "@D:\\EX-Migrated\\ForgeDev\\Dust_And_Ash_Project_1.20.1\\versions\\1.21.1-neoforge\\build\\moddev\\serverRunVmArgs.txt",
+        "-Dfml.modFolders\u003dmod%%D:\\EX-Migrated\\ForgeDev\\Dust_And_Ash_Project_1.20.1\\versions\\1.21.1-neoforge\\bin\\main"
       ],
       "cwd": "${workspaceFolder}\\run\\neoforge",
+      "env": {},
+      "console": "internalConsole",
+      "shortenCommandLine": "none"
+    },
+    {
+      "type": "java",
+      "request": "launch",
+      "name": "NeoForge Client (:26.1.2-neoforge)",
+      "presentation": {
+        "group": "Mod Development - 26.1.2-neoforge",
+        "order": 0
+      },
+      "projectName": "26.1.2-neoforge",
+      "mainClass": "net.neoforged.devlaunch.Main",
+      "args": [
+        "@D:\\EX-Migrated\\ForgeDev\\Dust_And_Ash_Project_1.20.1\\versions\\26.1.2-neoforge\\build\\moddev\\clientRunProgramArgs.txt"
+      ],
+      "vmArgs": [
+        "@D:\\EX-Migrated\\ForgeDev\\Dust_And_Ash_Project_1.20.1\\versions\\26.1.2-neoforge\\build\\moddev\\clientRunVmArgs.txt",
+        "-Dfml.modFolders\u003dmod%%D:\\EX-Migrated\\ForgeDev\\Dust_And_Ash_Project_1.20.1\\versions\\26.1.2-neoforge\\bin\\main"
+      ],
+      "cwd": "${workspaceFolder}\\run\\neoforge-26.1.2",
+      "env": {},
+      "console": "internalConsole",
+      "shortenCommandLine": "none"
+    },
+    {
+      "type": "java",
+      "request": "launch",
+      "name": "26.1.2-neoforge - GameTestServer",
+      "presentation": {
+        "group": "Mod Development - 26.1.2-neoforge",
+        "order": 1
+      },
+      "projectName": "26.1.2-neoforge",
+      "mainClass": "net.neoforged.devlaunch.Main",
+      "args": [
+        "@D:\\EX-Migrated\\ForgeDev\\Dust_And_Ash_Project_1.20.1\\versions\\26.1.2-neoforge\\build\\moddev\\gameTestServerRunProgramArgs.txt"
+      ],
+      "vmArgs": [
+        "@D:\\EX-Migrated\\ForgeDev\\Dust_And_Ash_Project_1.20.1\\versions\\26.1.2-neoforge\\build\\moddev\\gameTestServerRunVmArgs.txt",
+        "-Dfml.modFolders\u003dmod%%D:\\EX-Migrated\\ForgeDev\\Dust_And_Ash_Project_1.20.1\\versions\\26.1.2-neoforge\\bin\\main"
+      ],
+      "cwd": "${workspaceFolder}\\run\\gametest\\26.1.2-neoforge",
+      "env": {},
+      "console": "internalConsole",
+      "shortenCommandLine": "none"
+    },
+    {
+      "type": "java",
+      "request": "launch",
+      "name": "NeoForge Server (:26.1.2-neoforge)",
+      "presentation": {
+        "group": "Mod Development - 26.1.2-neoforge",
+        "order": 2
+      },
+      "projectName": "26.1.2-neoforge",
+      "mainClass": "net.neoforged.devlaunch.Main",
+      "args": [
+        "@D:\\EX-Migrated\\ForgeDev\\Dust_And_Ash_Project_1.20.1\\versions\\26.1.2-neoforge\\build\\moddev\\serverRunProgramArgs.txt"
+      ],
+      "vmArgs": [
+        "@D:\\EX-Migrated\\ForgeDev\\Dust_And_Ash_Project_1.20.1\\versions\\26.1.2-neoforge\\build\\moddev\\serverRunVmArgs.txt",
+        "-Dfml.modFolders\u003dmod%%D:\\EX-Migrated\\ForgeDev\\Dust_And_Ash_Project_1.20.1\\versions\\26.1.2-neoforge\\bin\\main"
+      ],
+      "cwd": "${workspaceFolder}\\run\\neoforge-26.1.2",
+      "env": {},
+      "console": "internalConsole",
+      "shortenCommandLine": "none"
+    },
+    {
+      "type": "java",
+      "request": "launch",
+      "name": "NeoForge Client (:26.4.1-neoforge)",
+      "presentation": {
+        "group": "Mod Development - 26.4.1-neoforge",
+        "order": 0
+      },
+      "projectName": "26.4.1-neoforge",
+      "mainClass": "net.neoforged.devlaunch.Main",
+      "args": [
+        "@D:\\EX-Migrated\\ForgeDev\\Dust_And_Ash_Project_1.20.1\\versions\\26.4.1-neoforge\\build\\moddev\\clientRunProgramArgs.txt"
+      ],
+      "vmArgs": [
+        "@D:\\EX-Migrated\\ForgeDev\\Dust_And_Ash_Project_1.20.1\\versions\\26.4.1-neoforge\\build\\moddev\\clientRunVmArgs.txt",
+        "-Dfml.modFolders\u003dmod%%D:\\EX-Migrated\\ForgeDev\\Dust_And_Ash_Project_1.20.1\\versions\\26.4.1-neoforge\\bin\\main"
+      ],
+      "cwd": "${workspaceFolder}\\run\\neoforge-26.4.1",
+      "env": {},
+      "console": "internalConsole",
+      "shortenCommandLine": "none"
+    },
+    {
+      "type": "java",
+      "request": "launch",
+      "name": "26.4.1-neoforge - GameTestServer",
+      "presentation": {
+        "group": "Mod Development - 26.4.1-neoforge",
+        "order": 1
+      },
+      "projectName": "26.4.1-neoforge",
+      "mainClass": "net.neoforged.devlaunch.Main",
+      "args": [
+        "@D:\\EX-Migrated\\ForgeDev\\Dust_And_Ash_Project_1.20.1\\versions\\26.4.1-neoforge\\build\\moddev\\gameTestServerRunProgramArgs.txt"
+      ],
+      "vmArgs": [
+        "@D:\\EX-Migrated\\ForgeDev\\Dust_And_Ash_Project_1.20.1\\versions\\26.4.1-neoforge\\build\\moddev\\gameTestServerRunVmArgs.txt",
+        "-Dfml.modFolders\u003dmod%%D:\\EX-Migrated\\ForgeDev\\Dust_And_Ash_Project_1.20.1\\versions\\26.4.1-neoforge\\bin\\main"
+      ],
+      "cwd": "${workspaceFolder}\\run\\gametest\\26.4.1-neoforge",
+      "env": {},
+      "console": "internalConsole",
+      "shortenCommandLine": "none"
+    },
+    {
+      "type": "java",
+      "request": "launch",
+      "name": "NeoForge Server (:26.4.1-neoforge)",
+      "presentation": {
+        "group": "Mod Development - 26.4.1-neoforge",
+        "order": 2
+      },
+      "projectName": "26.4.1-neoforge",
+      "mainClass": "net.neoforged.devlaunch.Main",
+      "args": [
+        "@D:\\EX-Migrated\\ForgeDev\\Dust_And_Ash_Project_1.20.1\\versions\\26.4.1-neoforge\\build\\moddev\\serverRunProgramArgs.txt"
+      ],
+      "vmArgs": [
+        "@D:\\EX-Migrated\\ForgeDev\\Dust_And_Ash_Project_1.20.1\\versions\\26.4.1-neoforge\\build\\moddev\\serverRunVmArgs.txt",
+        "-Dfml.modFolders\u003dmod%%D:\\EX-Migrated\\ForgeDev\\Dust_And_Ash_Project_1.20.1\\versions\\26.4.1-neoforge\\bin\\main"
+      ],
+      "cwd": "${workspaceFolder}\\run\\neoforge-26.4.1",
       "env": {},
       "console": "internalConsole",
       "shortenCommandLine": "none"

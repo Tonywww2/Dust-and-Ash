@@ -1,0 +1,45 @@
+{
+  "name": "物品发送器",
+  "icon": "dustandash:item_sender",
+  "category": "dustandash:ash",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "物品发送器把物品送入远处容器的指定栏位。$(br)1. 用$(item)位置选择器$()对目标容器使用。$(br)2. 将位置选择器放入界面右上方的格子。$(br)3. 把物品放入四个物品格，并填写各自的$(thing)栏位ID$()。$(br)4. 点击$(thing)保存$()。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "栏位ID从 0 开始计数，0 即目标容器的第一格。四个物品格的初始编号都是 0。填写 -1 或留空后，对应物品格停止发送；可填的最大编号为 127。$(br2)发送器每 0.2 秒工作一次，每个物品格每次送出一件。目标栏位已满或不接受该物品时，物品留在发送器内。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "目标须与发送器处于同一维度。大箱子视为一个容器，编号贯穿两半。$(br2)界面会显示目标坐标；没有位置选择器或尚未记录位置时，显示为 null。$(br2)发送器的每个面都能存入或取出四个物品格中的物品，位置选择器不会被取出。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "本模组机器的栏位ID：$(br)$(thing)万用电解机$()：0 电子，1 主材料，2 容器，3 尘，4、5 电极$(br)$(thing)离心机$()：0 主材料，1 催化材料$(br)$(thing)铣床和装配台$()：0 基材，1 催化材料，3 至 27 工作区$(br)$(thing)聚合方块$()：0 至 7 材料槽"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "title": "位置选择器",
+      "item": "dustandash:position_selector",
+      "text": "对方块使用时记录其位置，并覆盖之前的记录。若方块带有界面，界面会同时打开；潜行使用则只记录位置。物品说明会显示坐标与该处的方块。"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "title": "占位符",
+      "item": "dustandash:placeholder",
+      "text": "占位符用于占住发送器的物品格，自身不会被送出。被占住的物品格不再接受其他物品，从外部存入的物品会进入其余物品格。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dustandash:crafting/item_sender",
+      "recipe2": "dustandash:crafting/position_selector"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dustandash:crafting/placeholder",
+      "recipe2": "dustandash:crafting/redstone_vacuum_tube"
+    }
+  ]
+}

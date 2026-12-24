@@ -1,0 +1,18 @@
+{
+  "name": "Imaginary Ring",
+  "icon": "dustandash:void_ring",
+  "category": "dustandash:equipment",
+  "sortnum": 11,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Made like a $(l:equipment/crystal)forged weapon$(/l), but with 64 Electrons: a $(l:fission_reactor/neutron)Void Crystal$(/l), a Totem of Undying and an End Crystal, with a Nether Star and a Graphite Electrode as electrodes.$(br2)Worn in the ring slot, it by default frees the $(l:equipment/light_forged_halo)Light$(/l) and $(l:equipment/dark_forged_halo)Dark Forged Halo$(/l) from their light conditions."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "title": "Averted Death",
+      "item": "dustandash:void_ring",
+      "text": "When its wearer is about to die, the ring restores health, food and saturation, removes all effects and switches the wearer to Spectator Mode for a time.$(br2)The former game mode then returns. The long cooldown appears at the upper left of the screen."
+    }
+  ]
+}

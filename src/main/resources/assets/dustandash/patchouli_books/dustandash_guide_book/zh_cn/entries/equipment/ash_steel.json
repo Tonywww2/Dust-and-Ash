@@ -1,0 +1,23 @@
+{
+  "name": "烬钢装备",
+  "icon": "dustandash:ash_steel_pickaxe",
+  "category": "dustandash:equipment",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "锹、镐、斧、锄四种烬钢工具，以及$(item)烬钢直剑$()与四件盔甲，都由$(l:dust/milling_machine)铣床和装配台$(/l)制成。先将$(l:material/machine_part)重型烬钢板$(/l)加工为碎屑，再按图案加入进阶尘。$(br2)工具与直剑的催化材料是$(item)木质工具手柄$()，盔甲的催化材料是撕裂之尘。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dustandash:crafting/wooden_tool_handle",
+      "recipe2": "dustandash:crafting/ash_steel_heavy_plate"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "title": "修复与穿戴",
+      "item": "dustandash:ash_steel_chestplate",
+      "text": "烬钢装备可以在铁砧上用烬钢锭修复。四件盔甲没有套装效果，可以分别穿戴。"
+    }
+  ]
+}

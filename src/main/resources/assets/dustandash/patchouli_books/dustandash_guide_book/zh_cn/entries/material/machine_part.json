@@ -1,0 +1,26 @@
+{
+  "name": "机械零件",
+  "icon": "dustandash:ash_steel_gear",
+  "category": "dustandash:material",
+  "sortnum": 4,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "机械零件由$(l:dust/milling_machine)铣床和装配台$(/l)制成。先将整块材料加工为碎屑，可用的材料有铁块、红石块、$(item)重型烬钢板$()、$(item)重型钛板$()与碳纤维板。$(br2)五种碎屑名称相同，但不能互相替代。用剩的碎屑可以在工作台回收，但只能取回一部分材料。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(thing)铁$()：齿轮、结构构件与基础机器框架$(br)$(thing)红石$()：齿轮$(br)$(thing)烬钢$()：齿轮、结构构件、气缸与传动杆$(br2)以烬钢零件继续装配：$(item)反应室$()装入$(item)动力转化器$()，动力转化器再与$(item)基础机器框架$()制成$(item)暗能坍缩装置$()，用于$(l:equipment/nano_machine)纳米机器$(/l)与反应堆控制器。$(br2)$(item)红石真空管$()与$(item)强化水泥$()在工作台合成，后者用于反应堆外壳。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dustandash:crafting/ash_steel_heavy_plate",
+      "recipe2": "dustandash:crafting/titanium_heavy_plate"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dustandash:crafting/redstone_vacuum_tube",
+      "recipe2": "dustandash:crafting/strengthened_cement"
+    }
+  ]
+}

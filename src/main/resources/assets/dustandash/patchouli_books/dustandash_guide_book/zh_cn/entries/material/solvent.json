@@ -1,0 +1,30 @@
+{
+  "name": "容器、溶剂与气体",
+  "icon": "dustandash:grind_solvents",
+  "category": "dustandash:material",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(item)玻璃容器$()由$(l:dust/milling_machine)铣床和装配台$(/l)以玻璃板制成，催化材料为$(item)熔炼之尘$()，每次制成 16 个。$(br2)在离心机中，玻璃容器与烬分离出$(item)草木灰$()，与$(item)碎种子$()则分离出$(item)基底油$()。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "气体由下方放有水源的$(l:ash/ionizer)万用电解机$(/l)制取，电极为铅锭与石墨电极：$(br)$(thing)海带与两个玻璃容器$()：氢、氧、钠粉与氯各一份$(br)$(thing)烬与两个玻璃容器$()：两份氢、一份氧，并留下烬$(br2)每次消耗 1 个电子与下方水源，电极不消耗。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(item)研磨溶剂$()：分离钛沙与下界合金锭，也用于锻造疾风大太刀与日炎巨剑。$(br)$(item)水溶性溶剂$()：分离尘与含有下界合金的淤泥。$(br)$(item)还原剂$()：处理含氯粗钛沙，也用于制作审判。$(br2)研磨溶剂需要力量药水，水溶性溶剂需要虚弱药水。延长或增强后的药水不能代替。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dustandash:crafting/grind_solvents",
+      "recipe2": "dustandash:crafting/water_miscible_solvents"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dustandash:crafting/reductant",
+      "recipe2": "dustandash:crafting/crushed_seeds"
+    }
+  ]
+}

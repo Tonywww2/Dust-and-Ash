@@ -1,0 +1,24 @@
+{
+  "name": "钨",
+  "icon": "dustandash:tungsten_ingot",
+  "category": "dustandash:material",
+  "sortnum": 6,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "下界合金锭与$(l:material/solvent)研磨溶剂$(/l)在离心机中分离出$(item)钨粉$()，再放入高炉烧炼为$(item)钨锭$()。$(br2)钨锭用于$(l:material/titanium)钛钨合金$(/l)与高档$(l:ash/centrifuge_accelerator)离心加速器$(/l)。吸收满中子的铁锭与下界合金锭也能合成钨锭。"
+    },
+    {
+      "type": "patchouli:blasting",
+      "recipe": "dustandash:smelting/tungsten_ingot"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "下界合金碎片可以不经远古残骸取得。先合成$(item)含有下界合金的淤泥$()，再与水溶性溶剂一同放入离心机，每次分离出一片下界合金碎片。$(br2)淤泥本身需要一片$(item)钛碎片$()。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dustandash:crafting/netherite_mud"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "name": "Machine Parts",
+  "icon": "dustandash:ash_steel_gear",
+  "category": "dustandash:material",
+  "sortnum": 4,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "The $(l:dust/milling_machine)Milling Machine$(/l) makes machine parts. First turn a Block of Iron or Redstone, an $(item)Ash Steel$() or $(item)Titanium Heavy Plate$(), or a Carbon Fiber Plate into scraps.$(br2)The five kinds of Scrap share a name but not a use. Leftover scraps can be crafted back into part of the material."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(thing)Iron$(): gears, structural components, Basic Machine Frame$(br)$(thing)Redstone$(): gears$(br)$(thing)Ash Steel$(): gears, structural components, cylinders, levers$(br2)A $(item)Reaction Chamber$() goes into the $(item)Power Converter$(). With a Basic Machine Frame, that becomes the $(item)Dark Energy Collapser$() for $(l:equipment/nano_machine)Nano Machines$(/l) and the reactor controller.$(br2)$(item)Strengthened Cement$() is crafted by hand and used for reactor casings."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dustandash:crafting/ash_steel_heavy_plate",
+      "recipe2": "dustandash:crafting/titanium_heavy_plate"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dustandash:crafting/redstone_vacuum_tube",
+      "recipe2": "dustandash:crafting/strengthened_cement"
+    }
+  ]
+}

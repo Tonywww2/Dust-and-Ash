@@ -21,23 +21,52 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
+import org.jetbrains.annotations.Nullable;
 
-/** A shot of {@link WhiteLightning}. The powerful one, fired while the sword is released, also slows and explodes. */
+/**
+ * A shot of {@link WhiteLightning}. The powerful one, fired while the sword is released, also slows and explodes. The bullet
+ * itself cannot be seen; its way lights up behind it.
+ */
 public class LightningProjectileEntity extends PlatformThrownItem {
     private static final float EXPLOSION_POWER = 1.5F;
+    /** So much of the way lights up, in blocks. */
+    private static final double TRAIL_LENGTH = 40D;
 
     private ItemStack source;
     private boolean isPowerful;
+    /** Where the light of the next tick begins; {@code null} once the trail has ended. */
+    @Nullable
+    private Vec3 trail;
+    private double trailLength;
+    /** What the bullet hit, or {@code null}. */
+    @Nullable
+    private Vec3 impact;
 
     public LightningProjectileEntity(EntityType<? extends LightningProjectileEntity> type, Level level) {
         super(type, level);
     }
 
-    public LightningProjectileEntity(Level level, LivingEntity shooter, ItemStack source, boolean isPowerful) {
+    /** {@code muzzle} is where the light begins; the bullet starts in front of the eyes, as every thrown thing. */
+    public LightningProjectileEntity(Level level, LivingEntity shooter, ItemStack source, boolean isPowerful, Vec3 muzzle) {
         super(EquipmentEntities.LIGHTNING_BULLET.get(), shooter, level, CoreItems.EMPTY.get());
         this.source = source;
         this.isPowerful = isPowerful;
+        this.trail = muzzle;
         setNoGravity(true);
+    }
+
+    @Override
+    public void tick() {
+        super.tick();
+        if (trail != null && level() instanceof ServerLevel level) {
+            Vec3 end = impact != null ? impact : position();
+            LightningArcEntity.show(level, trail, end, isPowerful);
+            if (impact != null) {
+                WhiteLightning.sparks(level, end, isPowerful ? 16 : 6, 0.1D);
+            }
+            trailLength += trail.distanceTo(end);
+            trail = impact == null && trailLength < TRAIL_LENGTH ? end : null;
+        }
     }
 
     @Override
@@ -79,6 +108,7 @@ public class LightningProjectileEntity extends PlatformThrownItem {
 
     @Override
     protected void onHit(HitResult result) {
+        impact = result instanceof EntityHitResult hit ? WhiteLightning.center(hit.getEntity()) : result.getLocation();
         super.onHit(result);
         if (isPowerful && level() instanceof ServerLevel level) {
             // For an entity the versions disagree about the location: where it stands or where the bullet touched it.

@@ -1,0 +1,18 @@
+{
+  "name": "疾风大太刀",
+  "icon": "dustandash:gale_otaijutsu",
+  "category": "dustandash:equipment",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "在$(l:equipment/crystal)锻造$(/l)中使用钛合金镀钨直剑、$(l:material/solvent)研磨溶剂$(/l)、海龟鳞甲与$(item)风之结晶$()。$(br2)每次命中都会追加伤害。持有者获得急迫、速度与抗性提升，目标陷入缓慢。坠落距离越长，追加伤害与急迫越高。"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "title": "腾跃",
+      "item": "dustandash:gale_otaijutsu",
+      "text": "对方块使用时，刀风将持有者送向前上方，随后进入冷却。$(br2)可以在下落途中命中目标，以取得坠落加成。命中会清除已经累积的坠落距离，落地时只计算此后的下落。"
+    }
+  ]
+}

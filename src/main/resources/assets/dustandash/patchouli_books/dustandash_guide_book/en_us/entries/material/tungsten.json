@@ -1,0 +1,24 @@
+{
+  "name": "Tungsten",
+  "icon": "dustandash:tungsten_ingot",
+  "category": "dustandash:material",
+  "sortnum": 6,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "A Netherite Ingot and $(l:material/solvent)Grind Solvents$(/l) yield $(item)Tungsten Dust$() in the Centrifuge. A blast furnace turns it into a $(item)Tungsten Ingot$().$(br2)It enters the $(l:material/titanium)tungsten alloy$(/l) and a higher $(l:ash/centrifuge_accelerator)Centrifuge Accelerator$(/l). Iron and Netherite full of neutrons also make tungsten."
+    },
+    {
+      "type": "patchouli:blasting",
+      "recipe": "dustandash:smelting/tungsten_ingot"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Netherite Scrap can be obtained without Ancient Debris. Craft $(item)Netherite Mud$() and separate it with Water-Miscible Solvents in the Centrifuge; each run yields one Netherite Scrap.$(br2)The mud itself requires one $(item)Titanium Scrap$()."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dustandash:crafting/netherite_mud"
+    }
+  ]
+}

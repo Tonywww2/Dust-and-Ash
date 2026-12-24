@@ -1,0 +1,22 @@
+{
+  "name": "Nano Machine",
+  "icon": "dustandash:nano_machine",
+  "category": "dustandash:equipment",
+  "sortnum": 12,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "The $(l:dust/milling_machine)Milling Machine$(/l) makes three at a time from titanium scraps, Carbon Fiber, a $(l:material/machine_part)Dark Energy Collapser$(/l), $(l:material/energy)Pure Energy$(/l) and a Nether Star, with Dust of Life as the catalyst.$(br2)It is also the catalyst for the Fission Reactor Controller."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "title": "Rewriting an Item",
+      "item": "dustandash:nano_machine",
+      "text": "Hold the machine in the main hand and the item in the offhand, then use it. The whole offhand stack becomes unbreakable and one machine is consumed.$(br2)Check the offhand first: items without durability or already unbreakable cost a machine as well."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Nano Machines, fission fuel and coolant cannot be rewritten and cost nothing. A few items of other mods give other results.$(br2)$(thing)On the user$(): with an empty main hand and the machine in the offhand, hold use for 3 seconds. It is consumed and grants:$(br)120 s: Absorption, Regeneration$(br)600 s: Resistance, Strength$(br)1200 s: Fire Resistance, Water Breathing, Speed, Jump Boost"
+    }
+  ]
+}

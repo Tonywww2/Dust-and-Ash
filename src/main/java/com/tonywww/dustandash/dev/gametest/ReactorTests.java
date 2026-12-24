@@ -1,21 +1,27 @@
 package com.tonywww.dustandash.dev.gametest;
 
 import com.tonywww.dustandash.content.equipment.EquipmentItems;
+import com.tonywww.dustandash.content.machine.ionizer.IonizerRecipe;
+import com.tonywww.dustandash.content.material.ElementItems;
 import com.tonywww.dustandash.content.material.MaterialItems;
 import com.tonywww.dustandash.content.reactor.FissionReactorControllerContainerMenu;
 import com.tonywww.dustandash.content.reactor.FissionReactorControllerEntity;
 import com.tonywww.dustandash.content.reactor.FissionReactorInterfaceEntity;
 import com.tonywww.dustandash.content.reactor.ReactorBlocks;
 import com.tonywww.dustandash.content.reactor.ReactorItems;
+import com.tonywww.dustandash.content.reactor.simulation.NeutronContainerUpdater;
 import com.tonywww.dustandash.content.reactor.simulation.NeutronSlotState;
 import com.tonywww.dustandash.content.reactor.simulation.ReactorOperatingState;
 import com.tonywww.dustandash.content.reactor.simulation.ReactorStructureIssue;
 import com.tonywww.dustandash.platform.dev.GameTestContext;
 import com.tonywww.dustandash.platform.dev.PlatformGameTests;
 import com.tonywww.dustandash.platform.item.PlatformBlocks;
+import com.tonywww.dustandash.platform.item.PlatformItemData;
 import com.tonywww.dustandash.platform.machine.IEnergyStorage;
 import com.tonywww.dustandash.platform.machine.PlatformCapabilities;
+import com.tonywww.dustandash.platform.recipe.PlatformRecipes;
 import net.minecraft.core.BlockPos;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -23,7 +29,10 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
+import java.util.function.Supplier;
 
 /** The smallest reactor: a cube of three blocks around one fuel cell, with the controller on top and the interface in the north. */
 final class ReactorTests {
@@ -37,6 +46,7 @@ final class ReactorTests {
         PlatformGameTests.register("reactor/walls", 20, ReactorTests::walls);
         PlatformGameTests.register("reactor/runs", 20, ReactorTests::runs);
         PlatformGameTests.register("reactor/neutron_slot", 20, ReactorTests::neutronSlot);
+        PlatformGameTests.register("reactor/crystals", 20, ReactorTests::crystals);
     }
 
     private static BlockPos controllerPos(GameTestContext context) {
@@ -114,7 +124,8 @@ final class ReactorTests {
         FissionReactorControllerContainerMenu menu = open(context, controller);
         MachineTests.tick(controller, WORK_CYCLE);
         for (Item item : List.of(Items.COAL_BLOCK, Items.STONE, Items.IRON_INGOT, Items.NETHERITE_INGOT, MaterialItems.URANIUM_INGOT.get(),
-                EquipmentItems.ROCK_SOLID.get())) {
+                EquipmentItems.ROCK_SOLID.get(), ElementItems.APOTHEOSIS_CRYSTAL.get(), ElementItems.DEPRAVITY_CRYSTAL.get(),
+                ElementItems.ETERNAL_LIGHT_CRYSTAL.get(), ElementItems.FOREVER_DARK_CRYSTAL.get())) {
             context.checkEqual(NeutronSlotState.ABSORBING, slotState(controller, menu, item), "Neutron slot with " + item);
         }
         for (Item item : List.of(ReactorItems.U235_FUEL.get(), ReactorItems.BASIC_COOLING.get(), EquipmentItems.NANO_MACHINE.get(), Items.GOLD_INGOT)) {
@@ -126,6 +137,54 @@ final class ReactorTests {
         controller.invItemStackHandler.setStackInSlot(0, new ItemStack(item));
         MachineTests.tick(controller, WORK_CYCLE);
         return menu.getNeutronSlotState();
+    }
+
+    /** The light, dark and void crystals have no other source than neutrons, and the forged halos and the Void Ring need them. */
+    private static void crystals(GameTestContext context) {
+        FissionReactorControllerEntity controller = build(context);
+        placeInterface(context).itemStackHandler.setStackInSlot(FissionReactorInterfaceEntity.FUEL_INPUT_SLOT, new ItemStack(ReactorItems.U235_FUEL.get()));
+        MachineTests.tick(controller, WORK_CYCLE);
+
+        ItemStack apotheosis = new ItemStack(ElementItems.APOTHEOSIS_CRYSTAL.get());
+        context.check(craft(context, List.of(apotheosis), MaterialItems.SOUL_OF_LIGHT, 6, 2).isEmpty(), "Crafted without neutrons");
+        ItemStack light = craft(context, List.of(fill(context, controller, apotheosis)), MaterialItems.SOUL_OF_LIGHT, 6, 2);
+        checkMakes(context, light, ElementItems.ETERNAL_LIGHT_CRYSTAL, EquipmentItems.LIGHT_FORGED_HALO);
+
+        ItemStack depravity = new ItemStack(ElementItems.DEPRAVITY_CRYSTAL.get());
+        ItemStack dark = craft(context, List.of(fill(context, controller, depravity)), MaterialItems.PURE_DARKNESS, 6, 2);
+        checkMakes(context, dark, ElementItems.FOREVER_DARK_CRYSTAL, EquipmentItems.DARK_FORGED_HALO);
+
+        context.check(craft(context, List.of(light, dark), MaterialItems.PURE_ENERGY, 1, 4).isEmpty(), "Crafted without neutrons");
+        List<ItemStack> both = List.of(fill(context, controller, light), fill(context, controller, dark));
+        ItemStack nothing = craft(context, both, MaterialItems.PURE_ENERGY, 1, 4);
+        checkMakes(context, nothing, ElementItems.VOID_CRYSTAL, EquipmentItems.VOID_RING);
+    }
+
+    /** Lets the reactor add the last neutron. */
+    private static ItemStack fill(GameTestContext context, FissionReactorControllerEntity controller, ItemStack crystal) {
+        ItemStack stack = crystal.copy();
+        CompoundTag tag = new CompoundTag();
+        tag.putInt(NeutronContainerUpdater.NEUTRON_TAG, NeutronContainerUpdater.MAX_NEUTRON - 1);
+        PlatformItemData.write(stack, tag);
+        controller.invItemStackHandler.setStackInSlot(0, stack);
+        MachineTests.tick(controller, WORK_CYCLE);
+        ItemStack filled = controller.invItemStackHandler.getStackInSlot(0);
+        context.check(NeutronContainerUpdater.isFull(filled), "The reactor did not fill " + filled);
+        return filled.copy();
+    }
+
+    private static ItemStack craft(GameTestContext context, List<ItemStack> crystals, Supplier<Item> material, int count, int electrons) {
+        List<ItemStack> items = new ArrayList<>(crystals);
+        items.addAll(Collections.nCopies(count, new ItemStack(material.get())));
+        items.addAll(Collections.nCopies(electrons, new ItemStack(MaterialItems.ELECTRON.get())));
+        return context.craft(items);
+    }
+
+    private static void checkMakes(GameTestContext context, ItemStack crafted, Supplier<Item> crystal, Supplier<Item> curio) {
+        context.check(crafted.is(crystal.get()) && crafted.getCount() == 1, crafted + " instead of " + crystal.get());
+        context.check(IonizerRecipe.KIND.all(context.level()).stream().map(PlatformRecipes.Loaded::recipe)
+            .anyMatch(recipe -> recipe.results().stream().anyMatch(result -> result.is(curio.get()))
+                && recipe.ingredients().stream().anyMatch(ingredient -> ingredient.test(crafted))), "The Ionizer makes no " + curio.get() + " of " + crafted);
     }
 
     /** Fuel becomes heat and neutrons, neutrons become energy, and the units leave empty containers. */

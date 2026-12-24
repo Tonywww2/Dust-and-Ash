@@ -1,0 +1,34 @@
+{
+  "name": "Fuel and Coolant",
+  "icon": "dustandash:u235_fuel",
+  "category": "dustandash:fission_reactor",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(l:material/metal)Uranium Ingots$(/l) and Glass Containers yield $(item)Refined Uranium$() in the $(l:ash/centrifuge)Centrifuge$(/l). With Dust of Metamorphose and Electrons, it fills an $(item)Empty Fuel Container$().$(br2)Spent fuel and coolant leave the container in the lower row of the Interface, ready to be refilled."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dustandash:crafting/empty_fuel_container",
+      "recipe2": "dustandash:crafting/u235_fuel"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Unused U-235 Fission Fuel and one $(l:material/gem)gem$(/l) become infused fuel in the Centrifuge:$(br)$(thing)Metal$(): more neutrons, less durability$(br)$(thing)Life$(): more durability$(br)$(thing)Order$(): less heat$(br)$(thing)Fire$(): more heat and neutrons, higher Ideal Heat$(br)$(thing)Earth$(): slightly more durability, neutrons and Ideal Heat$(br2)Tooltips show exact values."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Coolant comes in four grades: Basic, T1, T2 and T3, each made from the one before. Higher grades cool more and last longer.$(br2)Coolant in the Interface slows the heat growth of every Fuel Cell; Cooling Cells beside a Fuel Cell lower it further. Coolant is consumed faster with more Cooling Cells."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dustandash:crafting/basic_cooling",
+      "recipe2": "dustandash:crafting/cooling_tier_1"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dustandash:crafting/cooling_tier_2",
+      "recipe2": "dustandash:crafting/cooling_tier_3"
+    }
+  ]
+}

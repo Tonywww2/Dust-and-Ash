@@ -127,6 +127,8 @@ public final class TagData {
         items(ModTags.Items.NEUTRON_CONTAINER)
             .add(Items.COAL_BLOCK, Items.STONE, Items.IRON_INGOT, Items.NETHERITE_INGOT)
             .add(MaterialItems.URANIUM_INGOT, EquipmentItems.ROCK_SOLID)
+            .add(ElementItems.APOTHEOSIS_CRYSTAL, ElementItems.DEPRAVITY_CRYSTAL, ElementItems.ETERNAL_LIGHT_CRYSTAL,
+                ElementItems.FOREVER_DARK_CRYSTAL)
             .save(out);
     }
 

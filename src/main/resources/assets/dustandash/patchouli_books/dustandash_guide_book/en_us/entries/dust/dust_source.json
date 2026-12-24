@@ -4,6 +4,14 @@
   "category": "dustandash:dust",
   "pages": [
     {
+      "type": "patchouli:text",
+      "text": "Suspend the Dust Source above the ground, over surfaces open to the air. It checks blocks within the configured depth and radius, and tries to settle a layer of $(item)Dust$() on suitable ones.$(br2)The configuration sets the range and the chance."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "The $(thing)dustandash:dust_able$() data tag defines which blocks can receive Dust. $(thing)dustandash:not_dust_able$() can still exclude some of them.$(br2)By default, logs, planks, wool, stone bricks, cobblestone, gravel and stone are among them. The block above the surface must be air."
+    },
+    {
       "type": "patchouli:crafting",
       "recipe": "dustandash:crafting/dust_source"
     }

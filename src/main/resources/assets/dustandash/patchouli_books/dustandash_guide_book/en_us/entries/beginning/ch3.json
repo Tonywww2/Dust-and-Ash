@@ -5,11 +5,15 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "The $(l:ash/ionizer)Ionizer$(/l) is the final machine in this introductory path.$(br2)It consumes power to exchange materials and, for some recipes, the block beneath the machine. The result may include both items and a changed block.$(br2)From this point onward, progress depends on the recipes and materials already uncovered."
+      "text": "The $(l:ash/ionizer)Ionizer$(/l) is the last machine of this introductory path.$(br2)Powered by $(item)Electrons$(), it exchanges items and the block directly beneath it as a recipe states. The result may include both items and a new block.$(br2)Check the full input in JEI before setting it up."
     },
     {
       "type": "patchouli:crafting",
       "recipe": "dustandash:crafting/ionizer"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "From here the path divides.$(br2)$(l:material/titanium)Titanium$(/l) and $(l:material/carbon)carbon$(/l) lead to $(l:equipment/titanium_alloy)titanium alloy equipment$(/l). $(l:material/energy)Light and darkness$(/l) lead to the $(l:equipment/crystal)six crystals$(/l), then to weapons and Judgement.$(br2)The controller of the $(l:fission_reactor/build)Fission Reactor$(/l) needs both, and a $(l:equipment/nano_machine)Nano Machine$(/l)."
     }
   ]
 }

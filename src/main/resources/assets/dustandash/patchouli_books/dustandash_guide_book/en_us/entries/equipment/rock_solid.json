@@ -1,0 +1,26 @@
+{
+  "name": "Rock Solid",
+  "icon": "dustandash:rock_solid",
+  "category": "dustandash:equipment",
+  "sortnum": 13,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(item)Rock Solid$() grants Absorption and Resistance while slowing its user. $(item)Indestructible$() grants more of both and slows less.$(br2)Neither is consumed. Using one starts the cooldown of both."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Indestructible is made from Rock Solid. Place it in the $(l:fission_reactor/neutron)neutron bombardment$(/l) slot of the reactor controller, take it out once it holds 1280 neutrons, and craft it with 1 Electron.$(br2)Rock Solid itself needs $(l:material/gem)Earth and Metal Gems$(/l)."
+    },
+    {
+      "type": "patchouli:crafting",
+      "title": "Rock Solid",
+      "recipe": "dustandash:crafting/rock_solid"
+    },
+    {
+      "type": "patchouli:crafting",
+      "title": "Indestructible",
+      "recipe": "dustandash:crafting/neutron_indestructible"
+    }
+  ]
+}

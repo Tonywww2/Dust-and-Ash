@@ -4,6 +4,14 @@
   "category": "dustandash:ash",
   "pages": [
     {
+      "type": "patchouli:text",
+      "text": "The Centrifuge separates one main material and one catalyst into up to eight outputs. The upper input holds the main material; the lower accepts only items of the $(thing)dustandash:centrifuge_catalyst$() data tag. Each run consumes one of both.$(br2)JEI lists combinations, outputs and processing times."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "All eight output slots must be empty before the next run begins. The inputs are taken at the start, and the outputs appear at the end.$(br2)No power is needed. Processing time depends on the recipe and the configuration. For automation, insert from above and extract from below."
+    },
+    {
       "type": "patchouli:crafting",
       "recipe": "dustandash:crafting/centrifuge"
     }

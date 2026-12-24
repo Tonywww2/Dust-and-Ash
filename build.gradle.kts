@@ -131,6 +131,7 @@ tasks.test {
     useJUnitPlatform()
     inputs.dir(rootProject.file("src/main/java"))
     inputs.dir(rootProject.file("src/test"))
+    inputs.dir(rootProject.file("src/main/resources"))
 }
 
 tasks.configureEach {

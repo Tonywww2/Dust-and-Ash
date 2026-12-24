@@ -1,0 +1,18 @@
+{
+  "name": "虚数之戒",
+  "icon": "dustandash:void_ring",
+  "category": "dustandash:equipment",
+  "sortnum": 11,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "制作方式与$(l:equipment/crystal)锻造$(/l)相同，但需要 64 个电子。材料为$(l:fission_reactor/neutron)无之结晶$(/l)、不死图腾与末地水晶，电极为下界之星与石墨电极。$(br2)戒指佩戴于戒指栏位。默认情况下，$(l:equipment/light_forged_halo)光铸$(/l)与$(l:equipment/dark_forged_halo)黑铸法环$(/l)不再要求明暗条件。"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "title": "避开死亡",
+      "item": "dustandash:void_ring",
+      "text": "佩戴者即将死亡时，戒指恢复其生命、饱食与饱和，清除全部状态效果，并使其暂时进入旁观模式。$(br2)期限结束后，原本的游戏模式随即恢复。戒指的冷却很长，并显示在屏幕左上角。"
+    }
+  ]
+}

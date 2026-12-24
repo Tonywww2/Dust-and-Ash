@@ -1,0 +1,22 @@
+{
+  "name": "Rotten Blade",
+  "icon": "dustandash:rotten_blade",
+  "category": "dustandash:equipment",
+  "sortnum": 7,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(l:equipment/crystal)Forge$(/l) it from a Titanium Alloy Straight Sword, $(l:fission_reactor/fuel)Refined Uranium$(/l), Rotten Flesh and a $(item)Depravity Crystal$().$(br2)By default, a fully recovered hit first hurts every recorded target, then records the new one. It keeps 6 records; one target may fill several and is hurt for each."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "title": "Reopened Wounds",
+      "item": "dustandash:rotten_blade",
+      "text": "Use hurts the recorded targets in the same dimension again, for less than a hit would. The wielder gains Strength and is hurt as well.$(br2)Targets too far away to be loaded are not reached."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(thing)Sneak-use$() hurts everything nearby and inflicts Wither and Slowness. The wielder escapes the damage but is poisoned and slowed.$(br2)Both uses share one cooldown, which lasts longer after sneak-use."
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "name": "纳米机器",
+  "icon": "dustandash:nano_machine",
+  "category": "dustandash:equipment",
+  "sortnum": 12,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "纳米机器由$(l:dust/milling_machine)铣床和装配台$(/l)制成，每次制成 3 个。主要材料为重型钛板的碎屑、碳纤维捆、$(l:material/machine_part)暗能坍缩装置$(/l)、$(l:material/energy)纯净能量$(/l)与下界之星，催化材料为生命之尘。$(br2)它也是制作反应堆控制器的催化材料。"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "title": "改写物品",
+      "item": "dustandash:nano_machine",
+      "text": "主手持纳米机器，副手持目标物品，然后使用。副手中的整组物品变为无法破坏，并消耗一个纳米机器。$(br2)使用前应确认副手中的物品：没有耐久或已经无法破坏的物品同样会消耗装置。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "纳米机器自身、裂变燃料与冷却剂不能改写，也不会消耗装置。少数其他模组的物品会得到不同的结果。$(br2)$(thing)强化自身$()：主手留空，副手持纳米机器，按住使用键 3 秒。装置被消耗，使用者获得：$(br)120 秒：伤害吸收、生命恢复$(br)600 秒：抗性提升、力量$(br)1200 秒：抗火、水下呼吸、速度、跳跃提升"
+    }
+  ]
+}

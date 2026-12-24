@@ -4,6 +4,14 @@
   "category": "dustandash:dust",
   "pages": [
     {
+      "type": "patchouli:text",
+      "text": "The Milling & Assembly Machine performs two kinds of recipes in the same 5×5 workspace.$(br2)For basic milling, empty the workspace and put the base material in the upper input. The machine consumes one and fills the workspace with the processed material."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "For assembly, arrange the workspace to match the 5×5 pattern shown in JEI; blank positions must be empty. Put the catalyst in the lower input and clear the output slot.$(br2)Once the pattern matches, the machine consumes the catalyst and the workspace, and puts the product in the output slot."
+    },
+    {
       "type": "patchouli:crafting",
       "recipe": "dustandash:crafting/milling_machine"
     }

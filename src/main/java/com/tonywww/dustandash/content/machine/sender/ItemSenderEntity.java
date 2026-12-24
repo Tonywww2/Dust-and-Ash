@@ -172,12 +172,18 @@ public class ItemSenderEntity extends BasicMachineEntity implements MenuProvider
         sender.resetWorkCycle();
     }
 
+    /** What lies in an item slot, or nothing if a placeholder only keeps the slot occupied. */
+    private ItemStack getStackToSend(int index) {
+        ItemStack stack = invItemStackHandler.getStackInSlot(FIRST_ITEM_SLOT + index);
+        return stack.is(MachineItems.PLACEHOLDER.get()) ? ItemStack.EMPTY : stack;
+    }
+
     /** One item of each stack into a vanilla container. */
     private void sendToContainer(Container container) {
         for (int index = 0; index < TARGET_SLOT_COUNT; index++) {
             int slot = targetSlots[index];
-            ItemStack stack = invItemStackHandler.getStackInSlot(FIRST_ITEM_SLOT + index);
-            if (stack.is(MachineItems.PLACEHOLDER.get()) || slot < 0 || slot >= container.getContainerSize() || !mayPlace(container, slot, stack)) {
+            ItemStack stack = getStackToSend(index);
+            if (slot < 0 || slot >= container.getContainerSize() || !mayPlace(container, slot, stack)) {
                 continue;
             }
             ItemStack target = container.getItem(slot);
@@ -213,9 +219,10 @@ public class ItemSenderEntity extends BasicMachineEntity implements MenuProvider
     private void sendToSlots(IItemHandler slots) {
         for (int index = 0; index < TARGET_SLOT_COUNT; index++) {
             int slot = targetSlots[index];
-            ItemStack stack = invItemStackHandler.getStackInSlot(FIRST_ITEM_SLOT + index);
+            ItemStack stack = getStackToSend(index);
             if (slot >= 0 && slot < slots.getSlots() && !stack.isEmpty() && slots.insertItem(slot, stack.copyWithCount(1), false).isEmpty()) {
                 stack.shrink(1);
+                inventoryChanged();
             }
         }
     }

@@ -9,32 +9,39 @@
     },
     {
       "type": "patchouli:text",
-      "text": "The Integrated Block recombines ingredients placed in fixed slots. Each recipe requires a minimum frame tier, shown with the recipe display.$(br2)Nearby valid materials are collected automatically. A redstone signal stops this collection without disabling the crafting process."
+      "text": "The Integrated Block has eight slots, each holding a single item. Recipes check every slot; blank positions must stay empty. JEI shows the required frame tier.$(br2)It collects dropped items nearby that can serve as ingredients. A redstone signal stops only this collection. Products are thrown out above the block."
     },
     {
       "type": "patchouli:image",
-      "title" : "Tier 1 Frame",
-      "images": ["dustandash:patchouli_books/dustandash_guide_book/imgs/integrated_block_1.png"],
+      "title": "Tier 1 Frame",
+      "images": [
+        "dustandash:patchouli_books/dustandash_guide_book/imgs/integrated_block_1.png"
+      ],
       "text": "The first frame extends the range of recipes the block can perform."
     },
     {
       "type": "patchouli:image",
-      "title" : "Tier 2 Frame",
-      "images": ["dustandash:patchouli_books/dustandash_guide_book/imgs/integrated_block_2.png"],
+      "title": "Tier 2 Frame",
+      "images": [
+        "dustandash:patchouli_books/dustandash_guide_book/imgs/integrated_block_2.png"
+      ],
       "text": "The second frame supports more complex combinations."
     },
     {
       "type": "patchouli:image",
-      "title" : "Tier 3 Frame",
-      "images": ["dustandash:patchouli_books/dustandash_guide_book/imgs/integrated_block_3.png"],
+      "title": "Tier 3 Frame",
+      "images": [
+        "dustandash:patchouli_books/dustandash_guide_book/imgs/integrated_block_3.png"
+      ],
       "text": "The third frame is the current highest tier."
-    }
-  ,
+    },
     {
       "type": "patchouli:image",
-      "title" : "Beacon Assistance",
-      "images": ["dustandash:patchouli_books/dustandash_guide_book/imgs/integrated_block_b.png"],
-      "text": "A Beacon positioned two blocks below the Integrated Block causes each completed recipe to produce a second copy.$(br)This works with every frame tier."
+      "title": "Beacon Assistance",
+      "images": [
+        "dustandash:patchouli_books/dustandash_guide_book/imgs/integrated_block_b.png"
+      ],
+      "text": "A Beacon two blocks below doubles every recipe's output at any frame tier."
     }
   ]
 }

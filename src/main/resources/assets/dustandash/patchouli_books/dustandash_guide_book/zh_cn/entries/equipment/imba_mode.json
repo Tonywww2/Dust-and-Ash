@@ -1,0 +1,16 @@
+{
+  "name": "IMBA 模式",
+  "icon": "dustandash:apotheosis_crystal",
+  "category": "dustandash:equipment",
+  "sortnum": 16,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "IMBA 模式默认关闭，由配置文件 $(thing)dustandash-common.toml$() 中的 $(thing)imbaMode$() 控制。开启后，五把结晶武器与四件饰品的效果增强，部分代价与限制被取消。$(br2)此时物品说明会标明模式已生效，并按实际数值显示。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "本章只说明装备的作用。需要数值时，将指针停在物品上：$(br)$(thing)Shift$()：显示具体数值$(br)$(thing)Alt$()：显示详细说明$(br2)这些数值受配置文件影响，应以物品说明为准。"
+    }
+  ]
+}

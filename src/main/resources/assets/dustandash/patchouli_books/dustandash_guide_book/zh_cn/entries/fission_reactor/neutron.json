@@ -13,7 +13,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "现有中子合成都要求材料达到 1280 个中子，并会消耗充满的材料。可接受中子的具体物品由数据标签规定；JEI 会显示每种配方所需的物品、数量与附加材料。$(br2)以下页面列出当前六种中子合成。"
+      "text": "现有中子合成都要求材料达到 1280 个中子，并会消耗充满的材料。可接受中子的具体物品由数据标签规定；JEI 会显示每种配方所需的物品、数量与附加材料。$(br2)以下页面列出当前九种中子合成。"
     },
     {
       "type": "patchouli:crafting",
@@ -22,6 +22,7 @@
     },
     {
       "type": "patchouli:crafting",
+      "title": "电子与金刚不坏",
       "recipe": "dustandash:crafting/neutron_electron",
       "recipe2": "dustandash:crafting/neutron_indestructible"
     },
@@ -29,6 +30,25 @@
       "type": "patchouli:crafting",
       "recipe": "dustandash:crafting/neutron_titanium",
       "recipe2": "dustandash:crafting/neutron_tungsten"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(item)神化之结晶$()与$(item)腐化之结晶$()吸满中子后，可以分别与光之魂、纯暗合成$(item)光之结晶$()与$(item)黑之结晶$()。$(br2)光之结晶与黑之结晶再各自吸满中子，便可合成$(item)无之结晶$()。三者依次用于光铸法环、黑铸法环与虚数之戒。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "title": "光之结晶",
+      "recipe": "dustandash:crafting/neutron_eternal_light_crystal"
+    },
+    {
+      "type": "patchouli:crafting",
+      "title": "黑之结晶",
+      "recipe": "dustandash:crafting/neutron_forever_dark_crystal"
+    },
+    {
+      "type": "patchouli:crafting",
+      "title": "无之结晶",
+      "recipe": "dustandash:crafting/neutron_void_crystal"
     }
   ]
 }

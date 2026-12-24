@@ -1,0 +1,27 @@
+{
+  "name": "Gems",
+  "icon": "dustandash:metal_gem",
+  "category": "dustandash:material",
+  "sortnum": 8,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Any existing gem, such as a Diamond, Emerald or Lapis Lazuli, a $(item)Bowl with Dust$() and seven of one $(l:dust/basic_dust)Basic Dust$(/l) make the matching gem.$(br2)Gems infuse $(l:fission_reactor/fuel)fission fuel$(/l). Earth and Metal Gems are also used for $(l:equipment/rock_solid)Rock Solid$(/l)."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dustandash:crafting/bowl_with_dust",
+      "recipe2": "dustandash:crafting/metal_gem"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dustandash:crafting/life_gem",
+      "recipe2": "dustandash:crafting/order_gem"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dustandash:crafting/fire_gem",
+      "recipe2": "dustandash:crafting/earth_gem"
+    }
+  ]
+}

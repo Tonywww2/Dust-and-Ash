@@ -1,0 +1,33 @@
+{
+  "name": "Titanium and Alloys",
+  "icon": "dustandash:titanium_ingot",
+  "category": "dustandash:material",
+  "sortnum": 5,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Titanium starts from $(item)Mantle Mixture$():$(br)1. With a Tier 2 frame, combine it with Sand, Gunpowder and Nether Quartz into a $(item)Titanium Sand Block$().$(br)2. Separate the block with $(l:material/solvent)Grind Solvents$(/l) into $(item)Raw Titanium Sand$().$(br)3. With a Tier 1 frame, add Reductant and Dust of Crystallize to get $(item)Titanium Sand$()."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "4. Blast the Titanium Sand for 300 seconds into $(item)Titanium Scrap$().$(br)5. Craft three scraps into a $(item)Titanium Chunk$().$(br)6. Smelt the chunk into a $(item)Titanium Ingot$().$(br2)Iron Ingots full of neutrons and Electrons also make Titanium Ingots; see $(l:fission_reactor/neutron)Neutron Bombardment$(/l)."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "The $(l:ash/ionizer)Ionizer$(/l) makes both alloys over a lava source, from Dust of Smelt, Hydrogen and Dust of Metamorphose.$(br2)Electrodes:$(br)$(thing)Tungsten and Titanium$(): Titanium Tungsten Alloy, 4 Electrons$(br)$(thing)Aluminum and Titanium$(): Titanium Aluminum Alloy, 3 Electrons$(br2)The electrodes and the lava are consumed."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dustandash:crafting/mantle_mixture",
+      "recipe2": "dustandash:crafting/titanium_chunk"
+    },
+    {
+      "type": "patchouli:blasting",
+      "recipe": "dustandash:smelting/titanium_scrap"
+    },
+    {
+      "type": "patchouli:smelting",
+      "recipe": "dustandash:smelting/titanium_ingot"
+    }
+  ]
+}

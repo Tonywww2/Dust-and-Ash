@@ -1,0 +1,24 @@
+{
+  "name": "金属",
+  "icon": "dustandash:nickel_ingot",
+  "category": "dustandash:material",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "多数金属以$(item)秩序之尘$()与$(item)金属之尘$()为原料，在$(l:dust/integrated_block)聚合方块$(/l)中制成，部分还需要其他尘。所需框架：$(br)$(thing)无框架$()：铁、金$(br)$(thing)一级$()：铜、锡、镍$(br)$(thing)二级$()：铅、银$(br)$(thing)三级$()：铝、锇、铀$(br2)尘的摆放位置见 JEI。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(l:ash/ionizer)万用电解机$(/l)可以增产已有的金属。机器正下方放置水源，内部放入$(l:material/titanium)地幔混合物$(/l)、$(l:material/solvent)氧$(/l)与大地之尘，两侧电极分别为该金属的锭与石墨电极。$(br2)每次消耗 1 个电子与下方水源，产出 2 至 3 个金属锭，电极不消耗。除银以外，前一页列出的金属都可以增产。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "烬钢以铁锭、木炭与$(item)烬$()为原料。一级框架下，聚合方块将其制成$(item)烬钢锭粗料$()，再放入高炉烧炼为$(item)烬钢锭$()。九个烬钢锭可以合成一个$(item)烬钢块$()，也可以拆回。$(br2)钛与钨各有独立的加工路线，见$(l:material/titanium)钛与钛合金$(/l)和$(l:material/tungsten)钨$(/l)。"
+    },
+    {
+      "type": "patchouli:blasting",
+      "recipe": "dustandash:smelting/ash_steel_ingot"
+    }
+  ]
+}

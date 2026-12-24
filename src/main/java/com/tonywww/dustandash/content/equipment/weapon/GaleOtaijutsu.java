@@ -26,13 +26,26 @@ import java.util.Objects;
 
 /** Throws its wielder into the air when used on a block; the longer the fall, the harder the next hit. */
 public class GaleOtaijutsu extends PlatformGeoSword {
+    private static final String LEAP = "leap";
+    private static final String STRIKE = "strike";
+    /** Falling further than after a jump, in blocks, makes a hit a strike from the air. */
+    private static final double STRIKE_FALL = 1.5D;
+
     public GaleOtaijutsu(ToolTier tier, int damage, float speed, Properties properties) {
-        super(tier, damage, speed, properties, "gale_otaijutsu");
+        super(tier, damage, speed, properties, "gale_otaijutsu", LEAP, STRIKE);
+    }
+
+    @Override
+    protected int blendTicks(String action) {
+        return 1;
     }
 
     @Override
     public boolean onLeftClickEntity(ItemStack stack, Player player, Entity entity) {
-        if (!player.level().isClientSide()) {
+        if (player.level() instanceof ServerLevel level) {
+            if (player.fallDistance > STRIKE_FALL) {
+                play(player, stack, level, STRIKE);
+            }
             if (entity instanceof LivingEntity target) {
                 player.addEffect(StatusEffect.HASTE.of(90, Math.max(0, Math.min((int) (player.fallDistance * 1.75), 100))));
                 player.addEffect(StatusEffect.SPEED.of(300, 1));
@@ -58,6 +71,7 @@ public class GaleOtaijutsu extends PlatformGeoSword {
                 serverLevel.sendParticles(ParticleTypes.CLOUD, player.getX(), player.getY() + 0.5D, player.getZ(), 50, 0, -0.5, 0, 1);
                 level.playSound(null, player.blockPosition(), SoundEvents.PISTON_EXTEND, SoundSource.PLAYERS, 1F, 1F);
                 PlatformPlayers.startCooldown(player, this, ImbaRules.galeCooldownTicks());
+                play(player, stack, serverLevel, LEAP);
                 if (player instanceof ServerPlayer serverPlayer) {
                     player.setDeltaMovement(motion);
                     serverPlayer.connection.send(new ClientboundSetEntityMotionPacket(player));

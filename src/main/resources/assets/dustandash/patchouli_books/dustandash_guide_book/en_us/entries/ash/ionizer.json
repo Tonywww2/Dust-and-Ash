@@ -4,6 +4,14 @@
   "category": "dustandash:ash",
   "pages": [
     {
+      "type": "patchouli:text",
+      "text": "$(item)Electrons$() power the Ionizer. First place the block the recipe requires directly below; a liquid must be a source block. Then insert the main material, container, Dust, both electrodes and enough Electrons as JEI shows.$(br2)If the block or any input differs, the machine stops."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "When a run ends, the Electrons and the three regular inputs are consumed. Whether the electrodes are consumed depends on the recipe. The block below is replaced, and up to four stacks of items are released there.$(br2)JEI shows the blocks before and after, Electron cost, processing time and electrode use."
+    },
+    {
       "type": "patchouli:crafting",
       "recipe": "dustandash:crafting/ionizer"
     }

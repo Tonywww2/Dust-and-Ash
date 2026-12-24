@@ -1,0 +1,24 @@
+{
+  "name": "Carbon and Electrodes",
+  "icon": "dustandash:graphite_electrode",
+  "category": "dustandash:material",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "A Block of Coal separates into 5 $(item)Carbon Dust$() and 1 Dust of Earth in the $(l:ash/centrifuge)Centrifuge$(/l).$(br2)Carbon Dust and String make $(item)Raw Carbon Fiber$(), blasted into $(item)Carbon Fiber$(). Six of these with Paper and a Slimeball form a $(item)Carbon Fiber Plate$() under a Tier 2 frame."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "The $(l:dust/milling_machine)Milling Machine$(/l) turns the plate into scraps. Arrange scraps and Carbon Dust in the pattern and use $(item)Dust of Crystallize$() as the catalyst to make a $(item)Graphite Electrode$().$(br2)Most Ionizer recipes need one. So do the $(l:equipment/crystal)six crystals$(/l) and $(l:equipment/titanium_alloy)titanium alloy equipment$(/l)."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dustandash:crafting/raw_carbon_fiber"
+    },
+    {
+      "type": "patchouli:blasting",
+      "recipe": "dustandash:smelting/carbon_fiber"
+    }
+  ]
+}

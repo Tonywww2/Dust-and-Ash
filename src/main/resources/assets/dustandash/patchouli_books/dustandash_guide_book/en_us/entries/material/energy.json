@@ -1,0 +1,16 @@
+{
+  "name": "Energy, Light, Dark",
+  "icon": "dustandash:pure_energy",
+  "category": "dustandash:material",
+  "sortnum": 7,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "The $(l:dust/integrated_block)Integrated Block$(/l) makes $(item)Pure Energy$() from Energized Dust and Electrons: seven with a Tier 1 frame, or two with a Tier 3 frame and one $(l:material/carbon)Carbon Dust$(/l).$(br2)It is used for Wooden Tool Handles, Power Converters, the $(l:fission_reactor/neutron)Void Crystal$(/l) and $(l:equipment/nano_machine)Nano Machines$(/l)."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Put Pure Energy in the upper input of the $(l:ash/centrifuge)Centrifuge$(/l) and a Water Bottle in the lower one to obtain one $(item)Soul of Light$() and one $(item)Pure Darkness$(). This takes long; a $(l:ash/centrifuge_accelerator)Centrifuge Accelerator$(/l) shortens it.$(br2)Both are used for the $(l:equipment/crystal)six crystals$(/l) and the reactor controller, and respectively for the $(l:fission_reactor/neutron)Eternal Light and Forever Dark Crystals$(/l)."
+    }
+  ]
+}

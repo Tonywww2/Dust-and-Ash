@@ -5,24 +5,28 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "There are five Basic Dusts: $(item)Metal Dust$(), $(item)Life Dust$(), $(item)Order Dust$(), $(item)Fire Dust$() and $(item)Earth Dust$().$(br2)The $(item)Hand Vacuum$() recovers only the heavier group: Metal, Order and Earth."
+      "text": "There are five Basic Dusts: $(item)Dust of Metal$(), $(item)Life$(), $(item)Order$(), $(item)Fire$() and $(item)Earth$().$(br2)Use a $(l:dust/vacuum)Hand Vacuum$(/l) on settled Dust. Success removes the layer and may yield Dust of Metal, Order or Earth. Failure leaves the layer in place."
     },
     {
       "type": "patchouli:spotlight",
-      "title" : "Heavier Dusts",
+      "title": "Collected by Hand",
       "item": "tag:dustandash:lv1_dust",
-      "text": "Metal, Order and Earth Dust can be recovered by either vacuum."
+      "text": "Either vacuum can recover Dust of Metal, Order and Earth. Each successful use costs the Hand Vacuum durability."
     },
     {
       "type": "patchouli:text",
-      "text": "Life and Fire Dust belong to the lighter group. Recovering all five Basic Dusts requires an $(item)Iron Vacuum$() powered by Energized Dust."
+      "text": "Dust of Life and Fire require an $(l:dust/vacuum)Iron Vacuum$(/l) powered by $(item)Energized Dust$(). At least one portion must be carried in the inventory. An extraction always removes the layer and wears the tool, but only has a configured chance to consume fuel.$(br2)It can recover several portions at once, from all five Basic Dusts."
     },
     {
       "type": "patchouli:spotlight",
-      "title" : "Lighter Dusts",
+      "title": "Collected with Power",
       "item": "tag:dustandash:lv2_dust",
-      "text": "Life and Fire Dust require the Iron Vacuum."
+      "text": "Dust of Life and Fire appear only in what the Iron Vacuum recovers."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dustandash:crafting/hand_vacuum",
+      "recipe2": "dustandash:crafting/iron_vacuum"
     }
-
   ]
 }

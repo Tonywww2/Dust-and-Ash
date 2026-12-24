@@ -5,14 +5,13 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Ten Advanced Dusts are currently known. Unlike the five Basic Dusts, each describes a more specific process: reproduction, inheritance, metamorphosis, crystallization, seepage, extinguishing, absorption, smelting, blocking or laceration."
+      "text": "There are ten Advanced Dusts: Reproduce, Inherit, Metamorphose, Crystallize, Seep, Extinguish, Absorb, Smelt, Blocking and Lacerate.$(br2)All are made in the $(l:dust/integrated_block)Integrated Block$(/l). Input positions and the lowest frame tier differ, so check the recipe in JEI first."
     },
     {
       "type": "patchouli:spotlight",
-      "title" : "Advanced Dusts",
+      "title": "Advanced Dusts",
       "item": "tag:dustandash:lv3_dust",
-      "text": "These Dusts are used where a recipe requires a particular transformation rather than a basic element."
+      "text": "Advanced Dusts serve specific processing and crafting recipes. The name tells the branch it belongs to; none replaces a Basic Dust."
     }
-
   ]
 }

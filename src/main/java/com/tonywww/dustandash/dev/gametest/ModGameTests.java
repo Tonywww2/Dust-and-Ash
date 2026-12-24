@@ -9,6 +9,7 @@ public final class ModGameTests {
         RecipeTests.register();
         ItemDataTests.register();
         EquipmentTests.register();
+        GeoSwordTests.register();
         MachineTests.register();
         CentrifugeTests.register();
         RecyclerTests.register();

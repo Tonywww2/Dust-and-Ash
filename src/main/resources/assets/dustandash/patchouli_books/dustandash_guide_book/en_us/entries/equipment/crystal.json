@@ -1,0 +1,24 @@
+{
+  "name": "Crystals and Forging",
+  "icon": "dustandash:silver_crystal",
+  "category": "dustandash:equipment",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "The $(l:dust/milling_machine)Milling Machine$(/l) makes six crystals, used for crystal weapons, Judgement and the reactor controller. Each needs $(l:material/carbon)Graphite Electrodes$(/l), titanium scraps, Advanced Dusts, and $(l:material/energy)light or darkness$(/l).$(br2)The Parasitism Crystal also needs a Wind Crystal. With $(l:fission_reactor/neutron)neutrons$(/l), the Apotheosis and Depravity Crystals lead on to light and dark ones."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Main materials:$(br)$(thing)Wind$(): Feathers, White Carpet$(br)$(thing)Fire$(): Blaze Rods, Netherite Scrap$(br)$(thing)Silver$(): Silver Ingots, Lightning Rods, End Rods$(br)$(thing)Parasitism$(): Ghast Tears, Echo Shards$(br)$(thing)Depravity$(): Fermented Spider Eyes, both Mushroom Blocks$(br)$(thing)Apotheosis$(): Nether Stars, Bottles o' Enchanting, Prismarine Shards$(br2)JEI shows full patterns."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Forge in the $(l:ash/ionizer)Ionizer$(/l):$(br)1. Place $(item)Crying Obsidian$() directly below.$(br)2. Insert 16 Electrons, the titanium alloy sword (Judgement: Titanium Tungsten Alloy) and two further materials.$(br)3. Use the crystal and a Graphite Electrode as electrodes.$(br2)The sword and both electrodes are consumed and the block becomes Obsidian. Enchantments and names of the old sword are lost."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(l:equipment/gale_otaijutsu)Gale Otaijutsu$(/l): Straight Sword, Wind$(br)$(l:equipment/sunburn_mega_sword)Sunburn Mega Sword$(/l): Great Sword, Fire$(br)$(l:equipment/white_lightning)疾風迅雷$(/l): Straight Sword, Silver$(br)$(l:equipment/lord_of_blood)Lord Of Blood$(/l): Great Sword, Parasitism$(br)$(l:equipment/rotten_blade)Rotten Blade$(/l): Straight Sword, Depravity$(br)$(l:equipment/judgement)Judgement$(/l): Tungsten Alloy, Apotheosis$(br2)Titanium Ingots repair the five weapons; fire and lava do not destroy them."
+    }
+  ]
+}

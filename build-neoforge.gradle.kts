@@ -77,6 +77,7 @@ dependencies {
 
     testImplementation(platform("org.junit:junit-bom:5.11.4"))
     testImplementation("org.junit.jupiter:junit-jupiter")
+    testImplementation("com.google.code.gson:gson:2.10.1")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 }
 
@@ -85,6 +86,7 @@ tasks.test {
     useJUnitPlatform()
     inputs.dir(rootProject.file("src/main/java"))
     inputs.dir(rootProject.file("src/test"))
+    inputs.dir(rootProject.file("src/main/resources"))
 }
 
 sourceSets.main {

@@ -4,6 +4,10 @@
   "category": "dustandash:ash",
   "pages": [
     {
+      "type": "patchouli:text",
+      "text": "Place the Ash Collector directly below a Furnace, Blast Furnace or Smoker. It takes finished items from the output slot above. While the furnace burns, it also has a configured chance to produce $(item)Ash$().$(br2)Its two slots hold Ash and finished items. If the items differ or a slot is full, that part waits."
+    },
+    {
       "type": "patchouli:crafting",
       "recipe": "dustandash:crafting/ash_collector"
     }

@@ -1,0 +1,16 @@
+{
+  "name": "Echo Activator",
+  "icon": "dustandash:echo_activator",
+  "category": "dustandash:equipment",
+  "sortnum": 15,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "A Sculk Shrieker placed by hand cannot summon a Warden. Use an $(item)Echo Activator$() on it to give it that property.$(br2)Used on a Cake, it turns the Cake into such a Sculk Shrieker. Each activator works 2 times.$(br2)It is also a material of $(l:equipment/lord_of_blood)Lord Of Blood$(/l)."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dustandash:crafting/echo_activator"
+    }
+  ]
+}

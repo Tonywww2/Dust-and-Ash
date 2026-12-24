@@ -1,0 +1,18 @@
+{
+  "name": "Light Forged Halo",
+  "icon": "dustandash:light_forged_halo",
+  "category": "dustandash:equipment",
+  "sortnum": 9,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Made like a $(l:equipment/crystal)forged weapon$(/l), but with 64 Electrons: an $(l:fission_reactor/neutron)Eternal Light Crystal$(/l), a Beacon and an Enchanted Golden Apple, with a Nether Star and a Graphite Electrode as electrodes.$(br2)Worn in the back slot, it raises attack damage and attack speed."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "title": "Light Staff",
+      "item": "dustandash:light_forged_halo",
+      "text": "When the wearer deals damage while either side stands in strong light, a Light Staff falls on the target. It hurts the target first, then nearby creatures that are not allies.$(br2)A short cooldown follows, shown at the upper left of the screen."
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "name": "雨之晶块与日之晶块",
+  "icon": "dustandash:rain_crystal",
+  "category": "dustandash:equipment",
+  "sortnum": 14,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "使用$(item)雨之晶块$()，当前世界开始降雨。使用$(item)日之晶块$()，降雨停止，下一次降雨的计时重新开始。$(br2)晶块使用后消耗，同种晶块须等待 10 秒才能再次使用。雨之晶块还可以与铁桶合成水桶。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dustandash:crafting/rain_crystal",
+      "recipe2": "dustandash:crafting/sun_crystal"
+    }
+  ]
+}

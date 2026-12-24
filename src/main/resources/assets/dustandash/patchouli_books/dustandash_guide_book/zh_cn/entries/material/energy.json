@@ -1,0 +1,16 @@
+{
+  "name": "纯净能量与光暗",
+  "icon": "dustandash:pure_energy",
+  "category": "dustandash:material",
+  "sortnum": 7,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(item)纯净能量$()由$(l:dust/integrated_block)聚合方块$(/l)以注能尘与电子制成。一级框架需要 7 个电子；三级框架加入一份$(l:material/carbon)碳粉$(/l)后，只需 2 个电子。$(br2)它用于木质工具手柄、动力转化器、$(l:fission_reactor/neutron)无之结晶$(/l)与$(l:equipment/nano_machine)纳米机器$(/l)。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "将纯净能量放入$(l:ash/centrifuge)离心机$(/l)的上方输入格，水瓶放入下方输入格，可以分离出一份$(item)光之魂$()与一份$(item)纯暗$()。这次分离耗时较长，$(l:ash/centrifuge_accelerator)离心加速器$(/l)可以将其缩短。$(br2)光之魂与纯暗用于$(l:equipment/crystal)六种结晶$(/l)与反应堆控制器，也分别用于$(l:fission_reactor/neutron)光之结晶与黑之结晶$(/l)。"
+    }
+  ]
+}

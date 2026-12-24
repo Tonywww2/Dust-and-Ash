@@ -1,0 +1,29 @@
+{
+  "name": "木炭与石材",
+  "icon": "dustandash:log_pile",
+  "category": "dustandash:material",
+  "sortnum": 9,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(item)原木捆$()由原木与木棍合成，在熔炉中烧炼为 6 个木炭。$(br)$(item)冷却的岩浆块$()由下界岩、黏液球、燃烧之尘与圆石合成，在高炉中烧炼为岩浆块。$(br)$(item)平滑圆石$()由石头与圆石合成，也是可以承接$(l:dust/dust_source)沉降之尘$(/l)的方块。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dustandash:crafting/log_pile",
+      "recipe2": "dustandash:crafting/cooled_magma_block"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dustandash:crafting/smooth_cobblestone"
+    },
+    {
+      "type": "patchouli:smelting",
+      "recipe": "dustandash:smelting/charcoal"
+    },
+    {
+      "type": "patchouli:blasting",
+      "recipe": "dustandash:smelting/magma_block"
+    }
+  ]
+}

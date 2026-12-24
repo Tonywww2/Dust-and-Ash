@@ -1,0 +1,24 @@
+{
+  "name": "碳与石墨电极",
+  "icon": "dustandash:graphite_electrode",
+  "category": "dustandash:material",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "煤炭块在$(l:ash/centrifuge)离心机$(/l)中分离出 5 份$(item)碳粉$()与 1 份大地之尘。$(br2)碳粉与线合成$(item)碳纤维丝$()，在高炉中烧炼为$(item)碳纤维捆$()。六捆碳纤维再与纸、黏液球在二级框架下聚合为$(item)碳纤维板$()。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "碳纤维板可在$(l:dust/milling_machine)铣床和装配台$(/l)中加工为碎屑。以碎屑与碳粉摆出图案，催化材料使用$(item)结晶之尘$()，即可制成$(item)石墨电极$()。$(br2)石墨电极用于万用电解机的多数配方，也用于$(l:equipment/crystal)六种结晶$(/l)与$(l:equipment/titanium_alloy)钛合金装备$(/l)。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dustandash:crafting/raw_carbon_fiber"
+    },
+    {
+      "type": "patchouli:blasting",
+      "recipe": "dustandash:smelting/carbon_fiber"
+    }
+  ]
+}

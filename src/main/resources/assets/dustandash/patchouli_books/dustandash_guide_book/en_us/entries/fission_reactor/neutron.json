@@ -13,7 +13,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "Every current neutron recipe requires and consumes material containing 1280 neutrons. The data tag controls which items accept neutrons, while JEI shows each recipe's items, counts and additions.$(br2)The following pages list all six recipes."
+      "text": "Every current neutron recipe requires and consumes material containing 1280 neutrons. The data tag controls which items accept neutrons, while JEI shows each recipe's items, counts and additions.$(br2)The following pages list all nine recipes."
     },
     {
       "type": "patchouli:crafting",
@@ -22,6 +22,7 @@
     },
     {
       "type": "patchouli:crafting",
+      "title": "Electron, Indestructible",
       "recipe": "dustandash:crafting/neutron_electron",
       "recipe2": "dustandash:crafting/neutron_indestructible"
     },
@@ -29,6 +30,25 @@
       "type": "patchouli:crafting",
       "recipe": "dustandash:crafting/neutron_titanium",
       "recipe2": "dustandash:crafting/neutron_tungsten"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Once full of neutrons, an $(item)Apotheosis Crystal$() and a $(item)Depravity Crystal$() are crafted with Souls of Light and Pure Darkness into an $(item)Eternal Light Crystal$() and a $(item)Forever Dark Crystal$().$(br2)These two, each filled again, form a $(item)Void Crystal$(). The three make the Light Forged Halo, Dark Forged Halo and Imaginary Ring."
+    },
+    {
+      "type": "patchouli:crafting",
+      "title": "Eternal Light Crystal",
+      "recipe": "dustandash:crafting/neutron_eternal_light_crystal"
+    },
+    {
+      "type": "patchouli:crafting",
+      "title": "Forever Dark Crystal",
+      "recipe": "dustandash:crafting/neutron_forever_dark_crystal"
+    },
+    {
+      "type": "patchouli:crafting",
+      "title": "Void Crystal",
+      "recipe": "dustandash:crafting/neutron_void_crystal"
     }
   ]
 }

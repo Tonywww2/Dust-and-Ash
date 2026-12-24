@@ -102,6 +102,37 @@ final class CraftingCheck {
 
     private static boolean matches(CraftingRecipe recipe, List<ItemStack> grid, ServerLevel level) {
         //? if forge {
+        return recipe.matches(table(grid), level);
+        //?} else {
+        /*return recipe.matches(CraftingInput.of(SIDE, SIDE, grid), level);
+        *///?}
+    }
+
+    /** What a crafting table makes of {@code items}, one in each place; empty if no recipe takes them. */
+    static ItemStack craft(List<ItemStack> items, ServerLevel level) {
+        List<ItemStack> grid = new ArrayList<>(Collections.nCopies(SIDE * SIDE, ItemStack.EMPTY));
+        for (int slot = 0; slot < items.size(); slot++) {
+            grid.set(slot, items.get(slot).copy());
+        }
+        //? if forge {
+        TransientCraftingContainer table = table(grid);
+        return level.getRecipeManager().getRecipeFor(RecipeType.CRAFTING, table, level)
+            .map(recipe -> recipe.assemble(table, level.registryAccess())).orElse(ItemStack.EMPTY);
+        //?}
+        //? if neoforge && <26.1 {
+        /*CraftingInput table = CraftingInput.of(SIDE, SIDE, grid);
+        return level.getRecipeManager().getRecipeFor(RecipeType.CRAFTING, table, level)
+            .map(holder -> holder.value().assemble(table, level.registryAccess())).orElse(ItemStack.EMPTY);
+        *///?}
+        //? if >=26.1 {
+        /*CraftingInput table = CraftingInput.of(SIDE, SIDE, grid);
+        return level.recipeAccess().getRecipeFor(RecipeType.CRAFTING, table, level)
+            .map(holder -> holder.value().assemble(table)).orElse(ItemStack.EMPTY);
+        *///?}
+    }
+
+    //? if forge {
+    private static TransientCraftingContainer table(List<ItemStack> grid) {
         TransientCraftingContainer container = new TransientCraftingContainer(new AbstractContainerMenu(null, -1) {
             @Override
             public ItemStack quickMoveStack(Player player, int slot) {
@@ -116,9 +147,7 @@ final class CraftingCheck {
         for (int slot = 0; slot < grid.size(); slot++) {
             container.setItem(slot, grid.get(slot));
         }
-        return recipe.matches(container, level);
-        //?} else {
-        /*return recipe.matches(CraftingInput.of(SIDE, SIDE, grid), level);
-        *///?}
+        return container;
     }
+    //?}
 }

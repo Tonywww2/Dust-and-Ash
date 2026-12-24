@@ -36,7 +36,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "Suspend the $(l:dust/dust_source)Dust Source$() above a floor that can receive Dust. The configured height determines how far below it will search.$(br)Wait for Dust to settle, then use the $(item)Hand Vacuum$() to collect it.$(br2)This first tool can recover three of the five $(l:dust/basic_dust)Basic Dusts$(/l)."
+      "text": "Suspend the $(l:dust/dust_source)Dust Source$(/l) above a floor that can receive Dust. The configured height determines how far below it will search.$(br)Wait for Dust to settle, then use the $(item)Hand Vacuum$() to collect it.$(br2)This first tool can recover three of the five $(l:dust/basic_dust)Basic Dusts$(/l)."
     }
   ]
 }

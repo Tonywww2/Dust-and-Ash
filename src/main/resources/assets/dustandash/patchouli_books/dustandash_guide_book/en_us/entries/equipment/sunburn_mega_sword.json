@@ -1,0 +1,18 @@
+{
+  "name": "Sunburn Mega Sword",
+  "icon": "dustandash:sunburn_mega_sword",
+  "category": "dustandash:equipment",
+  "sortnum": 4,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(l:equipment/crystal)Forge$(/l) it from a Titanium Alloy Great Sword, $(l:material/solvent)Grind Solvents$(/l), a Scute and a $(item)Fire Crystal$().$(br2)Its hits ignite the target and grant the wielder Fire Resistance."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "title": "Explosion",
+      "item": "dustandash:sunburn_mega_sword",
+      "text": "The first hit after the cooldown causes an explosion centered on the wielder and starts the cooldown again. Attacks in between do not explode.$(br2)The blast breaks no blocks and spares the wielder, but reaches every other creature nearby."
+    }
+  ]
+}

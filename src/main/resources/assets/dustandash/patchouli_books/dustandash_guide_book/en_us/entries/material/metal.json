@@ -1,0 +1,24 @@
+{
+  "name": "Metals",
+  "icon": "dustandash:nickel_ingot",
+  "category": "dustandash:material",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Most metals are made from $(item)Dust of Order$() and $(item)Dust of Metal$() in the $(l:dust/integrated_block)Integrated Block$(/l), some with further Dusts. Required frame:$(br)$(thing)None$(): Iron, Gold$(br)$(thing)Tier 1$(): Copper, Tin, Nickel$(br)$(thing)Tier 2$(): Lead, Silver$(br)$(thing)Tier 3$(): Aluminum, Osmium, Uranium$(br2)JEI shows the slots."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "The $(l:ash/ionizer)Ionizer$(/l) multiplies a metal. Place a water source below it, insert $(l:material/titanium)Mantle Mixture$(/l), $(l:material/solvent)Oxygen$(/l) and Dust of Earth, and use an ingot of the metal and a Graphite Electrode as electrodes.$(br2)Each run spends 1 Electron and the water, yields 2 to 3 ingots and keeps the electrodes. All metals listed before except Silver qualify."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Ash Steel starts from Iron Ingots, Charcoal and $(item)Ash$(). With a Tier 1 frame, the Integrated Block turns them into $(item)Raw Ash Steel$(), which a blast furnace refines into $(item)Ash Steel Ingots$(). Nine ingots craft into a $(item)Block of Ash Steel$() and back.$(br2)Titanium and tungsten follow their own routes: see $(l:material/titanium)Titanium and Alloys$(/l) and $(l:material/tungsten)Tungsten$(/l)."
+    },
+    {
+      "type": "patchouli:blasting",
+      "recipe": "dustandash:smelting/ash_steel_ingot"
+    }
+  ]
+}

@@ -1,3 +1,43 @@
+# Dust and Ash 0.2.4
+
+New on all versions:
+
+- The Eternal Light Crystal, the Forever Dark Crystal and the Void Crystal can be made. Their recipes need other crystals that a fission reactor has filled with neutrons. The Light Forged Halo, the Dark Forged Halo and the Imaginary Ring, which need these crystals, can now be made in survival.
+- New 3D models and textures for the Titanium Alloy Straight Sword, Titanium Alloy Great Sword, Gale Otaijutsu, Sunburn Mega Sword, 疾風迅雷, Lord Of Blood and Rotten Blade.
+- New animations for the 疾風迅雷, the Lord Of Blood and the Gale Otaijutsu, with parts that shine in the dark:
+  - The 疾風迅雷 aims, recoils and flashes when it shoots, and its shots can be seen as lightning. It draws lightning out of its target when it gains charges, and lightning strikes it when its charges are released. The blade shows whether it has charges and whether they are released.
+  - The Lord Of Blood lights one of its points for every charge. It has new animations for its circle, for the strike at the end, for letting go early and for spending the charges.
+  - The Gale Otaijutsu spreads its feathers in a whirl of wind when it throws its wielder into the air, and a hit out of a fall leaves a cut of wind.
+- New textures for 37 items: dusts, crystals, gears and other machine parts, the Soul of Light, the Pure Darkness, the Nano Machine and trinkets. New textures for 11 blocks: Strengthened Cement, Titanium Sand Block, Energized Cobblestone, the Integrated Frames, the Centrifuge Accelerators and the Automatic Milling Recycler.
+- Judgement has an icon of its own instead of the one of the Apotheosis Crystal.
+
+Changed on all versions:
+
+- Judgement, which is a necklace, is now made of a Titanium Tungsten Alloy instead of a Titanium Alloy Great Sword.
+
+New in the guide book, which 26.4.1 does not have:
+
+- A chapter on materials: metals, alloys, gems, solvents, energy and machine parts.
+- A chapter on equipment: weapons, armor, tools, trinkets, crystals and the Nano Machine.
+- Entries on the Item Sender, the vacuums, and the fuel and coolant of the fission reactor.
+- The English pages now tell as much as the Chinese ones. The entry on building a fission reactor has all steps.
+
+Fixed on all versions:
+
+- The Item Sender sent Placeholders into the mod's own machines. They now always stay in the sender.
+- When an Item Sender sent items into one of the mod's machines in another chunk, its own chunk was not always saved, so that the items could be in both places after the world was loaded again.
+
+Fixed on 1.20.1 and 1.21.1:
+
+- On a server, the Lord Of Blood went on with its circle after it was let go early.
+- Two players with a Lord Of Blood saw both weapons move when one of them used it.
+
+Fixed on 26.1.2 and 26.4.1:
+
+- The icons of the Gale Otaijutsu and the Lord Of Blood were cut off at the edges of their slots.
+
+Available for Minecraft 1.20.1 Forge and Minecraft 1.21.1, 26.1.2 and 26.4.1 NeoForge.
+
 # Dust and Ash 0.2.3
 
 New versions:

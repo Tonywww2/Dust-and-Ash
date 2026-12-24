@@ -1,0 +1,30 @@
+{
+  "name": "吸尘器",
+  "icon": "dustandash:iron_vacuum",
+  "category": "dustandash:dust",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "两种吸尘器都对$(l:dust/dust_source)沉降的尘$(/l)使用。成功时，尘层会被移除，残留物掉落在原处。$(br2)$(item)手摇式吸尘器$()只有一定概率成功。失败时尘层保留，工具也不损耗耐久，短暂停顿后即可再次使用。它只能取得金属、秩序与大地之尘。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(item)吸尘器$()每次都会成功，并能取得全部五种$(l:dust/basic_dust)基础尘$(/l)。使用前，背包中须备有$(item)注能尘$()；每次抽取有一定概率消耗一份。$(br2)缺少注能尘时，尘层与耐久都不会减少。吸尘器可以在铁砧上用铁锭修复。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dustandash:crafting/hand_vacuum",
+      "recipe2": "dustandash:crafting/iron_vacuum"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "title": "注能尘",
+      "item": "dustandash:dust_with_energy",
+      "text": "金属之尘在熔炉中烧炼后成为注能尘。三级框架下，$(l:dust/integrated_block)聚合方块$(/l)可用金属之尘与燃烧之尘一次制成 12 份。"
+    },
+    {
+      "type": "patchouli:smelting",
+      "recipe": "dustandash:smelting/dust_with_energy"
+    }
+  ]
+}

@@ -142,7 +142,7 @@ final class IonizerRecipes {
             .save(out, "ionizer/light_forged_halo");
 
         ionize(Blocks.CRYING_OBSIDIAN, Blocks.OBSIDIAN)
-            .input(EquipmentItems.TITANIUM_ALLOY_GREAT_SWORD)
+            .input(MaterialItems.TITANIUM_TUNGSTEN_ALLOY)
             .input(MaterialItems.BLOODY_FLINT)
             .input(MaterialItems.REDUCTANT)
             .input(ElementItems.APOTHEOSIS_CRYSTAL)

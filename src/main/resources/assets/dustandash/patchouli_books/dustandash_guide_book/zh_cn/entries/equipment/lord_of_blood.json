@@ -1,0 +1,22 @@
+{
+  "name": "鲜血君王",
+  "icon": "dustandash:lord_of_blood",
+  "category": "dustandash:equipment",
+  "sortnum": 6,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "在$(l:equipment/crystal)锻造$(/l)中使用钛合金镀钨巨剑、$(l:equipment/echo_activator)回声激活器$(/l)、闪烁的西瓜片与$(item)寄生之结晶$()。$(br2)默认在攻击冷却完全恢复后命中，持有者会恢复少量生命。"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "title": "授血仪式",
+      "item": "dustandash:lord_of_blood",
+      "text": "按住使用键直到动作完成，周围生物会受到伤害，持有者恢复生命，剑则积蓄 1 层血气。提前松开不会触发。$(br2)仪式不分敌我，附近的同伴与驯养动物也会受伤。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "血气最多 3 层，层数越高，仪式的伤害与恢复越高。前两次仪式使周围生物陷入缓慢，第二、三次还会使其陷入虚弱。$(br2)积满 3 层后不能再次发动仪式。下一次命中会耗尽全部血气，使持有者获得饱和、抗性提升与生命恢复。"
+    }
+  ]
+}

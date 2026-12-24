@@ -5,7 +5,7 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Lava can be produced through a fixed three-step process:$(br)1. Create $(item)Energized Cobblestone$().$(br)2. Use a $(item)Smithing Table$() to place it into an $(item)Energized Cobblestone Bucket$().$(br)3. Smelt the filled bucket in a $(item)Furnace$()."
+      "text": "Lava can be produced in three fixed steps:$(br)1. Craft $(item)Energized Cobblestone$().$(br)2. In a Smithing Table, use $(item)Dust of Earth$() as the template to put it into a Bucket.$(br)3. Smelt the $(item)Energized Cobblestone Bucket$() in a Furnace."
     },
     {
       "type": "patchouli:crafting",
@@ -15,7 +15,8 @@
       "type": "patchouli:spotlight",
       "item": {
         "item": "dustandash:energized_cobblestone_bucket"
-      }
+      },
+      "text": "The Smithing Table needs Dust of Earth, an empty Bucket and Energized Cobblestone. The filled bucket must still be smelted for a long time before it becomes a Lava Bucket."
     },
     {
       "type": "patchouli:smelting",

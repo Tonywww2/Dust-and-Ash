@@ -1,0 +1,45 @@
+{
+  "name": "Item Sender",
+  "icon": "dustandash:item_sender",
+  "category": "dustandash:ash",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "The Item Sender moves items into chosen slots of a distant container.$(br)1. Use a $(item)Position Selector$() on the container.$(br)2. Put the selector in the slot at the upper right.$(br)3. Fill the four item slots and enter a $(thing)Slot ID$() for each.$(br)4. Press $(thing)Save$()."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Slot IDs count from 0, the first slot of the target. All four item slots start at 0. Enter -1 or leave the field empty to stop sending from that slot; the highest ID is 127.$(br2)Every 0.2 seconds, each item slot sends one item. If the target slot is full or refuses the item, it stays in the sender."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "The target must be in the same dimension as the sender. A double chest counts as one container, numbered through both halves.$(br2)The screen shows the target coordinates, or null while no position is recorded.$(br2)Every face accepts and releases items of the four item slots. The selector is never taken out."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Slot IDs of this mod's machines:$(br)$(thing)Ionizer$(): 0 Electrons, 1 main material, 2 container, 3 Dust, 4 and 5 electrodes$(br)$(thing)Centrifuge$(): 0 main material, 1 catalyst$(br)$(thing)Milling Machine$(): 0 base material, 1 catalyst, 3 to 27 workspace$(br)$(thing)Integrated Block$(): 0 to 7 materials"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "title": "Position Selector",
+      "item": "dustandash:position_selector",
+      "text": "Use it on a block to record the position, replacing the previous one. A block with a screen opens as well; sneak to record only. The tooltip shows the coordinates and the block there."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "title": "Placeholder",
+      "item": "dustandash:placeholder",
+      "text": "A Placeholder keeps an item slot of the sender occupied and is never sent itself. The slot accepts nothing else, so items put in from outside go to the remaining slots."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dustandash:crafting/item_sender",
+      "recipe2": "dustandash:crafting/position_selector"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dustandash:crafting/placeholder",
+      "recipe2": "dustandash:crafting/redstone_vacuum_tube"
+    }
+  ]
+}

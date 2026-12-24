@@ -1,0 +1,18 @@
+{
+  "name": "Gale Otaijutsu",
+  "icon": "dustandash:gale_otaijutsu",
+  "category": "dustandash:equipment",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(l:equipment/crystal)Forge$(/l) it from a Titanium Alloy Straight Sword, $(l:material/solvent)Grind Solvents$(/l), a Scute and a $(item)Wind Crystal$().$(br2)Every hit deals extra damage, grants Haste, Speed and Resistance, and slows the target. The longer the fall before the hit, the greater the extra damage and Haste."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "title": "Gale Leap",
+      "item": "dustandash:gale_otaijutsu",
+      "text": "Used on a block, the blade throws its wielder forward and upward, then goes on cooldown.$(br2)Strike while falling to gain the falling bonus. A hit clears the fall distance gathered so far; landing counts only what follows."
+    }
+  ]
+}

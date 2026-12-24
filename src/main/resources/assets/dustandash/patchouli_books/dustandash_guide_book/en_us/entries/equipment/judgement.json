@@ -1,0 +1,18 @@
+{
+  "name": "Judgement",
+  "icon": "dustandash:judgement",
+  "category": "dustandash:equipment",
+  "sortnum": 8,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(l:equipment/crystal)Forge$(/l) it from $(l:material/titanium)Titanium Tungsten Alloy$(/l), Bloody Flint, $(l:material/solvent)Reductant$(/l) and an $(item)Apotheosis Crystal$().$(br2)Judgement is worn in the necklace slot. Its cooldown appears at the upper left of the screen."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "title": "Rejected Damage",
+      "item": "dustandash:judgement",
+      "text": "When its wearer would be hurt, Judgement cancels that damage entirely and makes the wearer invulnerable for a moment.$(br2)The cooldown starts at that point. Until it ends, damage after the invulnerability counts as usual."
+    }
+  ]
+}

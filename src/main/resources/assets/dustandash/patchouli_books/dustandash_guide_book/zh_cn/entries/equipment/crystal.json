@@ -1,0 +1,24 @@
+{
+  "name": "结晶与锻造",
+  "icon": "dustandash:silver_crystal",
+  "category": "dustandash:equipment",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "六种结晶由$(l:dust/milling_machine)铣床和装配台$(/l)制成，用于结晶武器、审判与反应堆控制器。每种都需要$(l:material/carbon)石墨电极$(/l)、重型钛板的碎屑与多种进阶尘，并按配方使用$(l:material/energy)光之魂或纯暗$(/l)。$(br2)寄生之结晶还需要一枚风之结晶。神化与腐化之结晶经$(l:fission_reactor/neutron)中子轰击$(/l)后，可以继续制成光之结晶与黑之结晶。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "各结晶的主要材料：$(br)$(thing)风$()：羽毛、白色地毯$(br)$(thing)火$()：烈焰棒、下界合金碎片$(br)$(thing)银$()：银锭、避雷针、末地烛$(br)$(thing)寄生$()：恶魂之泪、回响碎片$(br)$(thing)腐化$()：发酵蛛眼、两种蘑菇方块$(br)$(thing)神化$()：下界之星、附魔之瓶、海晶碎片$(br2)完整图案与催化材料见 JEI。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "锻造在$(l:ash/ionizer)万用电解机$(/l)中进行：$(br)1. 机器正下方放置$(item)哭泣的黑曜石$()。$(br)2. 放入 16 个电子、钛合金剑与另外两份材料。审判以钛钨合金代替剑。$(br)3. 两侧电极放入结晶与石墨电极。$(br2)剑与两侧电极都会消耗，下方方块变为黑曜石。原剑的附魔与名称不会保留。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(l:equipment/gale_otaijutsu)疾风大太刀$(/l)：直剑、风$(br)$(l:equipment/sunburn_mega_sword)日炎巨剑$(/l)：巨剑、火$(br)$(l:equipment/white_lightning)疾風迅雷$(/l)：直剑、银$(br)$(l:equipment/lord_of_blood)鲜血君王$(/l)：巨剑、寄生$(br)$(l:equipment/rotten_blade)腐败邪刃$(/l)：直剑、腐化$(br)$(l:equipment/judgement)审判$(/l)：钛钨合金、神化$(br2)五把武器都可用钛锭修复，掉入火焰或岩浆时不会烧毁。"
+    }
+  ]
+}

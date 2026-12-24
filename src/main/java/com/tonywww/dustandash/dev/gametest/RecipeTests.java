@@ -1,5 +1,6 @@
 package com.tonywww.dustandash.dev.gametest;
 
+import com.tonywww.dustandash.content.equipment.EquipmentItems;
 import com.tonywww.dustandash.content.machine.centrifuge.CentrifugeRecipe;
 import com.tonywww.dustandash.content.machine.integrated.IntegratedBlockRecipe;
 import com.tonywww.dustandash.content.machine.ionizer.IonizerRecipe;
@@ -7,7 +8,10 @@ import com.tonywww.dustandash.content.machine.milling.MillingMachineRecipe;
 import com.tonywww.dustandash.core.recipe.MachineRecipe;
 import com.tonywww.dustandash.platform.dev.GameTestContext;
 import com.tonywww.dustandash.platform.dev.PlatformGameTests;
+import com.tonywww.dustandash.platform.recipe.PlatformIngredient;
 import com.tonywww.dustandash.platform.recipe.PlatformRecipes;
+import net.minecraft.tags.ItemTags;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
@@ -16,10 +20,11 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.function.Function;
+import java.util.function.Supplier;
 
 /** The machines' recipes are all there and reach the players unchanged, and what a recipe shows is what it accepts. */
 final class RecipeTests {
-    private static final int CRAFTING_RECIPES = 117;
+    private static final int CRAFTING_RECIPES = 120;
 
     private RecipeTests() {
     }
@@ -30,6 +35,7 @@ final class RecipeTests {
         register(CentrifugeRecipe.KIND, 25, CentrifugeRecipe::results);
         register(IonizerRecipe.KIND, 24, IonizerRecipe::results);
         PlatformGameTests.register("recipe/crafting", 20, RecipeTests::crafting);
+        PlatformGameTests.register("recipe/curios", 20, RecipeTests::curios);
     }
 
     private static void crafting(GameTestContext context) {
@@ -39,6 +45,21 @@ final class RecipeTests {
         context.checkEqual(CRAFTING_RECIPES, count, "Recipes");
         problems.values().removeIf(String::isEmpty);
         context.checkEqual(Map.of(), problems, "Recipes that cannot be used");
+    }
+
+    /** The Ionizer makes every curio, and none of them of a sword. */
+    private static void curios(GameTestContext context) {
+        for (Supplier<Item> curio : List.of(EquipmentItems.JUDGEMENT, EquipmentItems.LIGHT_FORGED_HALO, EquipmentItems.DARK_FORGED_HALO,
+                EquipmentItems.VOID_RING)) {
+            List<IonizerRecipe> recipes = IonizerRecipe.KIND.all(context.level()).stream().map(PlatformRecipes.Loaded::recipe)
+                .filter(recipe -> recipe.results().stream().anyMatch(result -> result.is(curio.get()))).toList();
+            context.checkEqual(1, recipes.size(), "Recipes of " + curio.get());
+            for (PlatformIngredient ingredient : recipes.get(0).ingredients()) {
+                for (ItemStack stack : ingredient.stacks()) {
+                    context.check(!stack.is(ItemTags.SWORDS), curio.get() + " is made of " + stack);
+                }
+            }
+        }
     }
 
     private static <R extends MachineRecipe> void register(PlatformRecipes.Kind<R> kind, int count, Function<R, List<ItemStack>> results) {

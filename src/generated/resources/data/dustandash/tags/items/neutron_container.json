@@ -5,6 +5,10 @@
     "minecraft:iron_ingot",
     "minecraft:netherite_ingot",
     "dustandash:uranium_ingot",
-    "dustandash:rock_solid"
+    "dustandash:rock_solid",
+    "dustandash:apotheosis_crystal",
+    "dustandash:depravity_crystal",
+    "dustandash:eternal_light_crystal",
+    "dustandash:forever_dark_crystal"
   ]
 }

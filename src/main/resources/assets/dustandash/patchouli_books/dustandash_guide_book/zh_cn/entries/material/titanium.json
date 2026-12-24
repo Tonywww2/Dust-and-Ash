@@ -1,0 +1,33 @@
+{
+  "name": "钛与钛合金",
+  "icon": "dustandash:titanium_ingot",
+  "category": "dustandash:material",
+  "sortnum": 5,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "钛从$(item)地幔混合物$()开始加工：$(br)1. 二级框架下，将地幔混合物、沙子、火药与下界石英聚合为$(item)钛沙$()。$(br)2. 钛沙与$(l:material/solvent)研磨溶剂$(/l)在离心机中分离出$(item)含氯粗钛沙$()。$(br)3. 一级框架下，将粗钛沙、还原剂与结晶之尘聚合为$(item)细钛沙$()。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "4. 细钛沙在高炉中烧炼 300 秒，成为$(item)钛碎片$()。$(br)5. 三片钛碎片合成一份$(item)钛块$()。$(br)6. 钛块在熔炉中烧炼为$(item)钛锭$()。$(br2)吸收满中子的铁锭与电子也能合成钛锭，见$(l:fission_reactor/neutron)中子轰击$(/l)。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "两种合金由$(l:ash/ionizer)万用电解机$(/l)制成。机器正下方放置岩浆源，内部放入熔炼之尘、氢与变化之尘。$(br2)两侧电极分别为：$(br)$(thing)钨锭与钛锭$()：钛钨合金，消耗 4 个电子$(br)$(thing)铝锭与钛锭$()：钛铝合金，消耗 3 个电子$(br2)电极与岩浆源都会消耗。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dustandash:crafting/mantle_mixture",
+      "recipe2": "dustandash:crafting/titanium_chunk"
+    },
+    {
+      "type": "patchouli:blasting",
+      "recipe": "dustandash:smelting/titanium_scrap"
+    },
+    {
+      "type": "patchouli:smelting",
+      "recipe": "dustandash:smelting/titanium_ingot"
+    }
+  ]
+}

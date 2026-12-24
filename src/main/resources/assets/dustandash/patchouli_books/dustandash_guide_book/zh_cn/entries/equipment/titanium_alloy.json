@@ -1,0 +1,25 @@
+{
+  "name": "钛合金装备",
+  "icon": "dustandash:titanium_alloy_pickaxe",
+  "category": "dustandash:equipment",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(item)钛合金镀钨镐$()在工作台合成。$(item)钛合金镀钨直剑$()与$(item)钛合金镀钨巨剑$()由铣床和装配台制成，催化材料为石墨电极。$(br2)三者都需要$(l:material/titanium)两种钛合金$(/l)与$(l:material/carbon)碳纤维捆$(/l)，两把剑还需要重型钛板的碎屑与撕裂之尘。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "title": "钛合金镀钨镐",
+      "recipe": "dustandash:crafting/titanium_alloy_pickaxe"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(thing)直剑$()命中时，持有者获得速度、幸运与海豚的恩惠，目标陷入缓慢。$(br)$(thing)巨剑$()命中时，持有者获得抗性提升，目标陷入虚弱。$(br2)两把剑也是$(l:equipment/crystal)结晶武器$(/l)的胚体。钛合金装备可用钛锭修复，掉入火焰或岩浆时不会烧毁。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dustandash:crafting/titanium_heavy_plate"
+    }
+  ]
+}

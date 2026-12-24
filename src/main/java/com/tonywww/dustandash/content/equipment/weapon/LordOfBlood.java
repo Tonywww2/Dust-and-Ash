@@ -37,13 +37,33 @@ import java.util.List;
 public class LordOfBlood extends PlatformGeoSword {
     private static final String CHARGES_TAG = "charges";
     private static final String USE = "use";
+    private static final String STRIKE = "strike";
+    private static final String CANCEL = "cancel";
+    private static final String SPEND = "spend";
     private static final int FULL_CHARGES = 3;
     private static final int COOLDOWN = 15;
     private static final DustParticleOptions PARTICLE_RED = PlatformLevels.dust(1F, 0.1921568F, 0.2039215F, 2.0F);
     private static final DustParticleOptions PARTICLE_GREY = PlatformLevels.dust(0.7529411F, 0.7529411F, 0.7529411F, 2.0F);
 
     public LordOfBlood(ToolTier tier, int damage, float speed, Properties properties) {
-        super(tier, damage, speed, properties, "lord_of_blood", USE);
+        super(tier, damage, speed, properties, "lord_of_blood", USE, STRIKE, CANCEL, SPEND);
+    }
+
+    /** Every charge lights one of the three points. */
+    @Override
+    public String loop(ItemStack stack) {
+        int charges = Math.min(getCharges(stack), FULL_CHARGES);
+        return charges <= 0 ? IDLE : "charge_" + charges;
+    }
+
+    /** The circle may be cut off at any moment, so the staff sinks from wherever it is. */
+    @Override
+    protected int blendTicks(String action) {
+        return switch (action) {
+            case CANCEL -> 4;
+            case STRIKE -> 1;
+            default -> 0;
+        };
     }
 
     public static int getCharges(ItemStack stack) {
@@ -69,6 +89,7 @@ public class LordOfBlood extends PlatformGeoSword {
                 player.addEffect(StatusEffect.RESISTANCE.of(40, 1));
                 player.addEffect(StatusEffect.REGENERATION.of(60, 1));
                 setCharges(stack, 0);
+                play(player, stack, level, SPEND);
                 level.sendParticles(PARTICLE_RED, entity.getX(), entity.getY() + 0.5D, entity.getZ(), 64, 0.5D, 0.5D, 0.5D, 0);
             }
         }
@@ -101,15 +122,15 @@ public class LordOfBlood extends PlatformGeoSword {
     @Override
     public void onReleaseUsing(ItemStack stack, Level level, LivingEntity user, int ticksLeft) {
         if (level instanceof ServerLevel serverLevel) {
-            stop(user, stack, serverLevel, USE);
+            play(user, stack, serverLevel, CANCEL);
         }
     }
 
     @Override
     public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity entity) {
         if (level instanceof ServerLevel serverLevel) {
-            stop(entity, stack, serverLevel, USE);
             swing(serverLevel, entity, stack);
+            play(entity, stack, serverLevel, STRIKE);
             if (entity instanceof Player player) {
                 PlatformPlayers.startCooldown(player, this, COOLDOWN);
             }

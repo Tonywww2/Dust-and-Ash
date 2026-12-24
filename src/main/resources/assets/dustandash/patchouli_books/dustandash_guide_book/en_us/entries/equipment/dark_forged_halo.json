@@ -1,0 +1,18 @@
+{
+  "name": "Dark Forged Halo",
+  "icon": "dustandash:dark_forged_halo",
+  "category": "dustandash:equipment",
+  "sortnum": 10,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Made like a $(l:equipment/crystal)forged weapon$(/l), but with 64 Electrons: a $(l:fission_reactor/neutron)Forever Dark Crystal$(/l), a Block of Netherite and a Wither Skeleton Skull, with a Nether Star and a Graphite Electrode as electrodes.$(br2)Worn in the back slot, it raises maximum health and armor and grants Night Vision."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "title": "Curse",
+      "item": "dustandash:dark_forged_halo",
+      "text": "When the wearer is hurt while either side stands in darkness, the attacker suffers several random harmful effects and is marked for a time. Hurting a marked target heals the wearer.$(br2)Damage without an attacker is reduced instead."
+    }
+  ]
+}

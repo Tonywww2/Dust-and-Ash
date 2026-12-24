@@ -5,21 +5,54 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "A reactor requires one $(item)Fission Reactor Controller$(), a casing frame, at least one $(item)Fission Reactor Fuel Cell$(), one $(item)Fission Reactor Interface$(), valid wall blocks and, where needed, $(item)Fission Reactor Cooling Cells$().$(br2)Valid wall blocks belong to $(item)#dustandash:fission_reactor_wall$()."
+      "text": "A reactor consists of a closed shell and the cells inside it. All edges and corners must be $(item)Fission Reactor Casings$(); the rest of the six faces must be valid wall blocks.$(br2)Controller, Interface, Fuel Cells and Cooling Cells have places of their own and replace neither frame nor wall."
     },
     {
       "type": "patchouli:text",
-      "text": "Build a square casing frame with equal odd length and width; height may differ. Place Fuel Cells and Cooling Cells inside, then close every wall with Gray Stained Glass, Gray Concrete or storage blocks such as Blocks of Iron. They may be mixed.$(br2)The Controller belongs at the center of the top face. Place the Interface at the center of any side wall."
+      "text": "The $(thing)dustandash:fission_reactor_wall$() data tag defines valid wall blocks. Gray Stained Glass, Gray Concrete and storage blocks such as Blocks of Iron or Copper all qualify and may be mixed.$(br2)All six faces of the reactor must be closed."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dustandash:crafting/fission_reactor_casing",
+      "recipe2": "dustandash:crafting/fission_reactor_fuel_cell"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dustandash:crafting/fission_reactor_cooling_cell",
+      "recipe2": "dustandash:crafting/fission_reactor_interface"
     },
     {
       "type": "patchouli:text",
-      "text": "Fuel and cooling units are inserted through the Interface. Reactor efficiency depends on keeping heat near the fuel's Ideal Heat.$(br2)A Cooling Cell reduces heat growth when placed beside a Fuel Cell. Arrange the interior before loading the reactor."
+      "text": "The horizontal sides must be equal: 3, 5 or 7 blocks. The height must be at least as large as a side and no more than 7 blocks.$(br2)Place at least one $(item)Fuel Cell$() inside, and $(item)Cooling Cells$() as needed; the rest may stay empty. Then close the six faces with valid wall blocks."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Place the $(item)Controller$() directly on top of the center of the top face and keep the wall block below it. The Controller is made in the $(l:dust/milling_machine)Milling Machine$(/l).$(br2)Attach the $(item)Interface$() to the outside of the center of any side wall, leaving the wall complete. With an even height, use the lower of the two middle layers."
     },
     {
       "type": "patchouli:image",
-      "title" : "Structure Example",
-      "images": ["dustandash:patchouli_books/dustandash_guide_book/imgs/fr_example1.png"],
-      "text": "One possible reactor cross-section. The exact height and internal arrangement may vary while the frame rules remain unchanged."
+      "title": "Structure Example",
+      "images": [
+        "dustandash:patchouli_books/dustandash_guide_book/imgs/fr_example1.png"
+      ],
+      "text": "One valid cross-section. Controller and Interface sit outside, the cells inside."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "The upper row of the Interface takes fission fuel on the left and coolant on the right. The lower row receives the $(item)Empty Fuel Containers$() they leave behind.$(br2)With a complete structure and valid fuel, the reactor runs by itself. Remove the fuel to stop producing neutrons; the remaining heat fades slowly."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dustandash:crafting/u235_fuel",
+      "recipe2": "dustandash:crafting/basic_cooling"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Each fuel states its base heat, neutron output, Ideal Heat and durability. The closer the heat is to the Ideal Heat, the higher the efficiency. Adjacent Fuel Cells add heat; adjacent Cooling Cells and coolant in the Interface reduce its growth.$(br2)Fuel and coolant are consumed faster with more cells of their kind. See $(l:fission_reactor/fuel)Fuel and Coolant$(/l)."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "The panel shows heat, neutrons, energy, efficiency, cell counts and structure size. If radius and height are 0, check the frame and all six faces.$(br2)Neutrons above 2048 become energy at a configured rate.$(br2)The Controller sends stored energy to receiving devices directly beside it in the four horizontal directions. To treat items with neutrons, see $(l:fission_reactor/neutron)Neutron Bombardment$(/l)."
     }
   ]
 }

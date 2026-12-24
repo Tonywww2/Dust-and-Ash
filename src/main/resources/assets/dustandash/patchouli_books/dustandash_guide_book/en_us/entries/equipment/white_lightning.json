@@ -1,0 +1,22 @@
+{
+  "name": "疾風迅雷",
+  "icon": "dustandash:white_lightning",
+  "category": "dustandash:equipment",
+  "sortnum": 5,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(l:equipment/crystal)Forge$(/l) it from a Titanium Alloy Straight Sword, a $(l:material/electron)Magnet$(/l), a Nether Star and a $(item)Silver Crystal$().$(br2)By default, only fully recovered attacks count. Every third hit stores 2 normal charges, strikes creatures around the target, and grants Strength and Speed."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "title": "Normal Charge",
+      "item": "dustandash:white_lightning",
+      "text": "Use spends 1 charge to fire a lightning bolt. The blade holds up to 16.$(br2)Sneak-use turns 8 normal charges into 10 advanced ones and grants Speed. The current charge appears below the crosshair."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "While $(thing)advanced charge$() remains, every hit and every use spends 1:$(br)$(thing)Hit$(): extra damage based on the target's current health$(br)$(thing)Use$(): a stronger bolt that slows its target and explodes without breaking blocks$(br2)Sneak-use fires as well. Convert again only after the advanced charge is spent."
+    }
+  ]
+}

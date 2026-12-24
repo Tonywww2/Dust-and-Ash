@@ -10,6 +10,10 @@
     {
       "type": "patchouli:crafting",
       "recipe": "dustandash:crafting/ionizer"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "此后的路线开始分开。$(br2)$(l:material/titanium)钛$(/l)与$(l:material/carbon)碳纤维$(/l)通往$(l:equipment/titanium_alloy)钛合金装备$(/l)；$(l:material/energy)光之魂与纯暗$(/l)通往$(l:equipment/crystal)六种结晶$(/l)，再到结晶武器与审判。$(br2)$(l:fission_reactor/build)裂变反应堆$(/l)的控制器同时需要这两条路线的产物，以及$(l:equipment/nano_machine)纳米机器$(/l)。"
     }
   ]
 }

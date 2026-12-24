@@ -1,6 +1,8 @@
 package com.tonywww.dustandash.platform.dev;
 
+import com.google.gson.JsonParser;
 import com.tonywww.dustandash.platform.PlatformIdentifier;
+import com.tonywww.dustandash.platform.equipment.PlatformGeoSword;
 import io.netty.buffer.Unpooled;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -11,13 +13,20 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.chunk.LevelChunk;
 import top.theillusivec4.curios.api.SlotContext;
 
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.io.UncheckedIOException;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Set;
 //? if forge {
 import net.minecraftforge.common.util.FakePlayerFactory;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -108,6 +117,18 @@ public final class GameTestContext {
         return restored;
     }
 
+    /** Whether the world saves the chunk at {@code pos} because of what {@code change} does. */
+    public boolean isSavedAfter(BlockPos pos, Runnable change) {
+        LevelChunk chunk = level().getChunkAt(pos);
+        //? if <26.1 {
+        chunk.setUnsaved(false);
+        //?} else {
+        /*chunk.tryMarkSaved();
+        *///?}
+        change.run();
+        return chunk.isUnsaved();
+    }
+
     /**
      * Lays the items that each of the mod's crafting recipes shows into a crafting table.
      *
@@ -115,6 +136,11 @@ public final class GameTestContext {
      */
     public Map<String, String> tryCraftingRecipes() {
         return CraftingCheck.run(level());
+    }
+
+    /** What a crafting table makes of {@code items}, one in each place; empty if no recipe takes them. */
+    public ItemStack craft(List<ItemStack> items) {
+        return CraftingCheck.craft(items, level());
     }
 
     /** A living target without AI in the middle of the area. */
@@ -139,6 +165,28 @@ public final class GameTestContext {
         /*return level().registryAccess().lookupOrThrow(Registries.ENCHANTMENT)
             .getOrThrow(ResourceKey.create(Registries.ENCHANTMENT, PlatformIdentifier.id("minecraft", name))).value().canEnchant(stack);
         *///?}
+    }
+
+    /** The names of the animations in the file of a GeckoLib weapon, where this version looks for it. */
+    public Set<String> animations(String model) {
+        //? if <26.1 {
+        String file = "/assets/dustandash/animations/item/" + model + ".animation.json";
+        //?} else {
+        /*String file = "/assets/dustandash/geckolib/animations/item/" + model + ".animation.json";
+        *///?}
+        try (InputStream stream = GameTestContext.class.getResourceAsStream(file)) {
+            check(stream != null, "No file " + file);
+            return JsonParser.parseReader(new InputStreamReader(stream, StandardCharsets.UTF_8)).getAsJsonObject().getAsJsonObject("animations").keySet();
+        } catch (IOException exception) {
+            throw new UncheckedIOException(exception);
+        }
+    }
+
+    /** Whether two stacks of {@code sword} play their animations independently of each other. */
+    public boolean animatesApart(PlatformGeoSword sword) {
+        var one = sword.getAnimatableInstanceCache().getManagerForId(1).getAnimationControllers();
+        var other = sword.getAnimatableInstanceCache().getManagerForId(2).getAnimationControllers();
+        return !one.isEmpty() && one.keySet().equals(other.keySet()) && one.keySet().stream().noneMatch(name -> one.get(name) == other.get(name));
     }
 
     /** The amounts by which {@code curio} changes the attributes of its wearer in {@code slot}, sorted, as Curios learns them. */

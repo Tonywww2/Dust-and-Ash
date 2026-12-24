@@ -29,6 +29,7 @@ public final class EquipmentClient {
         });
         PlatformClient.thrownItem(EquipmentEntities.LIGHTNING_BULLET);
         PlatformClient.shape(EquipmentEntities.LIGHT_STAFF, new LightStaffShape(), STAFF_SCALE);
+        PlatformClient.shape(EquipmentEntities.LIGHTNING_ARC, LightningArcShape::of);
         PlatformClient.smoke(EquipmentParticles.DARK_SMOKE, DARK_SMOKE);
         PlatformClient.overlayBelowAll("white_lightning", WhiteLightningOverlay::draw);
         PlatformClient.overlayAboveAll("curio_cooldowns", CurioCooldownOverlay::draw);

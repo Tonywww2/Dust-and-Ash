@@ -1,0 +1,23 @@
+{
+  "name": "Ash Steel Equipment",
+  "icon": "dustandash:ash_steel_pickaxe",
+  "category": "dustandash:equipment",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "The $(l:dust/milling_machine)Milling Machine$(/l) makes the Ash Steel shovel, pickaxe, axe, hoe, sword and four armor pieces. Turn an $(l:material/machine_part)Ash Steel Heavy Plate$(/l) into scraps, then add Advanced Dusts as the pattern shows.$(br2)Tools and sword use a $(item)Wooden Tool Handle$() as the catalyst, armor uses Dust of Lacerate."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dustandash:crafting/wooden_tool_handle",
+      "recipe2": "dustandash:crafting/ash_steel_heavy_plate"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "title": "Repair and Wear",
+      "item": "dustandash:ash_steel_chestplate",
+      "text": "Ash Steel Ingots repair all Ash Steel equipment on an anvil. The four armor pieces have no set effect and may be worn separately."
+    }
+  ]
+}

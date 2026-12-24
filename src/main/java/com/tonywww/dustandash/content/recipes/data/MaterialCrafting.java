@@ -149,6 +149,18 @@ final class MaterialCrafting {
             .input(MaterialItems.ELECTRON)
             .save(out, "crafting/neutron_electron");
 
+        shapeless(ElementItems.ETERNAL_LIGHT_CRYSTAL)
+            .input(partialData(ElementItems.APOTHEOSIS_CRYSTAL.get(), "{neutron:1280}"))
+            .input(MaterialItems.SOUL_OF_LIGHT, 6)
+            .input(MaterialItems.ELECTRON, 2)
+            .save(out, "crafting/neutron_eternal_light_crystal");
+
+        shapeless(ElementItems.FOREVER_DARK_CRYSTAL)
+            .input(partialData(ElementItems.DEPRAVITY_CRYSTAL.get(), "{neutron:1280}"))
+            .input(MaterialItems.PURE_DARKNESS, 6)
+            .input(MaterialItems.ELECTRON, 2)
+            .save(out, "crafting/neutron_forever_dark_crystal");
+
         shapeless(MaterialItems.TITANIUM_INGOT, 6)
             .input(partialData(Items.IRON_INGOT, "{neutron:1280}"))
             .input(partialData(Items.IRON_INGOT, "{neutron:1280}"))
@@ -163,6 +175,13 @@ final class MaterialCrafting {
             .input(partialData(Items.NETHERITE_INGOT, "{neutron:1280}"))
             .input(MaterialItems.ELECTRON, 2)
             .save(out, "crafting/neutron_tungsten");
+
+        shapeless(ElementItems.VOID_CRYSTAL)
+            .input(partialData(ElementItems.ETERNAL_LIGHT_CRYSTAL.get(), "{neutron:1280}"))
+            .input(partialData(ElementItems.FOREVER_DARK_CRYSTAL.get(), "{neutron:1280}"))
+            .input(MaterialItems.PURE_ENERGY)
+            .input(MaterialItems.ELECTRON, 4)
+            .save(out, "crafting/neutron_void_crystal");
 
         shapeless(ElementItems.ORDER_GEM)
             .input(commonTag("gems"))

@@ -1,0 +1,26 @@
+{
+  "name": "铜头铁臂与金刚不坏",
+  "icon": "dustandash:rock_solid",
+  "category": "dustandash:equipment",
+  "sortnum": 13,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "使用$(item)铜头铁臂$()后，使用者获得伤害吸收与抗性提升，同时陷入缓慢。$(item)金刚不坏$()提供更强的吸收与抗性提升，缓慢则更轻。$(br2)两件装置都不会消耗。任意一件启动后，两件会同时进入冷却。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "金刚不坏由铜头铁臂制成。将铜头铁臂放入反应堆控制器的$(l:fission_reactor/neutron)中子轰击$(/l)槽，吸收 1280 个中子后取出，再与 1 个电子合成。$(br2)铜头铁臂需要$(l:material/gem)大地宝石与金属宝石$(/l)。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "title": "铜头铁臂",
+      "recipe": "dustandash:crafting/rock_solid"
+    },
+    {
+      "type": "patchouli:crafting",
+      "title": "金刚不坏",
+      "recipe": "dustandash:crafting/neutron_indestructible"
+    }
+  ]
+}

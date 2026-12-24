@@ -1,0 +1,34 @@
+{
+  "name": "燃料与冷却剂",
+  "icon": "dustandash:u235_fuel",
+  "category": "dustandash:fission_reactor",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(l:material/metal)铀锭$(/l)与玻璃容器在$(l:ash/centrifuge)离心机$(/l)中分离出$(item)精炼铀$()。精炼铀、变化之尘与电子装入$(item)空燃料容器$()，即成为$(item)U-235裂变燃料$()。$(br2)燃料与冷却剂耗尽后，接口下排会留下空燃料容器，可以再次装填。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dustandash:crafting/empty_fuel_container",
+      "recipe2": "dustandash:crafting/u235_fuel"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "尚未使用的 U-235裂变燃料可与一颗$(l:material/gem)宝石$(/l)放入离心机，成为灌注燃料：$(br)$(thing)金属$()：中子更多，耐久更低$(br)$(thing)生命$()：耐久更高$(br)$(thing)秩序$()：热量更低$(br)$(thing)燃烧$()：热量、中子与理想热值更高$(br)$(thing)大地$()：耐久、中子与理想热值略高$(br2)具体数值见物品说明。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "冷却剂分为基础、T1、T2 与 T3 四档，逐档加工而成。档位越高，冷却越强，耐久也越高。$(br2)接口中的冷却剂会降低所有燃料单元的热量增长，与燃料单元相邻的冷却单元会进一步压低热量。冷却剂的消耗速度随冷却单元数量增加。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dustandash:crafting/basic_cooling",
+      "recipe2": "dustandash:crafting/cooling_tier_1"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dustandash:crafting/cooling_tier_2",
+      "recipe2": "dustandash:crafting/cooling_tier_3"
+    }
+  ]
+}

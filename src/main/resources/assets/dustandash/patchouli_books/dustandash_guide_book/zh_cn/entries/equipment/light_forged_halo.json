@@ -1,0 +1,18 @@
+{
+  "name": "光铸法环",
+  "icon": "dustandash:light_forged_halo",
+  "category": "dustandash:equipment",
+  "sortnum": 9,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "制作方式与$(l:equipment/crystal)锻造$(/l)相同，但需要 64 个电子。材料为$(l:fission_reactor/neutron)光之结晶$(/l)、信标与附魔金苹果，电极为下界之星与石墨电极。$(br2)法环佩戴于背部栏位，提高攻击伤害与攻击速度。"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "title": "光禅杖",
+      "item": "dustandash:light_forged_halo",
+      "text": "佩戴者造成伤害时，若自身或目标处于强光中，目标上方会降下光禅杖。禅杖先伤害目标，再波及周围的非同盟生物。$(br2)每次降下后有短暂冷却。冷却显示在屏幕左上角。"
+    }
+  ]
+}

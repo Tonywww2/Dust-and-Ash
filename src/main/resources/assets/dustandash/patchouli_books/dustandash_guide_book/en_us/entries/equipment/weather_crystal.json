@@ -1,0 +1,17 @@
+{
+  "name": "Rain and Sun Crystals",
+  "icon": "dustandash:rain_crystal",
+  "category": "dustandash:equipment",
+  "sortnum": 14,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Using a $(item)Rain Crystal$() starts rain in the current world. A $(item)Sun Crystal$() stops it and restarts the countdown to the next rain.$(br2)Each is consumed, and the same kind can be used again after 10 seconds. A Rain Crystal and a Bucket also make a Water Bucket."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dustandash:crafting/rain_crystal",
+      "recipe2": "dustandash:crafting/sun_crystal"
+    }
+  ]
+}

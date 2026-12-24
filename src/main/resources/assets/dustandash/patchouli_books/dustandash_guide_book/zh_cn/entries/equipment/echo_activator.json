@@ -1,0 +1,16 @@
+{
+  "name": "回声激活器",
+  "icon": "dustandash:echo_activator",
+  "category": "dustandash:equipment",
+  "sortnum": 15,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "自行放置的幽匿尖啸体不会召唤监守者。对其使用$(item)回声激活器$()后，它便具有这种性质。$(br2)对蛋糕使用时，蛋糕会变为能够召唤监守者的幽匿尖啸体。每个回声激活器可以生效 2 次。$(br2)它也是制作$(l:equipment/lord_of_blood)鲜血君王$(/l)的材料。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dustandash:crafting/echo_activator"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "name": "审判",
+  "icon": "dustandash:judgement",
+  "category": "dustandash:equipment",
+  "sortnum": 8,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "在$(l:equipment/crystal)锻造$(/l)中使用$(l:material/titanium)钛钨合金$(/l)、染血的燧石片、$(l:material/solvent)还原剂$(/l)与$(item)神化之结晶$()。$(br2)审判佩戴于项链栏位。冷却显示在屏幕左上角。"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "title": "否决伤害",
+      "item": "dustandash:judgement",
+      "text": "佩戴者受到伤害时，审判完全抵消这一次伤害，并使佩戴者短暂无敌。$(br2)冷却从抵消时开始计算。无敌结束后到冷却结束前，佩戴者会正常受伤。"
+    }
+  ]
+}

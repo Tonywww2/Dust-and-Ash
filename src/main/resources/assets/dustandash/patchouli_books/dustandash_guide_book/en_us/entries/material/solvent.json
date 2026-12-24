@@ -1,0 +1,30 @@
+{
+  "name": "Solvents and Gases",
+  "icon": "dustandash:grind_solvents",
+  "category": "dustandash:material",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "The $(l:dust/milling_machine)Milling Machine$(/l) makes 16 $(item)Glass Containers$() from Glass Panes, with $(item)Dust of Smelt$() as the catalyst.$(br2)In the Centrifuge, a Glass Container yields $(item)Wood Ash$() with Ash, and $(item)Base Oil$() with $(item)Crushed Seeds$()."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "The $(l:ash/ionizer)Ionizer$(/l), with a water source below and a Lead Ingot and Graphite Electrode as electrodes, produces gases:$(br)$(thing)Kelp, two Glass Containers$(): Hydrogen, Oxygen, Sodium Dust and Chlorine$(br)$(thing)Ash, two Glass Containers$(): two Hydrogen, one Oxygen, and Ash$(br2)Each run spends 1 Electron and the water, never the electrodes."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(item)Grind Solvents$() separate Titanium Sand and Netherite Ingots, and help forge Gale Otaijutsu and Sunburn Mega Sword.$(br)$(item)Water-Miscible Solvents$() separate Dust and Netherite Mud.$(br)$(item)Reductant$() treats Raw Titanium Sand and enters Judgement.$(br2)The first needs a Potion of Strength, the second one of Weakness. Extended or stronger potions do not work."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dustandash:crafting/grind_solvents",
+      "recipe2": "dustandash:crafting/water_miscible_solvents"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dustandash:crafting/reductant",
+      "recipe2": "dustandash:crafting/crushed_seeds"
+    }
+  ]
+}

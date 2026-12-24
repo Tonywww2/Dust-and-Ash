@@ -2,6 +2,7 @@ package com.tonywww.dustandash.platform.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
+import net.minecraft.client.renderer.culling.Frustum;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.world.entity.Entity;
@@ -66,23 +67,30 @@ public final class ShapeRendering {
         }
     }
 
-    /** Renders every entity of a type as the same shape, enlarged by {@code scale}. */
+    /** Renders an entity as its shape, enlarged by {@code scale}; {@code farReaching} ones are drawn wherever the entity is. */
     //? if <26.1 {
     static final class ShapeEntityRenderer<E extends Entity> extends EntityRenderer<E> {
-        private final WorldShape shape;
+        private final EntityShape<E> shape;
         private final float scale;
+        private final boolean farReaching;
 
-        ShapeEntityRenderer(EntityRendererProvider.Context context, WorldShape shape, float scale) {
+        ShapeEntityRenderer(EntityRendererProvider.Context context, EntityShape<E> shape, float scale, boolean farReaching) {
             super(context);
             this.shape = shape;
             this.scale = scale;
+            this.farReaching = farReaching;
+        }
+
+        @Override
+        public boolean shouldRender(E entity, Frustum frustum, double cameraX, double cameraY, double cameraZ) {
+            return farReaching || super.shouldRender(entity, frustum, cameraX, cameraY, cameraZ);
         }
 
         @Override
         public void render(E entity, float yaw, float partialTick, PoseStack poseStack, MultiBufferSource buffers, int light) {
             poseStack.pushPose();
             poseStack.scale(scale, scale, scale);
-            draw(shape, poseStack, buffers);
+            draw(shape.at(entity, partialTick), poseStack, buffers);
             poseStack.popPose();
             super.render(entity, yaw, partialTick, poseStack, buffers, light);
         }
@@ -93,26 +101,51 @@ public final class ShapeRendering {
         }
     }
     //?} else {
-    /*static final class ShapeEntityRenderer<E extends Entity> extends EntityRenderer<E, EntityRenderState> {
-        private final WorldShape shape;
-        private final float scale;
+    /*/^* What the entity looks like in the frame. ^/
+    private static final class ShapeState extends EntityRenderState {
+        private WorldShape shape;
+    }
 
-        ShapeEntityRenderer(EntityRendererProvider.Context context, WorldShape shape, float scale) {
+    static final class ShapeEntityRenderer<E extends Entity> extends EntityRenderer<E, ShapeState> {
+        private final EntityShape<E> shape;
+        private final float scale;
+        private final boolean farReaching;
+
+        ShapeEntityRenderer(EntityRendererProvider.Context context, EntityShape<E> shape, float scale, boolean farReaching) {
             super(context);
             this.shape = shape;
             this.scale = scale;
+            this.farReaching = farReaching;
+        }
+
+        //? if >=26.4 {
+        /^@Override
+        public boolean shouldRender(E entity, Frustum frustum, double cameraX, double cameraY, double cameraZ, float partialTick) {
+            return farReaching || super.shouldRender(entity, frustum, cameraX, cameraY, cameraZ, partialTick);
+        }
+        ^///?} else {
+        @Override
+        public boolean shouldRender(E entity, Frustum frustum, double cameraX, double cameraY, double cameraZ) {
+            return farReaching || super.shouldRender(entity, frustum, cameraX, cameraY, cameraZ);
+        }
+        //?}
+
+        @Override
+        public ShapeState createRenderState() {
+            return new ShapeState();
         }
 
         @Override
-        public EntityRenderState createRenderState() {
-            return new EntityRenderState();
+        public void extractRenderState(E entity, ShapeState state, float partialTick) {
+            super.extractRenderState(entity, state, partialTick);
+            state.shape = shape.at(entity, partialTick);
         }
 
         @Override
-        public void submit(EntityRenderState state, PoseStack poseStack, SubmitNodeCollector collector, CameraRenderState camera) {
+        public void submit(ShapeState state, PoseStack poseStack, SubmitNodeCollector collector, CameraRenderState camera) {
             poseStack.pushPose();
             poseStack.scale(scale, scale, scale);
-            draw(shape, poseStack, collector);
+            draw(state.shape, poseStack, collector);
             poseStack.popPose();
             super.submit(state, poseStack, collector, camera);
         }

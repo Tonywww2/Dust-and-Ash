@@ -1,0 +1,25 @@
+{
+  "name": "Titanium Alloy Equipment",
+  "icon": "dustandash:titanium_alloy_pickaxe",
+  "category": "dustandash:equipment",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "The $(item)Titanium Alloy Pickaxe$() is crafted by hand. The $(item)Straight Sword$() and $(item)Great Sword$() are milled, with a Graphite Electrode as the catalyst.$(br2)All need $(l:material/titanium)both alloys$(/l) and $(l:material/carbon)Carbon Fiber$(/l). The swords also need Titanium Heavy Plate scraps and Dust of Lacerate."
+    },
+    {
+      "type": "patchouli:crafting",
+      "title": "Titanium Alloy Pickaxe",
+      "recipe": "dustandash:crafting/titanium_alloy_pickaxe"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "A hit with the $(thing)Straight Sword$() grants Speed, Luck and Dolphin's Grace and slows the target.$(br)A hit with the $(thing)Great Sword$() grants Resistance and weakens the target.$(br2)Both are blanks for $(l:equipment/crystal)crystal weapons$(/l). Titanium Ingots repair this equipment; fire and lava do not destroy dropped pieces."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dustandash:crafting/titanium_heavy_plate"
+    }
+  ]
+}

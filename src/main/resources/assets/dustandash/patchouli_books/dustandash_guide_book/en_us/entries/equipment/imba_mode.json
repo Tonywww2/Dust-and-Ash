@@ -1,0 +1,16 @@
+{
+  "name": "IMBA Mode",
+  "icon": "dustandash:apotheosis_crystal",
+  "category": "dustandash:equipment",
+  "sortnum": 16,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "IMBA Mode is off by default and controlled by $(thing)imbaMode$() in $(thing)dustandash-common.toml$(). It strengthens the five crystal weapons and four curios and lifts some of their costs and limits.$(br2)Tooltips then state that the mode is active and show the values in force."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "This chapter explains what the equipment does. For values, point at an item and hold:$(br)$(thing)Shift$(): exact values$(br)$(thing)Alt$(): detailed mechanics$(br2)The configuration affects these values, so trust the tooltip."
+    }
+  ]
+}

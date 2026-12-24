@@ -119,7 +119,12 @@ public final class PlatformClient {
 
     /** An entity looks like {@code shape}, enlarged by {@code scale}. */
     public static <E extends Entity> void shape(Supplier<EntityType<E>> type, WorldShape shape, float scale) {
-        ENTITIES.add(new EntityEntry<>(type, context -> new ShapeRendering.ShapeEntityRenderer<>(context, shape, scale)));
+        ENTITIES.add(new EntityEntry<>(type, context -> new ShapeRendering.ShapeEntityRenderer<>(context, (entity, partialTick) -> shape, scale, false)));
+    }
+
+    /** Every entity has a shape of its own, which may reach far from where it stands: it is drawn even if that is out of view. */
+    public static <E extends Entity> void shape(Supplier<EntityType<E>> type, EntityShape<E> shape) {
+        ENTITIES.add(new EntityEntry<>(type, context -> new ShapeRendering.ShapeEntityRenderer<>(context, shape, 1F, true)));
     }
 
     /** A particle that looks like coloured smoke. */
