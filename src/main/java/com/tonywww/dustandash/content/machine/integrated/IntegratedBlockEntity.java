@@ -2,13 +2,13 @@ package com.tonywww.dustandash.content.machine.integrated;
 
 import com.tonywww.dustandash.content.machine.MachineBlockEntities;
 import com.tonywww.dustandash.content.machine.MachineBlocks;
+import com.tonywww.dustandash.content.machine.MachineSounds;
 import com.tonywww.dustandash.content.material.ModTags;
 import com.tonywww.dustandash.core.machine.BasicMachineEntity;
 import com.tonywww.dustandash.core.machine.DroppableInventory;
 import com.tonywww.dustandash.core.machine.ItemHandlerContainerView;
 import com.tonywww.dustandash.platform.data.PlatformNbt;
 import com.tonywww.dustandash.platform.entity.PlatformGeometry;
-import com.tonywww.dustandash.platform.level.PlatformSounds;
 import com.tonywww.dustandash.platform.machine.ItemStackHandler;
 import com.tonywww.dustandash.platform.machine.PlatformCapabilities;
 import com.tonywww.dustandash.platform.machine.PlatformCapability;
@@ -18,8 +18,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.sounds.SoundEvent;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.Container;
 import net.minecraft.world.MenuProvider;
@@ -160,7 +158,7 @@ public class IntegratedBlockEntity extends BasicMachineEntity implements MenuPro
                 if (itemStackHandler.getStackInSlot(slot).isEmpty()) {
                     itemStackHandler.insertItem(slot, item.getItem().copy(), false);
                     item.getItem().shrink(1);
-                    level.playSound(null, pos, PlatformSounds.CHICKEN_HURT, SoundSource.BLOCKS, 0.25F, 1F);
+                    level.playSound(null, pos, MachineSounds.INTEGRATED_BLOCK_COLLECT.get(), SoundSource.BLOCKS, 0.25F, 1F);
                 }
             }
         }
@@ -174,7 +172,7 @@ public class IntegratedBlockEntity extends BasicMachineEntity implements MenuPro
                 for (int slot = 0; slot < itemStackHandler.getSlots(); slot++) {
                     itemStackHandler.extractItem(slot, 1, false);
                 }
-                playSound(level);
+                level.playSound(null, pos, MachineSounds.INTEGRATED_BLOCK_CRAFT.get(currentLevel).get(), SoundSource.BLOCKS, 0.5F, 1F);
                 ItemStack result = recipe.result();
                 level.addFreshEntity(new ItemEntity(level, pos.getX() + 0.5D, pos.getY() + 1D, pos.getZ() + 0.5D, result.copy()));
                 if (isBeaconOn) {
@@ -183,15 +181,5 @@ public class IntegratedBlockEntity extends BasicMachineEntity implements MenuPro
             }
             inventoryChanged();
         });
-    }
-
-    private void playSound(Level level) {
-        SoundEvent sound = switch (currentLevel) {
-            case 1 -> SoundEvents.ANVIL_USE;
-            case 2 -> SoundEvents.ANVIL_LAND;
-            case 3 -> SoundEvents.IRON_DOOR_OPEN;
-            default -> SoundEvents.CHICKEN_EGG;
-        };
-        level.playSound(null, getBlockPos(), sound, SoundSource.BLOCKS, 0.5F, 0.5F);
     }
 }

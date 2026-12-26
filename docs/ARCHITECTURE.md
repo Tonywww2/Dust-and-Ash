@@ -1,11 +1,12 @@
 # 代码结构
 
-代码按 FI 架构分成五块：`platform`、`core`、`content`、`compat`、`dev`，外加根包里的启动类 `DustAndAsh`。
+代码按 FI 架构分成六块：`platform`、`core`、`api`、`content`、`compat`、`dev`，外加根包里的启动类 `DustAndAsh`。
 
 - `platform`：加载器和 Minecraft 版本的全部差异。Stonecutter 条件注释、加载器的导入、只在某个版本存在的 API 只出现在这里。
 - `core`：机器、菜单、配方、文本和数据生成的公共框架，不认识任何具体内容。
+- `api`：给其他模组用的接口，不提到任何具体内容。
 - `content`：模组的内容，按主题分模块。
-- `compat`：与其他模组的联动（目前是 JEI）。
+- `compat`：与其他模组的联动（JEI 和 Patchouli）。
 - `dev`：只在开发环境存在的代码：游戏内测试和数据生成的入口。发行包不含它。
 
 各版本怎样构建、资源怎样转换，见 [多版本构建](MULTIVERSION.md)。
@@ -17,12 +18,12 @@
 | 层 | 类型 | 模块 | 内容 |
 | --- | --- | --- | --- |
 | 0 基础 | 开放 | `platform` 及 `platform.{item, player, entity, level, data, network, datagen, client}`，`core`，`core.text` | 平台接口、模组信息、数值文本 |
-| 1 内容工具 | 开放 | `core.registry`，`core.datagen`，`core.text.client` | 公共物品、数据文件的写法、提示文本接口 |
+| 1 内容工具 | 开放 | `core.registry`，`core.datagen`，`core.text.client`，`core.sound`，`api` | 公共物品、数据文件的写法、提示文本接口、音效、给其他模组的接口 |
 | 2 配方 | 开放 | `core.recipe` + `platform.recipe` | 机器配方的公共部分 |
 | 3 机器 | 开放 | `core.machine` + `platform.machine` | 机器方块、方块实体、库存、物品与能量接口 |
 | 4 菜单 | 开放 | `core.gui` + `platform.gui`，`core.Core` | 菜单基类；框架的启动 |
 | 5a 材料 | 开放 | `content.material` | 材料、元素尘、标签；其他内容都可以使用 |
-| 5b 内容 | **封闭** | `content.world`，`content.machine`，`content.reactor`，`content.equipment` + `platform.equipment` | 尘与吸尘器；机器；裂变反应堆；武器、工具、盔甲、饰品 |
+| 5b 内容 | **封闭** | `content.world`，`content.boss`，`content.machine`，`content.reactor`，`content.equipment` + `platform.equipment` | 尘与吸尘器；最终 Boss（`content.boss.rules` 是不依赖游戏的战斗规则，`content.boss` 把它放进世界）；机器；裂变反应堆；武器、工具、盔甲、饰品 |
 | 5c 目录 | 开放 | `content.recipes`，`content` + `content.data` | 全部配方；启动各内容模块、注册顺序、创造栏、标签、战利品、进度 |
 | 6 外层 | 开放 | `compat` + `platform.compat`，`dev` + `platform.dev`，`DustAndAsh` + `platform.ModEntrypoint` | 联动、测试、启动 |
 
@@ -34,7 +35,7 @@
 | --- | --- |
 | R1 | 一个类可以使用自己的模块和更低的层。封闭层里的模块互不使用。任何类都不使用更高的层。 |
 | R2 | 启动类（`DustAndAsh`、`platform.ModEntrypoint`）只有外层可以使用。 |
-| R3 | 包名含 `client` 的类只由客户端包使用，或写在 `if (Platform.isPhysicalClient())` 里。`compat.jei` 和 `platform.compat.jei` 整包只在客户端存在。 |
+| R3 | 包名含 `client` 的类只由客户端包使用，或写在 `if (Platform.isPhysicalClient())` 里。`compat` 和 `platform.compat` 里的 `jei`、`patchouli` 整包只在客户端存在。 |
 | R4 | 条件注释（`//?`、`/*?`）、加载器包名，以及 `ResourceLocation`、`Identifier`、`DeferredRegister`、`registryOrThrow` 等因版本而异的名字，不出现在 `platform` 以外，注释里也不行。 |
 | R5 | 包名含 `data` 段的包是数据生成，只由数据生成自己和 `dev.DataRun` 使用。`platform.data`（NBT、战利品、注册表访问）不算。 |
 
@@ -54,7 +55,7 @@
 
 1. 加载器创建 `platform.ModEntrypoint`。它绑定各平台类的事件，然后调用 `DustAndAsh.init()`。
 2. `Core.bootstrap()`、`Content.bootstrap()`、`Compat.bootstrap()` 依次启动框架、内容、联动；开发环境里再启动 `dev.Dev`（游戏内测试）。
-3. `Content` 按固定顺序启动内容模块：`Materials`、`World`、`Machines`、`Reactor`、`Equipment`、`CreativeTabs`。每个模块的启动类触发本模块的声明，并在客户端启动自己的 `client` 包。
+3. `Content` 按固定顺序启动内容模块：`Materials`、`World`、`Machines`、`Reactor`、`Equipment`、`Boss`、`CreativeTabs`。每个模块的启动类触发本模块的声明，并在客户端启动自己的 `client` 包。
 4. `ModEntrypoint` 最后注册配置文件，并把收集到的注册项交给加载器。
 
 方块和物品的注册顺序写在 `content.RegistrationOrder`，与重构前完全相同。它决定数字 ID 和各处列表里的先后，代码换位置时不要改它。没有写进去的新条目排在最后；需要固定次序时，把名称加到对应列表的末尾。
@@ -63,17 +64,18 @@
 
 | 包 | 主要的类 | 用途 |
 | --- | --- | --- |
-| `platform` | `Platform`、`PlatformIdentifier`、`PlatformRegistry`、`PlatformConfig`、`PlatformEvents` | 环境查询、标识符、注册、配置、公共事件 |
+| `platform` | `Platform`、`PlatformIdentifier`、`PlatformRegistry`、`PlatformConfig`、`PlatformEvents`、`OutsideWord` | 环境查询、标识符、注册、配置、公共事件，“园外”这个词 |
 | `platform.item` | `PlatformItem`、`PlatformItemData`、`PlatformItems`、`PlatformBlocks`、`UseStyle` | 物品基类、物品上的数据、方块属性、使用动作 |
-| `platform.entity`、`platform.player`、`platform.level` | `PlatformEntity`、`PlatformEntities`、`PlatformEntityEvents`、`StatusEffect`、`PlatformPlayers`、`PlatformLevels` | 实体与伤害、状态效果、玩家、世界操作 |
-| `platform.data`、`platform.network` | `PlatformNbt`、`PlatformLoot`、`PlatformRegistryAccess`、`PlatformNetwork` | NBT、战利品、注册表访问、网络消息 |
+| `platform.entity`、`platform.player`、`platform.level` | `PlatformEntity`、`PlatformMonster`、`PlatformEntities`、`PlatformEntityEvents`、`StatusEffect`、`PlatformPlayers`、`PlatformPlayerEvents`、`PlatformLevels`、`PlatformLevelEvents` | 实体、分部位受击的怪物、伤害、状态效果、玩家、世界操作，以及它们的事件 |
+| `platform.data`、`platform.network` | `PlatformNbt`、`PlatformLoot`、`PlatformRegistryAccess`、`PlatformData`、`PlatformNetwork` | NBT、战利品、注册表访问、数据包里的文件、网络消息 |
 | `platform.recipe` | `PlatformRecipes`、`PlatformIngredient`、`PlatformOutput` | 机器配方的注册、查找、同步，原料与产物 |
 | `platform.machine` | `PlatformBlockEntity`、`PlatformMachineBlock`、`PlatformCapabilities`、`ItemStackHandler`、`EnergyStorage` | 方块实体生命周期、菜单打开、物品与能量接口 |
-| `platform.gui`、`platform.client`、`platform.client.gui` | `PlatformMenus`、`PlatformClient`、`ClientHooks`、`Canvas`、`PlatformScreen` | 菜单、屏幕、渲染、提示、HUD |
+| `platform.gui`、`platform.client`、`platform.client.gui` | `PlatformMenus`、`PlatformClient`、`PlatformView`、`WorldShape`、`BlockTextures`、`Outside`、`OutsideIcon`、`OutsideText`、`Squares`、`PlatformSounds`、`ClientHooks`、`Canvas`、`PlatformPicture`、`PlatformScreen`、`PlatformPlainScreen` | 菜单、屏幕、渲染、雾与镜头、提示、HUD |
 | `platform.equipment` | `PlatformEquipment`、`PlatformSword`、`PlatformGeoSword`、`PlatformCurio`、`ArmorSet`、`ToolTier` | 工具、盔甲、GeckoLib 武器、Curios 饰品 |
 | `platform.datagen` | `PlatformDatagen`、`DataFormat` | 数据生成，仅 Forge 1.20.1 编译 |
 | `platform.dev` | `PlatformGameTests`、`GameTestContext` | 游戏内测试 |
 | `platform.compat.jei` | `DustAndAshJei` | JEI 插件；页面内容在 `compat.jei` |
+| `platform.compat.patchouli` | `PlatformBooks`、`PlatformBookPage` | 指南书：打开、在书页上画东西、整页自己画；内容在 `compat.patchouli` |
 
 业务代码遇到版本差异时，在对应的平台类里加一个各版本签名相同的方法，再从业务代码调用它。不要把条件注释写进业务代码。
 
@@ -81,9 +83,15 @@
 
 - **材料、物品**：在所属模块的声明类里加一行，例如 `content/material/MaterialItems.java`、`content/equipment/EquipmentItems.java`；要进创造栏时改 `content/CreativeTabs.java`。
 - **机器**：在 `content/machine/<名称>/` 放方块、方块实体、菜单，屏幕放它的 `client` 子包；在 `MachineBlocks`、`MachineBlockEntities`、`MachineMenus`、`MachineClient` 声明；要让管道存取物品，在 `Machines` 里加入 `exposeItems` 的列表。
+- **最终 Boss**：招式怎么走、打到哪里、怎样适应玩家，改 `content/boss/rules/`；它不用游戏的类，规则测试直接跑它。伤害与生命的默认值在 `BossConfig`，命中后对玩家做什么在 `BossBlows`，画面和声音在 `content/boss/client/`。玩家怎样站在它身上由 `BossFooting` 算，每个玩家的客户端各算各的，服务端只认可结果。打赢后给什么在 `content.boss.data.BossLootData`，摆件是 `Imprint` 和 `ImprintEntity`。
+- **召唤仪式**：步骤和材料来自数据文件 `data/dustandash/rites/avatar_of_azathoth.json`，由 `content.boss.RiteRules` 读取；写法和给其他模组的接口（`api.RiteApi`）见 [召唤仪式](RITES.md)。到哪一步、下一步能做什么，由 `content/boss/rules/RiteState.java` 决定；把祭坛的两块合成一块 `Rites.ALTAR`、取走方块、收下宝石和血、叫来 Boss、最后把方块归还，在 `content.boss.Rite`；每个世界的仪式由 `Rites` 保管，取走的方块先写进 `<世界>/dustandash/rites/` 再离开原位，游戏中途停止也不会丢。画面在 `RiteShape`，其中祭坛在 `RiteAltar`，白线在 `RiteLine`，声音在 `RiteVoice`，安静下来的世界在 `RiteClient`，四个记号在 `Signs`。
+- **无人执笔的一章**（蚀空的手册里的黑页）：玩家读到哪里由 `content.boss.Chapter` 记在进度里；页面内容在 `ChapterPages`，步骤图在 `ChapterFigures`，字怎样定下来在 `Verse`，文字在语言文件的 `dustandash.unwritten.*`。有 Patchouli 时黑页长在指南书的条目后面（`compat.patchouli.ChapterBook`），没有时用 `ChapterScreen`。
+- **园外之隙**（打赢 Boss 的饰品）：哪些方块归园外由 `OutsideGround` 记，伤害的累计和结算在 `OutsideEntity`，何时展开在 `OutsideRift`，都在 `content.equipment.curio`；裂口画在 `content.equipment.client.OutsideShape`，被覆盖的方块由同一个包里的 `OutsideField` 合并所有园外后一次画完，数值在 `EquipmentConfig`。实体标签 `dustandash:outside_rift_immune` 里的目标完全不受它影响，默认只有 Boss。
+- **园外的画面**：由 `platform.client.Outside` 的着色器实时算出。物品图标要露出园外时，把贴图里那一块留成透明，模型的父级写 `dustandash:outside_icon`（`platform.client.OutsideIcon`）。文字里的“园外”只有取自 `platform.OutsideWord` 的才露出园外：译文给它留一个参数的位置，代码把 `OutsideWord.get()` 作为参数传进去，指南书的正文写 `$(dustandash:outside)$()`；直接写在译文里的只是普通文字，`OutsideWordTest` 会报错。它的标记是字体 `dustandash:outside`，`platform.client.OutsideText` 见到这个字体，就在后面垫上字体 `dustandash:outside_behind` 的图案。
 - **配方**：改 `content/recipes/data/` 里对应的类，然后运行 `:1.20.1-forge:runData`。`src/generated` 里的文件不要手改。
 - **标签、战利品、进度**：改 `content/data/` 里的类，同样要运行 `runData`。
-- **配置项**：写在所属模块的配置类（`WorldConfig`、`MachineConfig`、`ReactorConfig`、`EquipmentConfig`）。同名的配置表可以由几个模块共用。
+- **配置项**：写在所属模块的配置类（`WorldConfig`、`MachineConfig`、`ReactorConfig`、`EquipmentConfig`、`BossConfig`）。同名的配置表可以由几个模块共用。
+- **音效**：在所属模块的声明类（`EquipmentSounds`、`MachineSounds`、`WorldSounds`、`BossSounds`）里用 `ModSounds.register(名称)` 声明，在 `sounds.json` 里写两条：`名称` 是本模组的声音文件（单声道 Ogg Vorbis），`legacy.名称` 是它取代的原版音效，客户端配置 `useLegacySounds` 为 true 时播放后者。以前没有声音的时刻，后者的 `sounds` 是空列表，此时什么都不播放。字幕写进两个语言文件。
 - **网络消息**：参照 `content/machine/sender/ItemSenderSavePacket.java`，由模块的启动类触发注册。
 - **测试**：在 `dev/gametest/` 里用 `PlatformGameTests.register(名称, 最长刻数, 方法)` 声明，再加进 `ModGameTests`。
 

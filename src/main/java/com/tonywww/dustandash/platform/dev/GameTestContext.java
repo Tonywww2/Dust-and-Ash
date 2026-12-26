@@ -1,19 +1,31 @@
 package com.tonywww.dustandash.platform.dev;
 
+import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import com.mojang.authlib.GameProfile;
 import com.tonywww.dustandash.platform.PlatformIdentifier;
+import com.tonywww.dustandash.platform.equipment.PlatformCurio;
 import com.tonywww.dustandash.platform.equipment.PlatformGeoSword;
 import io.netty.buffer.Unpooled;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.network.Connection;
 import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.PacketFlow;
 import net.minecraft.network.protocol.game.ServerboundContainerButtonClickPacket;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.network.ServerGamePacketListenerImpl;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.chunk.LevelChunk;
+import org.jetbrains.annotations.Nullable;
+import top.theillusivec4.curios.api.CuriosApi;
 import top.theillusivec4.curios.api.SlotContext;
 
 import java.io.IOException;
@@ -27,19 +39,25 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
+import java.util.UUID;
 //? if forge {
 import net.minecraftforge.common.util.FakePlayerFactory;
 import net.minecraftforge.registries.ForgeRegistries;
-
-import java.util.UUID;
 //?} else {
 /*import net.minecraft.core.registries.Registries;
+import net.minecraft.server.network.CommonListenerCookie;
 import net.neoforged.neoforge.common.util.FakePlayerFactory;
 *///?}
 //? if <26.1 {
-import top.theillusivec4.curios.api.CuriosApi;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.PacketSendListener;
 //?} else {
-/*import net.minecraft.resources.ResourceKey;
+/*import io.netty.channel.ChannelFutureListener;
+import net.minecraft.network.protocol.game.ServerboundPlayerLoadedPacket;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.util.ProblemReporter;
+import net.minecraft.world.level.storage.TagValueInput;
+import net.minecraft.world.level.storage.TagValueOutput;
 import top.theillusivec4.curios.api.type.capability.ICurioItem;
 *///?}
 //? if >=26.4 {
@@ -102,6 +120,88 @@ public final class GameTestContext {
     /** A player without a client, who stands nowhere in particular. */
     public ServerPlayer fakePlayer() {
         return FakePlayerFactory.getMinecraft(level());
+    }
+
+    /** A player without a client who is in the world at {@code pos}, so that everything there sees them. Has to be removed. */
+    public ServerPlayer playerAt(BlockPos pos) {
+        ServerPlayer player = FakePlayerFactory.get(level(), new GameProfile(UUID.randomUUID(), "tester"));
+        player.setPos(pos.getX() + 0.5D, pos.getY(), pos.getZ() + 0.5D);
+        level().addNewPlayer(player);
+        check(level().players().contains(player), "The player is not in the world");
+        return player;
+    }
+
+    public void removePlayer(ServerPlayer player) {
+        level().removePlayerImmediately(player, Entity.RemovalReason.DISCARDED);
+    }
+
+    /** The same, but they can be hurt and moved as if there was a client, and stand a lot. Has to be removed with {@link #removePlayer}, too. */
+    public ServerPlayer opponentAt(BlockPos pos) {
+        GameProfile profile = new GameProfile(UUID.randomUUID(), "opponent");
+        //? if forge {
+        ServerPlayer player = new ServerPlayer(level().getServer(), level(), profile);
+        new Deaf(player);
+        //?} else {
+        /*CommonListenerCookie cookie = CommonListenerCookie.createInitial(profile, false);
+        ServerPlayer player = new ServerPlayer(level().getServer(), level(), profile, cookie.clientInformation());
+        new Deaf(player, cookie);
+        *///?}
+        player.setGameMode(GameType.SURVIVAL);
+        player.setPos(pos.getX() + 0.5D, pos.getY(), pos.getZ() + 0.5D);
+        level().addNewPlayer(player);
+        // Nobody is hurt right after they joined.
+        //? if <26.1 {
+        for (int tick = 0; tick < 60; tick++) {
+            player.tick();
+        }
+        //?} else {
+        /*player.connection.handleAcceptPlayerLoad(new ServerboundPlayerLoadedPacket());
+        *///?}
+        player.getAttribute(Attributes.MAX_HEALTH).setBaseValue(1000D);
+        player.setHealth(1000F);
+        return player;
+    }
+
+    /** The connection of a player to whom nothing is sent. */
+    private static final class Deaf extends ServerGamePacketListenerImpl {
+        //? if forge {
+        private Deaf(ServerPlayer player) {
+            super(player.getServer(), new Connection(PacketFlow.SERVERBOUND), player);
+        }
+        //?} else {
+        /*private Deaf(ServerPlayer player, CommonListenerCookie cookie) {
+            super(player.level().getServer(), new Connection(PacketFlow.SERVERBOUND), player, cookie);
+        }
+        *///?}
+
+        //? if >=26.1 {
+        /*@Override
+        public void send(Packet<?> packet, @Nullable ChannelFutureListener listener) {
+        }
+        *///?} else {
+        @Override
+        public void send(Packet<?> packet, @Nullable PacketSendListener listener) {
+        }
+        //?}
+    }
+
+    /** Puts a new entity into the middle of the area. */
+    public <E extends Entity> E add(E entity) {
+        entity.setPos(center().getX() + 0.5D, center().getY(), center().getZ() + 0.5D);
+        check(level().addFreshEntity(entity), "Not added: " + entity);
+        return entity;
+    }
+
+    /** Gives {@code restored} all that is left of {@code entity} after the world was saved. */
+    public <E extends Entity> E reload(E entity, E restored) {
+        //? if <26.1 {
+        restored.load(entity.saveWithoutId(new CompoundTag()));
+        //?} else {
+        /*TagValueOutput saved = TagValueOutput.createWithContext(ProblemReporter.DISCARDING, level().registryAccess());
+        entity.saveWithoutId(saved);
+        restored.load(TagValueInput.create(ProblemReporter.DISCARDING, level().registryAccess(), saved.buildResult()));
+        *///?}
+        return restored;
     }
 
     /** What the world has after it was saved and loaded again. */
@@ -170,13 +270,18 @@ public final class GameTestContext {
     /** The names of the animations in the file of a GeckoLib weapon, where this version looks for it. */
     public Set<String> animations(String model) {
         //? if <26.1 {
-        String file = "/assets/dustandash/animations/item/" + model + ".animation.json";
+        String file = "animations/item/" + model + ".animation.json";
         //?} else {
-        /*String file = "/assets/dustandash/geckolib/animations/item/" + model + ".animation.json";
+        /*String file = "geckolib/animations/item/" + model + ".animation.json";
         *///?}
-        try (InputStream stream = GameTestContext.class.getResourceAsStream(file)) {
+        return asset(file).getAsJsonObject("animations").keySet();
+    }
+
+    /** A JSON file of the mod's assets, which the game itself reads only on the client. */
+    public JsonObject asset(String file) {
+        try (InputStream stream = GameTestContext.class.getResourceAsStream("/assets/dustandash/" + file)) {
             check(stream != null, "No file " + file);
-            return JsonParser.parseReader(new InputStreamReader(stream, StandardCharsets.UTF_8)).getAsJsonObject().getAsJsonObject("animations").keySet();
+            return JsonParser.parseReader(new InputStreamReader(stream, StandardCharsets.UTF_8)).getAsJsonObject();
         } catch (IOException exception) {
             throw new UncheckedIOException(exception);
         }
@@ -187,6 +292,18 @@ public final class GameTestContext {
         var one = sword.getAnimatableInstanceCache().getManagerForId(1).getAnimationControllers();
         var other = sword.getAnimatableInstanceCache().getManagerForId(2).getAnimationControllers();
         return !one.isEmpty() && one.keySet().equals(other.keySet()) && one.keySet().stream().noneMatch(name -> one.get(name) == other.get(name));
+    }
+
+    /** Puts {@code curio} on someone. */
+    public void wear(LivingEntity wearer, ItemStack curio, String slot) {
+        CuriosApi.getCuriosInventory(wearer).ifPresent(worn -> {
+            // Curios may give the slots to players only when they log in.
+            if (worn.getStacksHandler(slot).isEmpty()) {
+                worn.reset();
+            }
+            worn.setEquippedCurio(slot, 0, curio);
+        });
+        check(PlatformCurio.isWearing(wearer, curio.getItem()), "Not worn: " + curio);
     }
 
     /** The amounts by which {@code curio} changes the attributes of its wearer in {@code slot}, sorted, as Curios learns them. */

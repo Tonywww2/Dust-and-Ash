@@ -56,8 +56,8 @@ import com.geckolib.util.GeckoLibUtil;
  * {@code textures/item/<model>_glowmask.png} (the build moves the first two for 26.1 and later).
  *
  * <p>Two animations run at a time, both called {@code animation.<model>.<name>}. A loop shows the state of the stack, see
- * {@link #loop}. An action runs once on top of it, see {@link #play}, and has to end with everything back in its place. In a
- * slot the sword keeps still, in the first picture of its loop.
+ * {@link #loop}. An action runs once on top of it, see {@link #play}, and has to end with everything back in its place. A slot
+ * plays the loop, but no actions.
  */
 public class PlatformGeoSword extends PlatformSword implements GeoItem {
     /** The loop of a sword without states. */
@@ -127,7 +127,7 @@ public class PlatformGeoSword extends PlatformSword implements GeoItem {
         return loops.computeIfAbsent(name, key -> RawAnimation.begin().thenLoop(animation(key)));
     }
 
-    /** The hand, the slot and the ground show the sword on their own, so a slot can keep it still. */
+    /** The hand, the slot and the ground show the sword on their own, so a slot can leave the actions out. */
     @Override
     public boolean isPerspectiveAware() {
         return true;
@@ -142,15 +142,11 @@ public class PlatformGeoSword extends PlatformSword implements GeoItem {
     @Override
     public void registerControllers(AnimatableManager.ControllerRegistrar registrar) {
         //? if <26.1 {
-        registrar.add(new AnimationController<>(this, LOOPS, 0, state -> {
-            state.setControllerSpeed(state.getData(DataTickets.ITEM_RENDER_PERSPECTIVE) == ItemDisplayContext.GUI ? 0 : 1);
-            return state.setAndContinue(loopNamed(loop(state.getData(DataTickets.ITEMSTACK))));
-        }));
+        registrar.add(new AnimationController<>(this, LOOPS, 0, state ->
+            state.setAndContinue(loopNamed(loop(state.getData(DataTickets.ITEMSTACK))))));
         //?} else {
-        /*registrar.add(new AnimationController<PlatformGeoSword>(LOOPS, 0, state -> {
-            state.setControllerSpeed(state.getData(DataTickets.ITEM_RENDER_PERSPECTIVE) == ItemDisplayContext.GUI ? 0 : 1);
-            return state.setAndContinue(loopNamed(state.getDataOrDefault(LOOP, IDLE)));
-        }));
+        /*registrar.add(new AnimationController<PlatformGeoSword>(LOOPS, 0, state ->
+            state.setAndContinue(loopNamed(state.getDataOrDefault(LOOP, IDLE)))));
         *///?}
         ActionController controller = new ActionController(this);
         for (String action : actions) {

@@ -1,0 +1,6 @@
+{
+  "animation": {
+    "frametime": 2,
+    "frames": [0, 1, 2, 3, {"index": 4, "time": 4}, {"index": 5, "time": 4}, {"index": 6, "time": 4}, {"index": 2, "time": 4}, {"index": 7, "time": 4}, {"index": 2, "time": 4}, 8, 9, 10, 11, {"index": 12, "time": 4}, {"index": 13, "time": 4}, {"index": 14, "time": 4}, {"index": 10, "time": 4}, {"index": 15, "time": 4}, {"index": 10, "time": 4}, 16, 17, 18, 19, {"index": 20, "time": 4}, {"index": 21, "time": 4}, {"index": 22, "time": 4}, {"index": 18, "time": 4}, {"index": 23, "time": 4}, {"index": 18, "time": 4}]
+  }
+}

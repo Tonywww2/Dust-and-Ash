@@ -8,7 +8,7 @@
 		"firstperson_righthand": {"rotation": [0, -75, 15], "translation": [1.5, -8.75, -0.75], "scale": [0.56, 0.56, 0.56]},
 		"firstperson_lefthand": {"rotation": [0, 105, -15], "translation": [1.5, -8.75, -0.75], "scale": [0.56, 0.56, 0.56]},
 		"ground": {"rotation": [0, 0, -45], "translation": [-8.75, -5.75, 0], "scale": [0.5, 0.5, 0.5]},
-		"gui": {"rotation": [0, 0, -45], "translation": [-7, -7, 0], "scale": [0.4, 0.4, 0.4]},
+		"gui": {"rotation": [0, 0, -45], "translation": [-6.85, -6.85, 0], "scale": [0.39, 0.39, 0.39]},
 		"fixed": {"rotation": [0, 180, -45], "translation": [7, -7, 0], "scale": [0.4, 0.4, 0.4]}
 	}
 }

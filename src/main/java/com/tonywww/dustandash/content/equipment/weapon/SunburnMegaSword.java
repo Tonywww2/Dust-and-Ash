@@ -1,5 +1,6 @@
 package com.tonywww.dustandash.content.equipment.weapon;
 
+import com.tonywww.dustandash.content.equipment.EquipmentSounds;
 import com.tonywww.dustandash.content.equipment.ImbaRules;
 import com.tonywww.dustandash.platform.entity.PlatformEntities;
 import com.tonywww.dustandash.platform.entity.StatusEffect;
@@ -29,7 +30,7 @@ public class SunburnMegaSword extends PlatformSword {
                 PlatformEntities.ignite(entity, ImbaRules.sunburnFireSeconds());
             }
             if (!PlatformPlayers.isOnCooldown(player, this)) {
-                level.playSound(null, player.blockPosition(), PlatformEntities.explosionSound(), SoundSource.PLAYERS, 1F, 1F);
+                level.playSound(null, player.blockPosition(), EquipmentSounds.SUNBURN_EXPLODE.get(), SoundSource.PLAYERS, 1F, 1F);
                 level.sendParticles(ParticleTypes.EXPLOSION, player.getX(), player.getY() + 0.25D, player.getZ(), 3, 0, 0, 0, 1);
                 PlatformLevels.blast(level, player, player.getX(), player.getY() + 0.125D, player.getZ(), ImbaRules.sunburnExplosionPower());
                 PlatformEntities.allowNextHit(entity);

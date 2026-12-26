@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:empty",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "dustandash:outside_rift"
+        }
+      ],
+      "rolls": 1.0
+    },
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "dustandash:shape_imprint"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "dustandash:gameplay/avatar_of_azathoth"
+}

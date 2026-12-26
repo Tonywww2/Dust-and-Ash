@@ -1,13 +1,19 @@
 package com.tonywww.dustandash.platform.client.gui;
 
+import com.mojang.blaze3d.platform.Window;
 import com.tonywww.dustandash.platform.PlatformIdentifier;
+import com.tonywww.dustandash.platform.client.Outside;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.MouseHandler;
 import net.minecraft.client.gui.Font;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.Style;
 import net.minecraft.world.item.ItemStack;
 
 import java.util.List;
 //? if >=26.1 {
 /*import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.network.chat.FontDescription;
 *///?} else {
 import com.mojang.blaze3d.systems.RenderSystem;
 import net.minecraft.client.gui.GuiGraphics;
@@ -27,8 +33,30 @@ import net.minecraft.client.gui.GuiGraphics;
 public final class Canvas {
     /** Side of a texture whose size is not given. */
     private static final int TEXTURE_SIZE = 256;
+    private static final Style SMALL = small();
 
     private final Font font;
+
+    /** Holes through which the place beyond the world is seen, see {@code shaders/include/outside_hole.glsl}. Their order counts there. */
+    public enum Hole {
+        /** In a black page of a guide book, 127 × 165. */
+        PAGE(127, 165),
+        /** In the lower corners of such a page. */
+        LEFT_CORNER(40, 40),
+        RIGHT_CORNER(40, 40),
+        /** A round one in paper. */
+        SPOT(0, 0),
+        /** A round one in nothing, without a torn edge. */
+        AIR(0, 0);
+
+        public final int width;
+        public final int height;
+
+        Hole(int width, int height) {
+            this.width = width;
+            this.height = height;
+        }
+    }
 
     //? if >=26.1 {
     /*private final GuiGraphicsExtractor graphics;
@@ -75,6 +103,36 @@ public final class Canvas {
         graphics.fillGradient(left, top, right, bottom, topArgb, bottomArgb);
     }
 
+    /** A page or corner with its upper left corner at (x, y), open from 0 to 1. The seed, from 0 to 31, decides how it is torn. */
+    public void hole(Hole hole, int x, int y, double open, int seed) {
+        Outside.hole(graphics, x, y, 0, 0, hole.width, hole.height, code(hole, seed, open * 255));
+    }
+
+    /** A round one around (x, y). */
+    public void hole(Hole hole, int x, int y, int radius, int seed) {
+        int side = radius + radius / 6 + 3;
+        Outside.hole(graphics, x - side, y - side, side, side, 2 * side, 2 * side, code(hole, seed, radius * 2));
+    }
+
+    /** What the shader has to know, in the four bytes of a colour. The eye follows the mouse a little. */
+    private static int code(Hole hole, int seed, double open) {
+        Minecraft minecraft = Minecraft.getInstance();
+        MouseHandler mouse = minecraft.mouseHandler;
+        Window window = minecraft.getWindow();
+        //? if >=26.4 {
+        /*double x = mouse.getScaledXPos(window) / window.getGuiScaledWidth();
+        double y = 1 - mouse.getScaledYPos(window) / window.getGuiScaledHeight();
+        *///?} else {
+        double x = mouse.xpos() / window.getScreenWidth();
+        double y = 1 - mouse.ypos() / window.getScreenHeight();
+        //?}
+        return part(y * 254 + 1) << 24 | hole.ordinal() * 32 + seed << 16 | part(open) << 8 | part(x * 255);
+    }
+
+    private static int part(double value) {
+        return (int) Math.max(0, Math.min(255, value));
+    }
+
     /** Text without a shadow. */
     public void text(Component text, int x, int y, int color) {
         //? if >=26.1 {
@@ -104,6 +162,19 @@ public final class Canvas {
 
     public int width(Component text) {
         return font.width(text);
+    }
+
+    /** Text in the narrow letters of guide books. */
+    public static Component small(String text) {
+        return Component.literal(text).withStyle(SMALL);
+    }
+
+    private static Style small() {
+        //? if >=26.1 {
+        /*return Style.EMPTY.withFont(new FontDescription.Resource(PlatformIdentifier.id("minecraft", "uniform")));
+        *///?} else {
+        return Style.EMPTY.withFont(PlatformIdentifier.id("minecraft", "uniform"));
+        //?}
     }
 
     /** An item without its count and durability. */

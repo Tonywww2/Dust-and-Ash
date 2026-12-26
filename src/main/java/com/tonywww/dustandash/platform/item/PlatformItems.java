@@ -1,13 +1,19 @@
 package com.tonywww.dustandash.platform.item;
 
 import com.tonywww.dustandash.platform.PlatformIdentifier;
+import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.tags.TagKey;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Block;
 import org.jetbrains.annotations.Nullable;
+
+import java.util.ArrayList;
+import java.util.List;
 //? if neoforge {
 /*import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
@@ -35,6 +41,33 @@ public final class PlatformItems {
         /*return BuiltInRegistries.ITEM.getValue(key);
         *///?} else {
         return BuiltInRegistries.ITEM.get(key);
+        //?}
+    }
+
+    /** The item of a {@code namespace:path}, or all items of a {@code #namespace:path}; empty if there is nothing of that name. */
+    public static List<Item> named(String name) {
+        return named(BuiltInRegistries.ITEM, name);
+    }
+
+    /** The same for blocks. */
+    public static List<Block> blocksNamed(String name) {
+        return named(BuiltInRegistries.BLOCK, name);
+    }
+
+    private static <T> List<T> named(Registry<T> registry, String name) {
+        var key = PlatformIdentifier.tryParse(name.startsWith("#") ? name.substring(1) : name);
+        if (key == null) {
+            return List.of();
+        }
+        if (name.startsWith("#")) {
+            List<T> all = new ArrayList<>();
+            registry.getTagOrEmpty(TagKey.create(registry.key(), key)).forEach(holder -> all.add(holder.value()));
+            return all;
+        }
+        //? if >=26.1 {
+        /*return registry.containsKey(key) ? List.of(registry.getValue(key)) : List.of();
+        *///?} else {
+        return registry.containsKey(key) ? List.of(registry.get(key)) : List.of();
         //?}
     }
 

@@ -10,7 +10,9 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -21,6 +23,7 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 
+import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -28,10 +31,12 @@ import java.util.function.Function;
 import java.util.function.Supplier;
 import java.util.function.UnaryOperator;
 //? if forge {
+import net.minecraftforge.event.entity.EntityAttributeCreationEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
 //?} else {
 /*import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
 import net.neoforged.neoforge.registries.DeferredRegister;
 *///?}
 
@@ -44,9 +49,13 @@ import net.neoforged.neoforge.registries.DeferredRegister;
  */
 public final class PlatformRegistry {
     private static final Map<ResourceKey<?>, Map<String, Entry<?>>> REGISTRIES = new LinkedHashMap<>();
+    private static final List<Attributes> ATTRIBUTES = new ArrayList<>();
     private static boolean bound;
 
     private PlatformRegistry() {
+    }
+
+    private record Attributes(Supplier<? extends EntityType<? extends LivingEntity>> type, Supplier<AttributeSupplier.Builder> attributes) {
     }
 
     private static final class Entry<T> implements Supplier<T> {
@@ -115,9 +124,15 @@ public final class PlatformRegistry {
 
     /** Registers a block and its item; {@code properties} is asked when the block registry is filled. */
     public static Supplier<Block> block(String name, Function<BlockBehaviour.Properties, ? extends Block> factory, Supplier<BlockBehaviour.Properties> properties) {
-        Supplier<Block> block = register(Registries.BLOCK, name, () -> factory.apply(blockProperties(name, properties.get())));
+        Supplier<Block> block = blockWithoutItem(name, factory, properties);
         register(Registries.ITEM, name, () -> new PlatformBlockItem(block.get(), blockItemProperties(name)));
         return block;
+    }
+
+    /** Registers a block that nobody can carry. */
+    public static Supplier<Block> blockWithoutItem(String name, Function<BlockBehaviour.Properties, ? extends Block> factory,
+                                                   Supplier<BlockBehaviour.Properties> properties) {
+        return register(Registries.BLOCK, name, () -> factory.apply(blockProperties(name, properties.get())));
     }
 
     /** Creates block entities for {@link #blockEntity}. */
@@ -148,6 +163,15 @@ public final class PlatformRegistry {
             return builder.build(name);
             //?}
         });
+    }
+
+    /** Registers the type of a living entity; {@code attributes} are what it has by nature. */
+    public static <T extends LivingEntity> Supplier<EntityType<T>> livingEntity(String name, EntityType.EntityFactory<T> factory, MobCategory category,
+                                                                              UnaryOperator<EntityType.Builder<T>> settings,
+                                                                              Supplier<AttributeSupplier.Builder> attributes) {
+        Supplier<EntityType<T>> type = entity(name, factory, category, settings);
+        ATTRIBUTES.add(new Attributes(type, attributes));
+        return type;
     }
 
     /** Registers a particle without parameters that respects the particle setting. */
@@ -192,6 +216,8 @@ public final class PlatformRegistry {
     static void bind(IEventBus modBus) {
         bound = true;
         REGISTRIES.forEach((registry, entries) -> bind(modBus, registry, entries));
+        modBus.addListener((EntityAttributeCreationEvent event) ->
+            ATTRIBUTES.forEach(entry -> event.put(entry.type().get(), entry.attributes().get().build())));
     }
 
     @SuppressWarnings({"unchecked", "rawtypes"})

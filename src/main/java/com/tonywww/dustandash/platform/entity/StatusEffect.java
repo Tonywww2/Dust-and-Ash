@@ -6,6 +6,7 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
 
 import java.util.ArrayList;
@@ -99,6 +100,16 @@ public enum StatusEffect {
     /** The effect with the fainter particles of a beacon ({@code ambient}) or without particles. */
     public MobEffectInstance of(int ticks, int amplifier, boolean ambient, boolean particles) {
         return new MobEffectInstance(effect, ticks, amplifier, ambient, particles);
+    }
+
+    /** For how many more ticks the entity has the effect; 0 if it has not, and as many as there are if it never ends. */
+    public int left(LivingEntity entity) {
+        MobEffectInstance now = entity.getEffect(effect);
+        return now == null ? 0 : now.isInfiniteDuration() ? Integer.MAX_VALUE : now.getDuration();
+    }
+
+    public void remove(LivingEntity entity) {
+        entity.removeEffect(effect);
     }
 
     /** Every effect of a tag, in a new list. */

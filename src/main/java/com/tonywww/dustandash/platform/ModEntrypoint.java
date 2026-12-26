@@ -5,6 +5,7 @@ import com.tonywww.dustandash.core.ModInfo;
 import com.tonywww.dustandash.platform.client.PlatformClient;
 import com.tonywww.dustandash.platform.dev.PlatformGameTests;
 import com.tonywww.dustandash.platform.entity.PlatformEntityEvents;
+import com.tonywww.dustandash.platform.level.PlatformLevelEvents;
 import com.tonywww.dustandash.platform.machine.PlatformCapabilities;
 import com.tonywww.dustandash.platform.player.PlatformPlayerEvents;
 import com.tonywww.dustandash.platform.recipe.PlatformRecipes;
@@ -40,6 +41,7 @@ public final class ModEntrypoint {
     *///?}
         PlatformEvents.bind(modBus);
         PlatformPlayerEvents.bind();
+        PlatformLevelEvents.bind();
         PlatformEntityEvents.bind();
         PlatformCapabilities.bind(modBus);
         PlatformRecipes.bindSync();

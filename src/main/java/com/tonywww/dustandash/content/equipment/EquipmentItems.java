@@ -2,6 +2,7 @@ package com.tonywww.dustandash.content.equipment;
 
 import com.tonywww.dustandash.content.equipment.curio.DarkForgedHalo;
 import com.tonywww.dustandash.content.equipment.curio.LightForgedHalo;
+import com.tonywww.dustandash.content.equipment.curio.OutsideRift;
 import com.tonywww.dustandash.content.equipment.utility.Indestructible;
 import com.tonywww.dustandash.content.equipment.utility.NanoMachine;
 import com.tonywww.dustandash.content.equipment.utility.RockSolid;
@@ -49,6 +50,7 @@ public final class EquipmentItems {
     public static final Supplier<Item> LIGHT_FORGED_HALO = PlatformRegistry.item("light_forged_halo", LightForgedHalo::new, properties -> properties.stacksTo(1).fireResistant());
     public static final Supplier<Item> DARK_FORGED_HALO = PlatformRegistry.item("dark_forged_halo", DarkForgedHalo::new, properties -> properties.stacksTo(1).fireResistant());
     public static final Supplier<Item> VOID_RING = PlatformRegistry.item("void_ring", properties -> new PlatformCurio(properties, "ring"), properties -> properties.stacksTo(1).fireResistant());
+    public static final Supplier<Item> OUTSIDE_RIFT = PlatformRegistry.item("outside_rift", OutsideRift::new, properties -> properties.stacksTo(1).fireResistant());
     public static final Supplier<Item> NANO_MACHINE = PlatformRegistry.item("nano_machine", NanoMachine::new, properties -> properties.stacksTo(3));
     public static final Supplier<Item> ROCK_SOLID = PlatformRegistry.item("rock_solid", RockSolid::new, properties -> properties.stacksTo(1));
     public static final Supplier<Item> INDESTRUCTIBLE = PlatformRegistry.item("indestructible", Indestructible::new, properties -> properties.stacksTo(1));

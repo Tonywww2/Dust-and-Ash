@@ -22,6 +22,7 @@ public final class Machines {
         MachineConfig.bootstrap();
         MachineBlockEntities.bootstrap();
         MachineMenus.bootstrap();
+        MachineSounds.bootstrap();
         IntegratedBlockRecipe.bootstrap();
         MillingMachineRecipe.bootstrap();
         CentrifugeRecipe.bootstrap();

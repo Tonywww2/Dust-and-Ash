@@ -6,6 +6,7 @@ import net.minecraft.server.MinecraftServer;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Consumer;
+import java.util.function.Predicate;
 import java.util.function.Supplier;
 //? if forge {
 import net.minecraftforge.common.ForgeConfigSpec;
@@ -90,6 +91,18 @@ public final class PlatformConfig {
             return add(new DoubleValue(name, text, value, min, max));
         }
 
+        /** A text; one that is not {@code valid} is replaced by {@code value}. */
+        public TextValue define(String name, String value, Predicate<String> valid) {
+            String text = takeComment();
+            return add(new TextValue(name, text, value, valid));
+        }
+
+        /** Any number of texts, also none; those that are not {@code valid} are left out. */
+        public ListValue defineList(String name, List<String> value, Predicate<String> valid) {
+            String text = takeComment();
+            return add(new ListValue(name, text, value, valid));
+        }
+
         private String takeComment() {
             String text = comment;
             comment = null;
@@ -122,6 +135,17 @@ public final class PlatformConfig {
                 throw new IllegalStateException("Config option " + name + " read before the config was built");
             }
             return reader.get();
+        }
+
+        /** For tests: {@code task} finds {@code value} here, whatever the file holds. */
+        public void during(T value, Runnable task) {
+            Supplier<T> file = reader;
+            reader = () -> value;
+            try {
+                task.run();
+            } finally {
+                reader = file;
+            }
         }
     }
 
@@ -157,6 +181,28 @@ public final class PlatformConfig {
             this.initial = initial;
             this.min = min;
             this.max = max;
+        }
+    }
+
+    public static final class TextValue extends Value<String> {
+        private final String initial;
+        private final Predicate<String> valid;
+
+        private TextValue(String name, String comment, String initial, Predicate<String> valid) {
+            super(name, comment);
+            this.initial = initial;
+            this.valid = valid;
+        }
+    }
+
+    public static final class ListValue extends Value<List<String>> {
+        private final List<String> initial;
+        private final Predicate<String> valid;
+
+        private ListValue(String name, String comment, List<String> initial, Predicate<String> valid) {
+            super(name, comment);
+            this.initial = initial;
+            this.valid = valid;
         }
     }
 
@@ -228,6 +274,13 @@ public final class PlatformConfig {
                 option.reader = builder.comment(option.comment).defineInRange(option.name, option.initial, option.min, option.max)::get;
             } else if (element instanceof DoubleValue option) {
                 option.reader = builder.comment(option.comment).defineInRange(option.name, option.initial, option.min, option.max)::get;
+            } else if (element instanceof TextValue option) {
+                option.reader = builder.comment(option.comment).define(option.name, option.initial,
+                    value -> value instanceof String text && option.valid.test(text))::get;
+            } else if (element instanceof ListValue option) {
+                Supplier<List<? extends String>> texts = builder.comment(option.comment).defineListAllowEmpty(option.name, option.initial,
+                    value -> value instanceof String text && option.valid.test(text))::get;
+                option.reader = () -> List.copyOf(texts.get());
             }
         }
     }

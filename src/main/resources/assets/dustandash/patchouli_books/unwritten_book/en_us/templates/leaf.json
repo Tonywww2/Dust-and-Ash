@@ -1,0 +1,9 @@
+{
+  "components": [
+    {
+      "type": "patchouli:custom",
+      "class": "com.tonywww.dustandash.compat.patchouli.ChapterPage",
+      "page": "#page"
+    }
+  ]
+}

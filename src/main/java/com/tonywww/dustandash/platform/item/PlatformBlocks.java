@@ -4,6 +4,7 @@ import com.tonywww.dustandash.platform.PlatformIdentifier;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.material.PushReaction;
 import org.jetbrains.annotations.Nullable;
 //? if >=26.4 {
 /*import net.minecraft.world.level.block.sounds.BlockSoundSets;
@@ -31,6 +32,15 @@ public final class PlatformBlocks {
         /*return properties.noCollision();
         *///?} else {
         return properties.noCollission();
+        //?}
+    }
+
+    /** No piston moves the block. */
+    public static BlockBehaviour.Properties immovable(BlockBehaviour.Properties properties) {
+        //? if >=26.4 {
+        /*return properties.pushReaction(PushReaction.IMMOVEABLE);
+        *///?} else {
+        return properties.pushReaction(PushReaction.BLOCK);
         //?}
     }
 

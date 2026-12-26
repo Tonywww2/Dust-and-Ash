@@ -1,0 +1,24 @@
+{
+  "name": "园外之隙",
+  "icon": "dustandash:outside_rift",
+  "category": "dustandash:equipment",
+  "advancement": "dustandash:avatar_slain",
+  "sortnum": 12,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "dustandash:outside_rift",
+      "text": "它离开以后，天上的缺口合拢了，只有这一道没有。每一个为它献过血的人都会得到一道，佩戴于护符栏位。$(br2)佩戴者对一个目标造成足够的伤害后，$(dustandash:outside)$()便在其周围展开，随其移动，也留在其走过的地方。"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "身处其中",
+      "text": "$(dustandash:outside)$()覆盖之处，目标与其他生灵都行动迟缓，唯有佩戴者不受影响。$(br2)其中产生的一切伤害都会被记下，每隔一段时间，便有一部分加诸所有身处其中者，护甲无法阻挡。$(br2)目标死亡之前，$(dustandash:outside)$()不会合拢；而对同一个目标，它只展开一次。"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "dustandash:shape_imprint",
+      "text": "你为它造过一个形状，它披着那个形状来过。这是形状留下的印痕，缩进了一格之内。$(br2)印痕可以放在任何平整的地面上，击打一下便会收回。"
+    }
+  ]
+}

@@ -8,19 +8,31 @@ import net.minecraft.world.level.ItemLike;
 
 import java.util.function.Supplier;
 
-/** A loot table with one pool. */
+/** A loot table. */
 public final class LootFile {
     private final String type;
-    private final float rolls;
-    private final JsonArray entries = new JsonArray();
+    private final JsonArray pools = new JsonArray();
+    /** Those of the last pool. */
+    private JsonArray entries;
 
     /**
      * @param type  what uses the table, for example {@code minecraft:block}
-     * @param rolls how many entries are drawn
+     * @param rolls how many entries are drawn from the first pool
      */
     public LootFile(String type, float rolls) {
         this.type = type;
-        this.rolls = rolls;
+        pool(rolls);
+    }
+
+    /** Whatever follows is in a pool of its own, from which {@code rolls} entries are drawn. */
+    public LootFile pool(float rolls) {
+        entries = new JsonArray();
+        JsonObject pool = new JsonObject();
+        pool.addProperty("rolls", rolls);
+        pool.addProperty("bonus_rolls", 0F);
+        pool.add("entries", entries);
+        pools.add(pool);
+        return this;
     }
 
     public LootFile item(Supplier<? extends ItemLike> item, int weight) {
@@ -47,13 +59,6 @@ public final class LootFile {
     /** Writes the table under {@code dustandash:<path>}. */
     public void save(PlatformDatagen.Output output, String path) {
         String id = ModInfo.MOD_ID + ":" + path;
-        JsonObject pool = new JsonObject();
-        pool.addProperty("rolls", rolls);
-        pool.addProperty("bonus_rolls", 0F);
-        pool.add("entries", entries);
-        JsonArray pools = new JsonArray();
-        pools.add(pool);
-
         JsonObject json = new JsonObject();
         json.addProperty("type", type);
         json.add("pools", pools);

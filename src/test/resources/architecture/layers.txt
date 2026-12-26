@@ -31,9 +31,12 @@ layer 0 open foundation
   core.text             core.text
 
 layer 1 open tools for content
+# What other mods may use. It names nothing of the mod itself.
+  api                   api
   registry              core.registry
   datagen               core.datagen
   tooltips              core.text.client
+  sound                 core.sound..
 
 layer 2 open recipes of machines
   recipe                core.recipe.. platform.recipe
@@ -53,6 +56,7 @@ layer 5a open materials
 # Each of them stands on its own and may not use another one.
 layer 5b closed content modules
   content.world         content.world..
+  content.boss          content.boss..
   content.machine       content.machine..
   content.reactor       content.reactor..
   content.equipment     content.equipment.. platform.equipment..
@@ -70,5 +74,5 @@ layer 6 open outer
 # The data run of the development environment starts the generators.
 data-wiring dev.DataRun
 # JEI's plugin and the views it shows exist only on the client.
-client-only platform.compat.jei compat.jei
+client-only platform.compat.jei compat.jei platform.compat.patchouli compat.patchouli
 not-data platform.data

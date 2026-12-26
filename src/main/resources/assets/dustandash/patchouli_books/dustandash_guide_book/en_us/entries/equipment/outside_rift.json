@@ -1,0 +1,24 @@
+{
+  "name": "Rift to the Outside",
+  "icon": "dustandash:outside_rift",
+  "category": "dustandash:equipment",
+  "advancement": "dustandash:avatar_slain",
+  "sortnum": 12,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "dustandash:outside_rift",
+      "text": "When it had gone, the gap in the sky closed. This one did not. Everyone who bled for it receives one, worn in the charm slot.$(br2)Once its wearer has hurt a target enough, the $(dustandash:outside)$() opens around that target, goes where it goes, and stays where it has been."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Within",
+      "text": "Wherever the $(dustandash:outside)$() lies, the target and all others are slowed. Only the wearer is not.$(br2)All harm done within is remembered, and from time to time a part of it falls on everyone who stands there. No armor holds it back.$(br2)It does not close before the target is dead, and for one target it opens only once."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "dustandash:shape_imprint",
+      "text": "You made a shape for it, and it came wearing that shape. This is the mark the shape left behind, small enough for a single block.$(br2)It can be set down on any level ground, and a blow takes it up again."
+    }
+  ]
+}

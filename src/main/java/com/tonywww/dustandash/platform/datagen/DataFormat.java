@@ -27,18 +27,23 @@ public final class DataFormat {
 
     /** An item with exactly this data. */
     public static JsonObject exactData(ItemLike item, String data) {
-        return withData("forge:nbt", item, data, true);
+        return withData("forge:nbt", PlatformItems.id(item.asItem()), data, true);
     }
 
     /** An item with at least this data. */
     public static JsonObject partialData(ItemLike item, String data) {
+        return partialData(PlatformItems.id(item.asItem()), data);
+    }
+
+    /** An item of another mod with at least this data. */
+    public static JsonObject partialData(String item, String data) {
         return withData("forge:partial_nbt", item, data, false);
     }
 
-    private static JsonObject withData(String type, ItemLike item, String data, boolean count) {
+    private static JsonObject withData(String type, String item, String data, boolean count) {
         JsonObject ingredient = new JsonObject();
         ingredient.addProperty("type", type);
-        ingredient.addProperty("item", PlatformItems.id(item.asItem()));
+        ingredient.addProperty("item", item);
         if (count) {
             ingredient.addProperty("count", 1);
         }
@@ -48,9 +53,25 @@ public final class DataFormat {
 
     /** A recipe that exists only together with another mod. */
     public static JsonObject ifLoaded(String modId, JsonObject recipe) {
+        return onlyIf(loaded(modId), recipe);
+    }
+
+    /** A recipe that exists only without another mod. */
+    public static JsonObject ifMissing(String modId, JsonObject recipe) {
+        JsonObject condition = new JsonObject();
+        condition.addProperty("type", "forge:not");
+        condition.add("value", loaded(modId));
+        return onlyIf(condition, recipe);
+    }
+
+    private static JsonObject loaded(String modId) {
         JsonObject condition = new JsonObject();
         condition.addProperty("type", "forge:mod_loaded");
         condition.addProperty("modid", modId);
+        return condition;
+    }
+
+    private static JsonObject onlyIf(JsonObject condition, JsonObject recipe) {
         JsonArray conditions = new JsonArray();
         conditions.add(condition);
 

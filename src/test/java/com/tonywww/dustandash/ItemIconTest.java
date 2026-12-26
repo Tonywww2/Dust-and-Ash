@@ -4,7 +4,6 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import org.junit.jupiter.api.Test;
 
-import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.nio.file.Files;
@@ -37,13 +36,13 @@ class ItemIconTest {
         assertFalse(owners.isEmpty(), "no icons in " + ASSETS);
     }
 
-    /** Icons are drawn at the resolution of the game, 16 x 16, except the ones listed above. None is animated. */
+    /** Icons are drawn at the resolution of the game, 16 x 16, except the ones listed above; of an animated icon, each frame. */
     @Test
     void iconsHaveTheResolutionOfTheGame() throws IOException {
         for (Map.Entry<String, String> icon : icons().entrySet()) {
             Path file = ASSETS.resolve("textures/" + icon.getValue() + ".png");
             assertTrue(Files.isRegularFile(file), icon.getKey() + " needs " + file);
-            BufferedImage picture = ImageIO.read(file.toFile());
+            BufferedImage picture = AnimatedTextureTest.frame(file);
             String size = THIRTY_TWO_PIXELS.contains(icon.getValue()) ? "32x32" : "16x16";
             assertEquals(size, picture.getWidth() + "x" + picture.getHeight(), file.toString());
         }

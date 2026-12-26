@@ -2,9 +2,9 @@ package com.tonywww.dustandash.content.equipment.utility;
 
 import com.tonywww.dustandash.content.equipment.EquipmentConfig;
 import com.tonywww.dustandash.content.equipment.EquipmentItems;
+import com.tonywww.dustandash.content.equipment.EquipmentSounds;
 import com.tonywww.dustandash.platform.entity.StatusEffect;
 import com.tonywww.dustandash.platform.item.PlatformItem;
-import com.tonywww.dustandash.platform.level.PlatformSounds;
 import com.tonywww.dustandash.platform.player.PlatformPlayers;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
@@ -25,7 +25,7 @@ public class RockSolid extends PlatformItem {
             player.addEffect(StatusEffect.ABSORPTION.of(100, 3));
             player.addEffect(StatusEffect.RESISTANCE.of(120, 0));
             player.addEffect(StatusEffect.SLOWNESS.of(80, 1));
-            level.playSound(null, player.blockPosition(), PlatformSounds.SHIELD_BLOCK, SoundSource.PLAYERS, 1F, 1F);
+            level.playSound(null, player.blockPosition(), EquipmentSounds.ROCK_SOLID.get(), SoundSource.PLAYERS, 1F, 1F);
         }
     }
 }

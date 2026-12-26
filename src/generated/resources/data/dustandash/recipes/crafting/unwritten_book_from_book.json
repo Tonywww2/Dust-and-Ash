@@ -1,0 +1,31 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "forge:not",
+          "value": {
+            "type": "forge:mod_loaded",
+            "modid": "patchouli"
+          }
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shapeless",
+        "ingredients": [
+          {
+            "item": "dustandash:pure_darkness"
+          },
+          {
+            "item": "minecraft:book"
+          }
+        ],
+        "result": {
+          "count": 1,
+          "item": "dustandash:unwritten_book"
+        }
+      }
+    }
+  ]
+}

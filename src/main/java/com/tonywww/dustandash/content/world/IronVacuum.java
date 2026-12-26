@@ -6,7 +6,6 @@ import com.tonywww.dustandash.platform.item.PlatformItems;
 import com.tonywww.dustandash.platform.player.PlatformPlayers;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -32,9 +31,9 @@ public class IronVacuum extends PlatformItem {
             if (!PlatformPlayers.isOnCooldown(player, this)) {
                 if (suckUp(level, context.getClickedPos(), player)) {
                     PlatformItems.damageItem(stack, 1, player, player.getUsedItemHand());
-                    level.playSound(null, context.getClickedPos(), SoundEvents.ZOMBIE_VILLAGER_HURT, SoundSource.BLOCKS, 1F, 1F);
+                    level.playSound(null, context.getClickedPos(), WorldSounds.IRON_VACUUM_SUCK.get(), SoundSource.BLOCKS, 1F, 1F);
                 } else {
-                    level.playSound(null, context.getClickedPos(), SoundEvents.SKELETON_HURT, SoundSource.BLOCKS, 1F, 1F);
+                    level.playSound(null, context.getClickedPos(), WorldSounds.IRON_VACUUM_FAIL.get(), SoundSource.BLOCKS, 1F, 1F);
                 }
             }
         }

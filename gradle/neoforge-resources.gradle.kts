@@ -52,6 +52,7 @@ fun renameAll(value: Any?): Any? = when (value) {
 fun components(nbt: String): Map<String, Any> = when {
     nbt.matches(Regex("\\{Damage:[0-9]+}")) -> mapOf("minecraft:damage" to nbt.removePrefix("{Damage:").removeSuffix("}").toInt())
     nbt.startsWith("{Potion:\"") -> mapOf("minecraft:potion_contents" to mapOf("potion" to nbt.removePrefix("{Potion:\"").removeSuffix("\"}")))
+    nbt.startsWith("{\"patchouli:book\":") -> mapOf("patchouli:book" to nbt.removePrefix("{\"patchouli:book\":\"").removeSuffix("\"}"))
     else -> error("There is no conversion for the item data $nbt")
 }
 
@@ -63,8 +64,10 @@ fun ingredient(value: Any?): Any? {
         // From 26.1 on "strict" would also ask for every component that the item has by default.
         "forge:nbt" -> mapOf(type to "neoforge:components", "items" to listOf(rename(json["item"].toString())),
             "components" to components(json["nbt"].toString()), "strict" to !modern)
+        "forge:partial_nbt" -> if (json["item"] == "patchouli:guide_book") mapOf(type to "neoforge:components", "items" to listOf(json["item"]),
+            "components" to components(json["nbt"].toString()), "strict" to false)
         // Vanilla's components cannot ask for a part of the mod's own data.
-        "forge:partial_nbt" -> mapOf(type to "$namespace:custom_data", "base" to ingredient(mapOf("item" to json["item"])), "nbt" to json["nbt"])
+        else mapOf(type to "$namespace:custom_data", "base" to ingredient(mapOf("item" to json["item"])), "nbt" to json["nbt"])
         null -> when {
             !modern -> renameAll(json)
             "tag" in json -> "#" + rename(json["tag"].toString())
@@ -79,12 +82,17 @@ fun result(value: Any?, count: Any?): Map<String, Any?> = when (value) {
     else -> mapOf("id" to rename(value.toString())) + (if (count == null) emptyMap() else mapOf("count" to count))
 }
 
+/** One or a list of them. */
+fun condition(value: Any?): Any? = when (value) {
+    is List<*> -> value.map(::condition)
+    is Map<*, *> -> value.mapValues { condition(it.value) }
+    else -> value.toString().replace("forge:", "neoforge:")
+}
+
 fun recipe(value: Map<*, *>): Map<String, Any?> {
     if (value["type"] == "forge:conditional") {
         val entry = (value["recipes"] as List<*>).single() as Map<*, *>
-        return recipe(entry["recipe"] as Map<*, *>) + ("neoforge:conditions" to (entry["conditions"] as List<*>).map { condition ->
-            (condition as Map<*, *>).mapValues { (key, name) -> if (key == "type") name.toString().replace("forge:", "neoforge:") else name }
-        })
+        return recipe(entry["recipe"] as Map<*, *>) + ("neoforge:conditions" to condition(entry["conditions"]))
     }
     val json = value.entries.associate { it.key.toString() to it.value }.toMutableMap()
     for (key in listOf("ingredient", "template", "base", "addition")) json[key]?.let { json[key] = ingredient(it) }
@@ -139,13 +147,17 @@ fun itemDefinitions(assets: File) {
         val drawnByCode = model["parent"] == "builtin/entity"
         // The parent brought the light of flat pictures along.
         if (drawnByCode) write(file, model - "parent" + ("gui_light" to "front"))
+        // What Forge loads with the parent of the model, the game now has in the definition of the item.
+        val outsideIcon = model["parent"] == "$namespace:outside_icon"
+        if (outsideIcon) write(file, model + ("parent" to "minecraft:item/generated"))
         val flat = model["parent"].toString().removePrefix("minecraft:") in listOf("item/generated", "item/handheld") && "display" !in model
         write(assets.resolve("items/${file.name}"), mapOf("model" to if (drawnByCode) {
             mapOf("type" to "minecraft:special", "base" to name, "model" to mapOf("type" to "geckolib:geckolib"))
         } else {
-            mapOf("type" to "minecraft:model", "model" to name)
-        }) + if (flat) emptyMap() else mapOf("oversized_in_gui" to true))
+            mapOf("type" to if (outsideIcon) "$namespace:outside_icon" else "minecraft:model", "model" to name)
+        }) + if (flat || outsideIcon) emptyMap() else mapOf("oversized_in_gui" to true))
     }
+    check(assets.resolve("models/outside_icon.json").delete())
 }
 
 /** The game no longer loads a model with a face that takes its picture from outside the texture. */

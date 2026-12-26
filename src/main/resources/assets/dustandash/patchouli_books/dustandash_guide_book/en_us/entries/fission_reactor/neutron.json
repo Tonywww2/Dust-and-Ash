@@ -9,7 +9,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "One item can hold up to 1280 neutrons. Its tooltip shows the exact amount together with a progress bar.$(br2)A full item stops absorbing and can be removed for neutron-based crafting."
+      "text": "One item can hold up to 1280 neutrons. Its tooltip has a small readout like the controller's, with the exact amount and whether the item is full.$(br2)A full item stops absorbing and can be removed for neutron-based crafting."
     },
     {
       "type": "patchouli:text",

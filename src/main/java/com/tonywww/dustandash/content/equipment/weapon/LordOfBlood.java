@@ -1,6 +1,7 @@
 package com.tonywww.dustandash.content.equipment.weapon;
 
 import com.tonywww.dustandash.content.equipment.EquipmentConfig;
+import com.tonywww.dustandash.content.equipment.EquipmentSounds;
 import com.tonywww.dustandash.content.equipment.ImbaRules;
 import com.tonywww.dustandash.platform.data.PlatformNbt;
 import com.tonywww.dustandash.platform.entity.PlatformEntities;
@@ -17,7 +18,6 @@ import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.damagesource.DamageSource;
@@ -29,6 +29,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
 import java.util.List;
+import java.util.function.Supplier;
 
 /**
  * Swung in a circle by holding the use key, it hurts everyone around and gains a charge, up to three; each charge makes the
@@ -84,7 +85,7 @@ public class LordOfBlood extends PlatformGeoSword {
                 player.heal(2.0F);
             }
             if (getCharges(stack) >= FULL_CHARGES) {
-                level.playSound(null, entity.blockPosition(), SoundEvents.DRAGON_FIREBALL_EXPLODE, SoundSource.PLAYERS, 1F, 1F);
+                level.playSound(null, entity.blockPosition(), EquipmentSounds.BLOOD_SPEND.get(), SoundSource.PLAYERS, 1F, 1F);
                 player.addEffect(StatusEffect.SATURATION.of(20, 0));
                 player.addEffect(StatusEffect.RESISTANCE.of(40, 1));
                 player.addEffect(StatusEffect.REGENERATION.of(60, 1));
@@ -104,7 +105,7 @@ public class LordOfBlood extends PlatformGeoSword {
                 play(player, stack, serverLevel, USE);
                 player.startUsingItem(hand);
             } else {
-                level.playSound(null, player.blockPosition(), SoundEvents.PLAYER_BURP, SoundSource.PLAYERS, 1F, 1F);
+                level.playSound(null, player.blockPosition(), EquipmentSounds.BLOOD_FULL.get(), SoundSource.PLAYERS, 1F, 1F);
             }
         }
     }
@@ -150,7 +151,7 @@ public class LordOfBlood extends PlatformGeoSword {
         setCharges(stack, charges);
         switch (charges) {
             case 1 -> {
-                roar(level, user, SoundEvents.WARDEN_ROAR);
+                roar(level, user, EquipmentSounds.BLOOD_SWING_1);
                 halfCircle(level, user, PARTICLE_RED, radius, 2);
                 halfCircle(level, user, PARTICLE_GREY, -radius, 1);
                 line(level, user, PARTICLE_GREY, radius - 3F, 1);
@@ -159,7 +160,7 @@ public class LordOfBlood extends PlatformGeoSword {
                 user.heal(2.0F);
             }
             case 2 -> {
-                roar(level, user, SoundEvents.WARDEN_ANGRY);
+                roar(level, user, EquipmentSounds.BLOOD_SWING_2);
                 halfCircle(level, user, PARTICLE_RED, radius, 2);
                 halfCircle(level, user, PARTICLE_RED, -radius, 2);
                 line(level, user, PARTICLE_GREY, radius - 3F, 1);
@@ -169,7 +170,7 @@ public class LordOfBlood extends PlatformGeoSword {
                 user.heal(3.0F);
             }
             case 3 -> {
-                roar(level, user, SoundEvents.WARDEN_SONIC_BOOM);
+                roar(level, user, EquipmentSounds.BLOOD_SWING_3);
                 halfCircle(level, user, PARTICLE_RED, radius, 2);
                 halfCircle(level, user, PARTICLE_RED, -radius, 2);
                 line(level, user, PARTICLE_RED, radius - 3F, 3);
@@ -181,8 +182,8 @@ public class LordOfBlood extends PlatformGeoSword {
         }
     }
 
-    private static void roar(ServerLevel level, LivingEntity user, SoundEvent sound) {
-        level.playSound(null, user.blockPosition(), sound, SoundSource.PLAYERS, 1F, 1F);
+    private static void roar(ServerLevel level, LivingEntity user, Supplier<SoundEvent> sound) {
+        level.playSound(null, user.blockPosition(), sound.get(), SoundSource.PLAYERS, 1F, 1F);
     }
 
     private static void hurtAll(List<LivingEntity> targets, DamageSource source, float damage) {

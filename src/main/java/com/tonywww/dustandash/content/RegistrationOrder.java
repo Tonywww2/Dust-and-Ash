@@ -42,7 +42,7 @@ final class RegistrationOrder {
         "ash_steel_structural_components", "ash_steel_cylinder", "ash_steel_lever", "reaction_chamber", "power_converter",
         "redstone_vacuum_tube", "iron_scrap", "redstone_scrap", "ash_steel_scrap", "carbon_fiber_scrap", "titanium_plate_scrap",
         "refined_uranium", "empty_fuel_container", "u235_fuel", "u235_fuel_metal", "u235_fuel_life", "u235_fuel_order", "u235_fuel_fire",
-        "u235_fuel_earth", "basic_cooling", "cooling_tier_1", "cooling_tier_2", "cooling_tier_3");
+        "u235_fuel_earth", "basic_cooling", "cooling_tier_1", "cooling_tier_2", "cooling_tier_3", "unwritten_book", "outside_rift", "shape_imprint");
 
     private RegistrationOrder() {
     }

@@ -1,0 +1,6 @@
+{
+  "parent": "dustandash:outside_icon",
+  "textures": {
+    "layer0": "dustandash:item/unwritten_book"
+  }
+}

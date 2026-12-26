@@ -1,0 +1,988 @@
+{
+  "item.rock_solid": {
+    "subtitle": "subtitles.dustandash.item.rock_solid",
+    "sounds": [
+      "dustandash:item/rock_solid"
+    ]
+  },
+  "item.indestructible": {
+    "subtitle": "subtitles.dustandash.item.indestructible",
+    "sounds": [
+      "dustandash:item/indestructible"
+    ]
+  },
+  "item.gale_otaijutsu.leap": {
+    "subtitle": "subtitles.dustandash.item.gale_otaijutsu.leap",
+    "sounds": [
+      "dustandash:item/gale_otaijutsu/leap_1",
+      "dustandash:item/gale_otaijutsu/leap_2"
+    ]
+  },
+  "item.sunburn_mega_sword.explode": {
+    "subtitle": "subtitles.dustandash.item.sunburn_mega_sword.explode",
+    "sounds": [
+      "dustandash:item/sunburn_mega_sword/explode_1",
+      "dustandash:item/sunburn_mega_sword/explode_2",
+      "dustandash:item/sunburn_mega_sword/explode_3"
+    ]
+  },
+  "item.lord_of_blood.swing_1": {
+    "subtitle": "subtitles.dustandash.item.lord_of_blood.swing_1",
+    "sounds": [
+      "dustandash:item/lord_of_blood/swing_1_1",
+      "dustandash:item/lord_of_blood/swing_1_2"
+    ]
+  },
+  "item.lord_of_blood.swing_2": {
+    "subtitle": "subtitles.dustandash.item.lord_of_blood.swing_2",
+    "sounds": [
+      "dustandash:item/lord_of_blood/swing_2_1",
+      "dustandash:item/lord_of_blood/swing_2_2"
+    ]
+  },
+  "item.lord_of_blood.swing_3": {
+    "subtitle": "subtitles.dustandash.item.lord_of_blood.swing_3",
+    "sounds": [
+      "dustandash:item/lord_of_blood/swing_3_1",
+      "dustandash:item/lord_of_blood/swing_3_2"
+    ]
+  },
+  "item.lord_of_blood.spend": {
+    "subtitle": "subtitles.dustandash.item.lord_of_blood.spend",
+    "sounds": [
+      "dustandash:item/lord_of_blood/spend"
+    ]
+  },
+  "item.lord_of_blood.full": {
+    "subtitle": "subtitles.dustandash.item.lord_of_blood.full",
+    "sounds": [
+      "dustandash:item/lord_of_blood/full"
+    ]
+  },
+  "item.white_lightning.shoot": {
+    "subtitle": "subtitles.dustandash.item.white_lightning.shoot",
+    "sounds": [
+      "dustandash:item/white_lightning/shoot_1",
+      "dustandash:item/white_lightning/shoot_2",
+      "dustandash:item/white_lightning/shoot_3"
+    ]
+  },
+  "item.white_lightning.shoot_powerful": {
+    "subtitle": "subtitles.dustandash.item.white_lightning.shoot_powerful",
+    "sounds": [
+      "dustandash:item/white_lightning/shoot_powerful_1",
+      "dustandash:item/white_lightning/shoot_powerful_2"
+    ]
+  },
+  "item.white_lightning.hit": {
+    "subtitle": "subtitles.dustandash.item.white_lightning.hit",
+    "sounds": [
+      "dustandash:item/white_lightning/hit_1",
+      "dustandash:item/white_lightning/hit_2",
+      "dustandash:item/white_lightning/hit_3"
+    ]
+  },
+  "item.white_lightning.strike": {
+    "subtitle": "subtitles.dustandash.item.white_lightning.strike",
+    "sounds": [
+      "dustandash:item/white_lightning/strike_1",
+      "dustandash:item/white_lightning/strike_2"
+    ]
+  },
+  "item.white_lightning.release": {
+    "subtitle": "subtitles.dustandash.item.white_lightning.release",
+    "sounds": [
+      "dustandash:item/white_lightning/release"
+    ]
+  },
+  "item.white_lightning.expire": {
+    "subtitle": "subtitles.dustandash.item.white_lightning.expire",
+    "sounds": [
+      "dustandash:item/white_lightning/expire"
+    ]
+  },
+  "item.white_lightning.empty": {
+    "subtitle": "subtitles.dustandash.item.white_lightning.empty",
+    "sounds": [
+      "dustandash:item/white_lightning/empty_1",
+      "dustandash:item/white_lightning/empty_2"
+    ]
+  },
+  "item.outside_rift.open": {
+    "subtitle": "subtitles.dustandash.item.outside_rift.open",
+    "sounds": [
+      "dustandash:item/outside_rift/open_1",
+      "dustandash:item/outside_rift/open_2"
+    ]
+  },
+  "item.outside_rift.strike": {
+    "subtitle": "subtitles.dustandash.item.outside_rift.strike",
+    "sounds": [
+      "dustandash:item/outside_rift/strike_1",
+      "dustandash:item/outside_rift/strike_2",
+      "dustandash:item/outside_rift/strike_3"
+    ]
+  },
+  "item.shape_imprint.place": {
+    "subtitle": "subtitles.dustandash.item.shape_imprint.place",
+    "sounds": [
+      "dustandash:item/shape_imprint/place"
+    ]
+  },
+  "item.shape_imprint.take": {
+    "subtitle": "subtitles.dustandash.item.shape_imprint.take",
+    "sounds": [
+      "dustandash:item/shape_imprint/take_1",
+      "dustandash:item/shape_imprint/take_2"
+    ]
+  },
+  "item.hand_vacuum.suck": {
+    "subtitle": "subtitles.dustandash.item.hand_vacuum.suck",
+    "sounds": [
+      "dustandash:item/hand_vacuum/suck_1",
+      "dustandash:item/hand_vacuum/suck_2",
+      "dustandash:item/hand_vacuum/suck_3"
+    ]
+  },
+  "item.hand_vacuum.fail": {
+    "subtitle": "subtitles.dustandash.item.hand_vacuum.fail",
+    "sounds": [
+      "dustandash:item/hand_vacuum/fail_1",
+      "dustandash:item/hand_vacuum/fail_2",
+      "dustandash:item/hand_vacuum/fail_3"
+    ]
+  },
+  "item.iron_vacuum.suck": {
+    "subtitle": "subtitles.dustandash.item.iron_vacuum.suck",
+    "sounds": [
+      "dustandash:item/iron_vacuum/suck_1",
+      "dustandash:item/iron_vacuum/suck_2",
+      "dustandash:item/iron_vacuum/suck_3"
+    ]
+  },
+  "item.iron_vacuum.fail": {
+    "subtitle": "subtitles.dustandash.item.iron_vacuum.fail",
+    "sounds": [
+      "dustandash:item/iron_vacuum/fail_1",
+      "dustandash:item/iron_vacuum/fail_2"
+    ]
+  },
+  "block.ash_collector.collect": {
+    "subtitle": "subtitles.dustandash.block.ash_collector.collect",
+    "sounds": [
+      "dustandash:block/ash_collector/collect_1",
+      "dustandash:block/ash_collector/collect_2",
+      "dustandash:block/ash_collector/collect_3"
+    ]
+  },
+  "block.centrifuge.finish": {
+    "subtitle": "subtitles.dustandash.block.centrifuge.finish",
+    "sounds": [
+      "dustandash:block/centrifuge/finish"
+    ]
+  },
+  "block.integrated_block.collect": {
+    "subtitle": "subtitles.dustandash.block.integrated_block.collect",
+    "sounds": [
+      "dustandash:block/integrated_block/collect_1",
+      "dustandash:block/integrated_block/collect_2",
+      "dustandash:block/integrated_block/collect_3"
+    ]
+  },
+  "block.integrated_block.craft_0": {
+    "subtitle": "subtitles.dustandash.block.integrated_block.craft",
+    "sounds": [
+      "dustandash:block/integrated_block/craft_0"
+    ]
+  },
+  "block.integrated_block.craft_1": {
+    "subtitle": "subtitles.dustandash.block.integrated_block.craft",
+    "sounds": [
+      "dustandash:block/integrated_block/craft_1"
+    ]
+  },
+  "block.integrated_block.craft_2": {
+    "subtitle": "subtitles.dustandash.block.integrated_block.craft",
+    "sounds": [
+      "dustandash:block/integrated_block/craft_2"
+    ]
+  },
+  "block.integrated_block.craft_3": {
+    "subtitle": "subtitles.dustandash.block.integrated_block.craft",
+    "sounds": [
+      "dustandash:block/integrated_block/craft_3"
+    ]
+  },
+  "block.ionizer.finish": {
+    "subtitle": "subtitles.dustandash.block.ionizer.finish",
+    "sounds": [
+      "dustandash:block/ionizer/finish_1",
+      "dustandash:block/ionizer/finish_2"
+    ]
+  },
+  "block.milling_machine.finish": {
+    "subtitle": "subtitles.dustandash.block.milling_machine.finish",
+    "sounds": [
+      "dustandash:block/milling_machine/finish_1",
+      "dustandash:block/milling_machine/finish_2"
+    ]
+  },
+  "boss.drum": {
+    "subtitle": "subtitles.dustandash.boss.drum",
+    "sounds": [
+      "dustandash:boss/drum_1",
+      "dustandash:boss/drum_2",
+      "dustandash:boss/drum_3"
+    ]
+  },
+  "boss.hollow": {
+    "subtitle": "subtitles.dustandash.boss.hollow",
+    "sounds": [
+      "dustandash:boss/hollow_1",
+      "dustandash:boss/hollow_2"
+    ]
+  },
+  "boss.warning": {
+    "subtitle": "subtitles.dustandash.boss.warning",
+    "sounds": [
+      "dustandash:boss/warning_1",
+      "dustandash:boss/warning_2"
+    ]
+  },
+  "boss.strike": {
+    "subtitle": "subtitles.dustandash.boss.strike",
+    "sounds": [
+      "dustandash:boss/strike_1",
+      "dustandash:boss/strike_2",
+      "dustandash:boss/strike_3"
+    ]
+  },
+  "boss.flute": {
+    "subtitle": "subtitles.dustandash.boss.flute",
+    "sounds": [
+      "dustandash:boss/flute_1",
+      "dustandash:boss/flute_2",
+      "dustandash:boss/flute_3"
+    ]
+  },
+  "boss.hurt": {
+    "subtitle": "subtitles.dustandash.boss.hurt",
+    "sounds": [
+      "dustandash:boss/hurt_1",
+      "dustandash:boss/hurt_2",
+      "dustandash:boss/hurt_3",
+      "dustandash:boss/hurt_4"
+    ]
+  },
+  "boss.death": {
+    "subtitle": "subtitles.dustandash.boss.death",
+    "sounds": [
+      "dustandash:boss/death"
+    ]
+  },
+  "boss.void": {
+    "subtitle": "subtitles.dustandash.boss.void",
+    "sounds": [
+      "dustandash:boss/void_1",
+      "dustandash:boss/void_2",
+      "dustandash:boss/void_3",
+      "dustandash:boss/void_4"
+    ]
+  },
+  "rite.begin": {
+    "subtitle": "subtitles.dustandash.rite.begin",
+    "sounds": [
+      "dustandash:rite/begin"
+    ]
+  },
+  "rite.open": {
+    "subtitle": "subtitles.dustandash.rite.open",
+    "sounds": [
+      "dustandash:rite/open"
+    ]
+  },
+  "rite.line": {
+    "subtitle": "subtitles.dustandash.rite.line",
+    "sounds": [
+      "dustandash:rite/line_1",
+      "dustandash:rite/line_2",
+      "dustandash:rite/line_3"
+    ]
+  },
+  "rite.drum_1": {
+    "subtitle": "subtitles.dustandash.rite.drum_1",
+    "sounds": [
+      "dustandash:rite/drum_1_1",
+      "dustandash:rite/drum_1_2"
+    ]
+  },
+  "rite.drum_2": {
+    "subtitle": "subtitles.dustandash.rite.drum_2",
+    "sounds": [
+      "dustandash:rite/drum_2_1",
+      "dustandash:rite/drum_2_2"
+    ]
+  },
+  "rite.drum_3": {
+    "subtitle": "subtitles.dustandash.rite.drum_3",
+    "sounds": [
+      "dustandash:rite/drum_3_1",
+      "dustandash:rite/drum_3_2"
+    ]
+  },
+  "rite.lift": {
+    "subtitle": "subtitles.dustandash.rite.lift",
+    "sounds": [
+      "dustandash:rite/lift_1",
+      "dustandash:rite/lift_2",
+      "dustandash:rite/lift_3",
+      "dustandash:rite/lift_4"
+    ]
+  },
+  "rite.light": {
+    "subtitle": "subtitles.dustandash.rite.light",
+    "sounds": [
+      "dustandash:rite/light"
+    ]
+  },
+  "rite.dark": {
+    "subtitle": "subtitles.dustandash.rite.dark",
+    "sounds": [
+      "dustandash:rite/dark"
+    ]
+  },
+  "rite.merge": {
+    "subtitle": "subtitles.dustandash.rite.merge",
+    "sounds": [
+      "dustandash:rite/merge"
+    ]
+  },
+  "rite.blood": {
+    "subtitle": "subtitles.dustandash.rite.blood",
+    "sounds": [
+      "dustandash:rite/blood"
+    ]
+  },
+  "rite.heart": {
+    "subtitle": "subtitles.dustandash.rite.heart",
+    "sounds": [
+      "dustandash:rite/heart_1",
+      "dustandash:rite/heart_2"
+    ]
+  },
+  "rite.sign_1": {
+    "subtitle": "subtitles.dustandash.rite.sign",
+    "sounds": [
+      "dustandash:rite/sign_1"
+    ]
+  },
+  "rite.sign_2": {
+    "subtitle": "subtitles.dustandash.rite.sign",
+    "sounds": [
+      "dustandash:rite/sign_2"
+    ]
+  },
+  "rite.sign_3": {
+    "subtitle": "subtitles.dustandash.rite.sign",
+    "sounds": [
+      "dustandash:rite/sign_3"
+    ]
+  },
+  "rite.sign_4": {
+    "subtitle": "subtitles.dustandash.rite.sign_4",
+    "sounds": [
+      "dustandash:rite/sign_4"
+    ]
+  },
+  "rite.name_1": {
+    "subtitle": "subtitles.dustandash.rite.name",
+    "sounds": [
+      "dustandash:rite/name_1"
+    ]
+  },
+  "rite.name_2": {
+    "subtitle": "subtitles.dustandash.rite.name",
+    "sounds": [
+      "dustandash:rite/name_2"
+    ]
+  },
+  "rite.name_3": {
+    "subtitle": "subtitles.dustandash.rite.name",
+    "sounds": [
+      "dustandash:rite/name_3"
+    ]
+  },
+  "rite.name_4": {
+    "subtitle": "subtitles.dustandash.rite.name",
+    "sounds": [
+      "dustandash:rite/name_4"
+    ]
+  },
+  "rite.ring": {
+    "subtitle": "subtitles.dustandash.rite.ring",
+    "sounds": [
+      "dustandash:rite/ring"
+    ]
+  },
+  "rite.comes": {
+    "subtitle": "subtitles.dustandash.rite.comes",
+    "sounds": [
+      "dustandash:rite/comes"
+    ]
+  },
+  "rite.return": {
+    "subtitle": "subtitles.dustandash.rite.return",
+    "sounds": [
+      "dustandash:rite/return"
+    ]
+  },
+  "legacy.item.rock_solid": {
+    "subtitle": "subtitles.dustandash.item.rock_solid",
+    "sounds": [
+      {
+        "name": "minecraft:item.shield.block",
+        "type": "event"
+      }
+    ]
+  },
+  "legacy.item.indestructible": {
+    "subtitle": "subtitles.dustandash.item.indestructible",
+    "sounds": [
+      {
+        "name": "minecraft:item.totem.use",
+        "type": "event"
+      }
+    ]
+  },
+  "legacy.item.gale_otaijutsu.leap": {
+    "subtitle": "subtitles.dustandash.item.gale_otaijutsu.leap",
+    "sounds": [
+      {
+        "name": "minecraft:block.piston.extend",
+        "type": "event"
+      }
+    ]
+  },
+  "legacy.item.sunburn_mega_sword.explode": {
+    "subtitle": "subtitles.dustandash.item.sunburn_mega_sword.explode",
+    "sounds": [
+      {
+        "name": "minecraft:entity.generic.explode",
+        "type": "event"
+      }
+    ]
+  },
+  "legacy.item.lord_of_blood.swing_1": {
+    "subtitle": "subtitles.dustandash.item.lord_of_blood.swing_1",
+    "sounds": [
+      {
+        "name": "minecraft:entity.warden.roar",
+        "type": "event"
+      }
+    ]
+  },
+  "legacy.item.lord_of_blood.swing_2": {
+    "subtitle": "subtitles.dustandash.item.lord_of_blood.swing_2",
+    "sounds": [
+      {
+        "name": "minecraft:entity.warden.angry",
+        "type": "event"
+      }
+    ]
+  },
+  "legacy.item.lord_of_blood.swing_3": {
+    "subtitle": "subtitles.dustandash.item.lord_of_blood.swing_3",
+    "sounds": [
+      {
+        "name": "minecraft:entity.warden.sonic_boom",
+        "type": "event"
+      }
+    ]
+  },
+  "legacy.item.lord_of_blood.spend": {
+    "subtitle": "subtitles.dustandash.item.lord_of_blood.spend",
+    "sounds": [
+      {
+        "name": "minecraft:entity.dragon_fireball.explode",
+        "type": "event"
+      }
+    ]
+  },
+  "legacy.item.lord_of_blood.full": {
+    "subtitle": "subtitles.dustandash.item.lord_of_blood.full",
+    "sounds": [
+      {
+        "name": "minecraft:entity.player.burp",
+        "type": "event"
+      }
+    ]
+  },
+  "legacy.item.white_lightning.shoot": {
+    "subtitle": "subtitles.dustandash.item.white_lightning.shoot",
+    "sounds": [
+      {
+        "name": "minecraft:entity.egg.throw",
+        "type": "event"
+      }
+    ]
+  },
+  "legacy.item.white_lightning.shoot_powerful": {
+    "subtitle": "subtitles.dustandash.item.white_lightning.shoot_powerful",
+    "sounds": [
+      {
+        "name": "minecraft:entity.ender_dragon.shoot",
+        "type": "event"
+      }
+    ]
+  },
+  "legacy.item.white_lightning.hit": {
+    "subtitle": "subtitles.dustandash.item.white_lightning.hit",
+    "sounds": [
+      {
+        "name": "minecraft:entity.ender_dragon.flap",
+        "type": "event"
+      }
+    ]
+  },
+  "legacy.item.white_lightning.strike": {
+    "subtitle": "subtitles.dustandash.item.white_lightning.strike",
+    "sounds": [
+      {
+        "name": "minecraft:entity.lightning_bolt.impact",
+        "type": "event"
+      }
+    ]
+  },
+  "legacy.item.white_lightning.release": {
+    "subtitle": "subtitles.dustandash.item.white_lightning.release",
+    "sounds": [
+      {
+        "name": "minecraft:block.beacon.activate",
+        "type": "event"
+      }
+    ]
+  },
+  "legacy.item.white_lightning.expire": {
+    "subtitle": "subtitles.dustandash.item.white_lightning.expire",
+    "sounds": [
+      {
+        "name": "minecraft:block.beacon.deactivate",
+        "type": "event"
+      }
+    ]
+  },
+  "legacy.item.white_lightning.empty": {
+    "subtitle": "subtitles.dustandash.item.white_lightning.empty",
+    "sounds": [
+      {
+        "name": "minecraft:entity.villager.no",
+        "type": "event"
+      }
+    ]
+  },
+  "legacy.item.outside_rift.open": {
+    "subtitle": "subtitles.dustandash.item.outside_rift.open",
+    "sounds": [
+      {
+        "name": "minecraft:block.respawn_anchor.deplete",
+        "type": "event",
+        "pitch": 0.6
+      }
+    ]
+  },
+  "legacy.item.outside_rift.strike": {
+    "subtitle": "subtitles.dustandash.item.outside_rift.strike",
+    "sounds": [
+      {
+        "name": "minecraft:entity.warden.heartbeat",
+        "type": "event",
+        "pitch": 0.6
+      }
+    ]
+  },
+  "legacy.item.shape_imprint.place": {
+    "subtitle": "subtitles.dustandash.item.shape_imprint.place",
+    "sounds": [
+      {
+        "name": "minecraft:block.deepslate.place",
+        "type": "event",
+        "pitch": 0.7
+      }
+    ]
+  },
+  "legacy.item.shape_imprint.take": {
+    "subtitle": "subtitles.dustandash.item.shape_imprint.take",
+    "sounds": [
+      {
+        "name": "minecraft:block.deepslate.break",
+        "type": "event",
+        "pitch": 0.7
+      }
+    ]
+  },
+  "legacy.item.hand_vacuum.suck": {
+    "subtitle": "subtitles.dustandash.item.hand_vacuum.suck",
+    "sounds": [
+      {
+        "name": "minecraft:entity.iron_golem.hurt",
+        "type": "event"
+      }
+    ]
+  },
+  "legacy.item.hand_vacuum.fail": {
+    "subtitle": "subtitles.dustandash.item.hand_vacuum.fail",
+    "sounds": [
+      {
+        "name": "minecraft:entity.chicken.hurt",
+        "type": "event"
+      }
+    ]
+  },
+  "legacy.item.iron_vacuum.suck": {
+    "subtitle": "subtitles.dustandash.item.iron_vacuum.suck",
+    "sounds": [
+      {
+        "name": "minecraft:entity.zombie_villager.hurt",
+        "type": "event"
+      }
+    ]
+  },
+  "legacy.item.iron_vacuum.fail": {
+    "subtitle": "subtitles.dustandash.item.iron_vacuum.fail",
+    "sounds": [
+      {
+        "name": "minecraft:entity.skeleton.hurt",
+        "type": "event"
+      }
+    ]
+  },
+  "legacy.block.ash_collector.collect": {
+    "subtitle": "subtitles.dustandash.block.ash_collector.collect",
+    "sounds": [
+      {
+        "name": "minecraft:entity.bee.hurt",
+        "type": "event"
+      }
+    ]
+  },
+  "legacy.block.centrifuge.finish": {
+    "subtitle": "subtitles.dustandash.block.centrifuge.finish",
+    "sounds": [
+      {
+        "name": "minecraft:item.brush.brushing.sand",
+        "type": "event"
+      }
+    ]
+  },
+  "legacy.block.integrated_block.collect": {
+    "subtitle": "subtitles.dustandash.block.integrated_block.collect",
+    "sounds": [
+      {
+        "name": "minecraft:entity.chicken.hurt",
+        "type": "event"
+      }
+    ]
+  },
+  "legacy.block.integrated_block.craft_0": {
+    "subtitle": "subtitles.dustandash.block.integrated_block.craft",
+    "sounds": [
+      {
+        "name": "minecraft:entity.chicken.egg",
+        "type": "event",
+        "pitch": 0.5
+      }
+    ]
+  },
+  "legacy.block.integrated_block.craft_1": {
+    "subtitle": "subtitles.dustandash.block.integrated_block.craft",
+    "sounds": [
+      {
+        "name": "minecraft:block.anvil.use",
+        "type": "event",
+        "pitch": 0.5
+      }
+    ]
+  },
+  "legacy.block.integrated_block.craft_2": {
+    "subtitle": "subtitles.dustandash.block.integrated_block.craft",
+    "sounds": [
+      {
+        "name": "minecraft:block.anvil.land",
+        "type": "event",
+        "pitch": 0.5
+      }
+    ]
+  },
+  "legacy.block.integrated_block.craft_3": {
+    "subtitle": "subtitles.dustandash.block.integrated_block.craft",
+    "sounds": [
+      {
+        "name": "minecraft:block.iron_door.open",
+        "type": "event",
+        "pitch": 0.5
+      }
+    ]
+  },
+  "legacy.block.ionizer.finish": {
+    "subtitle": "subtitles.dustandash.block.ionizer.finish",
+    "sounds": [
+      {
+        "name": "minecraft:entity.experience_orb.pickup",
+        "type": "event"
+      }
+    ]
+  },
+  "legacy.block.milling_machine.finish": {
+    "subtitle": "subtitles.dustandash.block.milling_machine.finish",
+    "sounds": [
+      {
+        "name": "minecraft:block.anvil.use",
+        "type": "event"
+      }
+    ]
+  },
+  "legacy.boss.drum": {
+    "subtitle": "subtitles.dustandash.boss.drum",
+    "sounds": [
+      {
+        "name": "minecraft:block.note_block.basedrum",
+        "type": "event"
+      }
+    ]
+  },
+  "legacy.boss.hollow": {
+    "subtitle": "subtitles.dustandash.boss.hollow",
+    "sounds": [
+      {
+        "name": "minecraft:block.note_block.hat",
+        "type": "event"
+      }
+    ]
+  },
+  "legacy.boss.warning": {
+    "subtitle": "subtitles.dustandash.boss.warning",
+    "sounds": [
+      {
+        "name": "minecraft:block.note_block.bit",
+        "type": "event"
+      }
+    ]
+  },
+  "legacy.boss.strike": {
+    "subtitle": "subtitles.dustandash.boss.strike",
+    "sounds": [
+      {
+        "name": "minecraft:entity.warden.attack_impact",
+        "type": "event"
+      },
+      {
+        "name": "minecraft:block.deepslate.break",
+        "type": "event"
+      }
+    ]
+  },
+  "legacy.boss.flute": {
+    "subtitle": "subtitles.dustandash.boss.flute",
+    "sounds": [
+      {
+        "name": "minecraft:block.note_block.flute",
+        "type": "event"
+      }
+    ]
+  },
+  "legacy.boss.hurt": {
+    "subtitle": "subtitles.dustandash.boss.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:entity.iron_golem.damage",
+        "type": "event"
+      }
+    ]
+  },
+  "legacy.boss.death": {
+    "subtitle": "subtitles.dustandash.boss.death",
+    "sounds": [
+      {
+        "name": "minecraft:entity.wither.break_block",
+        "type": "event"
+      }
+    ]
+  },
+  "legacy.boss.void": {
+    "subtitle": "subtitles.dustandash.boss.void",
+    "sounds": []
+  },
+  "legacy.rite.begin": {
+    "subtitle": "subtitles.dustandash.rite.begin",
+    "sounds": []
+  },
+  "legacy.rite.open": {
+    "subtitle": "subtitles.dustandash.rite.open",
+    "sounds": []
+  },
+  "legacy.rite.line": {
+    "subtitle": "subtitles.dustandash.rite.line",
+    "sounds": []
+  },
+  "legacy.rite.drum_1": {
+    "subtitle": "subtitles.dustandash.rite.drum_1",
+    "sounds": [
+      {
+        "name": "minecraft:block.note_block.basedrum",
+        "type": "event",
+        "volume": 0.22
+      }
+    ]
+  },
+  "legacy.rite.drum_2": {
+    "subtitle": "subtitles.dustandash.rite.drum_2",
+    "sounds": [
+      {
+        "name": "minecraft:block.note_block.basedrum",
+        "type": "event",
+        "volume": 0.36
+      }
+    ]
+  },
+  "legacy.rite.drum_3": {
+    "subtitle": "subtitles.dustandash.rite.drum_3",
+    "sounds": [
+      {
+        "name": "minecraft:block.note_block.basedrum",
+        "type": "event",
+        "volume": 0.5
+      }
+    ]
+  },
+  "legacy.rite.lift": {
+    "subtitle": "subtitles.dustandash.rite.lift",
+    "sounds": [
+      {
+        "name": "minecraft:block.note_block.bit",
+        "type": "event",
+        "volume": 0.75,
+        "pitch": 0.8
+      }
+    ]
+  },
+  "legacy.rite.light": {
+    "subtitle": "subtitles.dustandash.rite.light",
+    "sounds": [
+      {
+        "name": "minecraft:block.note_block.flute",
+        "type": "event",
+        "pitch": 2
+      }
+    ]
+  },
+  "legacy.rite.dark": {
+    "subtitle": "subtitles.dustandash.rite.dark",
+    "sounds": [
+      {
+        "name": "minecraft:block.note_block.flute",
+        "type": "event",
+        "pitch": 0.5
+      }
+    ]
+  },
+  "legacy.rite.merge": {
+    "subtitle": "subtitles.dustandash.rite.merge",
+    "sounds": []
+  },
+  "legacy.rite.blood": {
+    "subtitle": "subtitles.dustandash.rite.blood",
+    "sounds": []
+  },
+  "legacy.rite.heart": {
+    "subtitle": "subtitles.dustandash.rite.heart",
+    "sounds": [
+      {
+        "name": "minecraft:block.note_block.basedrum",
+        "type": "event",
+        "pitch": 0.6
+      }
+    ]
+  },
+  "legacy.rite.sign_1": {
+    "subtitle": "subtitles.dustandash.rite.sign",
+    "sounds": [
+      {
+        "name": "minecraft:block.note_block.bit",
+        "type": "event",
+        "pitch": 0.75
+      }
+    ]
+  },
+  "legacy.rite.sign_2": {
+    "subtitle": "subtitles.dustandash.rite.sign",
+    "sounds": [
+      {
+        "name": "minecraft:block.note_block.bit",
+        "type": "event",
+        "pitch": 0.9
+      }
+    ]
+  },
+  "legacy.rite.sign_3": {
+    "subtitle": "subtitles.dustandash.rite.sign",
+    "sounds": [
+      {
+        "name": "minecraft:block.note_block.bit",
+        "type": "event",
+        "pitch": 1.05
+      }
+    ]
+  },
+  "legacy.rite.sign_4": {
+    "subtitle": "subtitles.dustandash.rite.sign_4",
+    "sounds": []
+  },
+  "legacy.rite.name_1": {
+    "subtitle": "subtitles.dustandash.rite.name",
+    "sounds": [
+      {
+        "name": "minecraft:block.note_block.basedrum",
+        "type": "event"
+      }
+    ]
+  },
+  "legacy.rite.name_2": {
+    "subtitle": "subtitles.dustandash.rite.name",
+    "sounds": [
+      {
+        "name": "minecraft:block.note_block.basedrum",
+        "type": "event"
+      }
+    ]
+  },
+  "legacy.rite.name_3": {
+    "subtitle": "subtitles.dustandash.rite.name",
+    "sounds": [
+      {
+        "name": "minecraft:block.note_block.basedrum",
+        "type": "event"
+      }
+    ]
+  },
+  "legacy.rite.name_4": {
+    "subtitle": "subtitles.dustandash.rite.name",
+    "sounds": [
+      {
+        "name": "minecraft:block.note_block.basedrum",
+        "type": "event"
+      }
+    ]
+  },
+  "legacy.rite.ring": {
+    "subtitle": "subtitles.dustandash.rite.ring",
+    "sounds": []
+  },
+  "legacy.rite.comes": {
+    "subtitle": "subtitles.dustandash.rite.comes",
+    "sounds": []
+  },
+  "legacy.rite.return": {
+    "subtitle": "subtitles.dustandash.rite.return",
+    "sounds": []
+  }
+}

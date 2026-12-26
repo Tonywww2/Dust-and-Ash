@@ -116,7 +116,7 @@ dependencies {
     "modImplementation"("software.bernie.geckolib:geckolib-forge-$minecraftVersion:$geckolibVersion")
     "forgeRuntimeLibrary"("com.eliotlash.mclib:mclib:20")
 
-    "modCompileOnly"("vazkii.patchouli:Patchouli:$minecraftVersion-$patchouliVersion:api")
+    "modCompileOnly"("vazkii.patchouli:Patchouli:$minecraftVersion-$patchouliVersion")
     "modRuntimeOnly"("vazkii.patchouli:Patchouli:$minecraftVersion-$patchouliVersion")
 
     "modImplementation"("top.theillusivec4.curios:curios-forge:$curiosVersion")
@@ -173,6 +173,7 @@ tasks.named<ProcessResources>("processResources") {
     exclude("META-INF/neoforge.mods.toml")
     exclude(".cache/**")
 }
+apply(from = rootProject.file("gradle/unwritten-book.gradle.kts"))
 
 // The jar leaves out what only the development environment needs: the data run and the game tests.
 val developmentClasses = listOf("dev/**", "platform/dev/**", "platform/datagen/**", "core/datagen/**", "content/**/data/**")

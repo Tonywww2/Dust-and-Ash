@@ -2,6 +2,7 @@ package com.tonywww.dustandash.content.machine.ionizer;
 
 import com.tonywww.dustandash.content.machine.MachineBlockEntities;
 import com.tonywww.dustandash.content.machine.MachineConfig;
+import com.tonywww.dustandash.content.machine.MachineSounds;
 import com.tonywww.dustandash.content.material.MaterialItems;
 import com.tonywww.dustandash.core.machine.DroppableInventory;
 import com.tonywww.dustandash.core.machine.ItemHandlerContainerView;
@@ -17,7 +18,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.Container;
 import net.minecraft.world.MenuProvider;
@@ -170,7 +170,7 @@ public class IonizerEntity extends SyncedBlockEntity implements MenuProvider, Dr
             finish(level, pos, running.recipe());
             currentProgression = IDLE;
             running = null;
-            level.playSound(null, pos, SoundEvents.EXPERIENCE_ORB_PICKUP, SoundSource.BLOCKS, 0.5F, 1F);
+            level.playSound(null, pos, MachineSounds.IONIZER_FINISH.get(), SoundSource.BLOCKS, 0.5F, 1F);
         } else {
             currentProgression += MachineConfig.MACHINES.ionizerProgressPerTick.get();
         }

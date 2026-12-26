@@ -1,5 +1,6 @@
 package com.tonywww.dustandash.content;
 
+import com.tonywww.dustandash.content.boss.Chapter;
 import com.tonywww.dustandash.content.equipment.EquipmentItems;
 import com.tonywww.dustandash.content.machine.MachineBlocks;
 import com.tonywww.dustandash.content.machine.MachineItems;
@@ -56,7 +57,7 @@ final class CreativeTabs {
         EquipmentItems.NANO_MACHINE, ReactorItems.REFINED_URANIUM, ReactorItems.EMPTY_FUEL_CONTAINER, ReactorItems.U235_FUEL,
         ReactorItems.U235_FUEL_METAL, ReactorItems.U235_FUEL_LIFE, ReactorItems.U235_FUEL_ORDER, ReactorItems.U235_FUEL_FIRE,
         ReactorItems.U235_FUEL_EARTH, ReactorItems.BASIC_COOLING, ReactorItems.COOLING_TIER_1, ReactorItems.COOLING_TIER_2,
-        ReactorItems.COOLING_TIER_3);
+        ReactorItems.COOLING_TIER_3, Chapter.BOOK);
 
     private static final List<Supplier<? extends ItemLike>> BLOCKS = List.of(
         WorldBlocks.DUST_SOURCE, WorldBlocks.DUST, MachineBlocks.INTEGRATED_BLOCK, MaterialBlocks.ENERGIZED_COBBLESTONE,

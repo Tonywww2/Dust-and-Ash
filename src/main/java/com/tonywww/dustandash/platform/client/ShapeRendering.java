@@ -5,17 +5,21 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.renderer.culling.Frustum;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.world.entity.Entity;
+
+import java.util.List;
 //? if >=26.1 {
 /*import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.state.EntityRenderState;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 *///?} else {
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
-import net.minecraft.client.renderer.texture.TextureAtlas;
 //?}
 //? if forge {
 import net.minecraft.resources.ResourceLocation;
@@ -26,23 +30,55 @@ import net.minecraft.resources.ResourceLocation;
 
 /** Draws a {@link WorldShape}, for entities and for worn items. */
 public final class ShapeRendering {
+    /** Light of the sky and of blocks as the game packs them, both at their most. */
+    private static final int FULL_LIGHT = 0xF000F0;
+
     private ShapeRendering() {
     }
 
     //? if >=26.1 {
-    /*public static void draw(WorldShape shape, PoseStack poseStack, SubmitNodeCollector collector) {
-        collector.submitCustomGeometry(poseStack,
-            shape.mode() == WorldShape.Mode.LINES ? RenderTypes.lines() : RenderTypes.lightning(),
-            (pose, consumer) -> shape.draw(new PoseVertices(pose, consumer)));
+    /*/^* Draws a shape that brings its own light. ^/
+    public static void draw(WorldShape shape, PoseStack poseStack, SubmitNodeCollector collector) {
+        draw(shape, poseStack, collector, FULL_LIGHT);
+    }
+
+    private static void draw(WorldShape shape, PoseStack poseStack, SubmitNodeCollector collector, int light) {
+        collector.submitCustomGeometry(poseStack, renderType(shape.mode()), (pose, consumer) -> shape.draw(new PoseVertices(pose, consumer, light)));
+    }
+
+    private static RenderType renderType(WorldShape.Mode mode) {
+        return switch (mode) {
+            case GLOWING_QUADS -> RenderTypes.lightning();
+            case LINES -> RenderTypes.lines();
+            case BLOCKS -> RenderTypes.entitySolid(TextureAtlas.LOCATION_BLOCKS);
+            case MODELS -> RenderTypes.entityCutout(TextureAtlas.LOCATION_BLOCKS);
+            case FLAT, HOLES -> Outside.type(mode == WorldShape.Mode.HOLES);
+        };
     }
     *///?} else {
+    /** Draws a shape that brings its own light. */
     public static void draw(WorldShape shape, PoseStack poseStack, MultiBufferSource buffers) {
-        VertexConsumer consumer = buffers.getBuffer(shape.mode() == WorldShape.Mode.LINES ? RenderType.lines() : RenderType.lightning());
-        shape.draw(new PoseVertices(poseStack.last(), consumer));
+        draw(shape, poseStack, buffers, FULL_LIGHT);
     }
+
+    private static void draw(WorldShape shape, PoseStack poseStack, MultiBufferSource buffers, int light) {
+        shape.draw(new PoseVertices(poseStack.last(), buffers.getBuffer(renderType(shape.mode())), light));
+    }
+
+    private static RenderType renderType(WorldShape.Mode mode) {
+        return switch (mode) {
+            case GLOWING_QUADS -> RenderType.lightning();
+            case LINES -> RenderType.lines();
+            case BLOCKS -> RenderType.entitySolid(TextureAtlas.LOCATION_BLOCKS);
+            case MODELS -> RenderType.entityCutoutNoCull(TextureAtlas.LOCATION_BLOCKS);
+            case FLAT, HOLES -> Outside.type(mode == WorldShape.Mode.HOLES);
+        };
+    }
+
     //?}
 
-    private record PoseVertices(PoseStack.Pose pose, VertexConsumer consumer) implements WorldShape.Vertices {
+    /** @param light the light where the shape is */
+    private record PoseVertices(PoseStack.Pose pose, VertexConsumer consumer, int light) implements WorldShape.Vertices {
         @Override
         public void quad(float x, float y, float z, int red, int green, int blue, int alpha) {
             //? if forge {
@@ -65,24 +101,39 @@ public final class ShapeRendering {
                 .setLineWidth(Minecraft.getInstance().getWindow().getAppropriateLineWidth());
             *///?}
         }
+
+        @Override
+        public void block(float x, float y, float z, float u, float v, float nx, float ny, float nz, int color, WorldShape.Light falling) {
+            int overlay = OverlayTexture.pack(0F, falling == WorldShape.Light.STRUCK);
+            int bright = falling == WorldShape.Light.AROUND ? light : FULL_LIGHT;
+            //? if forge {
+            consumer.vertex(pose.pose(), x, y, z).color(0xFF000000 | color).uv(u, v).overlayCoords(overlay).uv2(bright)
+                .normal(pose.normal(), nx, ny, nz).endVertex();
+            //?} else {
+            /*consumer.addVertex(pose.pose(), x, y, z).setColor(0xFF000000 | color).setUv(u, v).setOverlay(overlay).setLight(bright)
+                .setNormal(pose, nx, ny, nz);
+            *///?}
+        }
     }
 
-    /** Renders an entity as its shape, enlarged by {@code scale}; {@code farReaching} ones are drawn wherever the entity is. */
+    /** Renders an entity as its shapes, enlarged by {@code scale}; {@code farReaching} ones are drawn wherever the entity is. */
     //? if <26.1 {
     static final class ShapeEntityRenderer<E extends Entity> extends EntityRenderer<E> {
-        private final EntityShape<E> shape;
+        private final EntityShape.Several<E> shapes;
         private final float scale;
         private final boolean farReaching;
 
-        ShapeEntityRenderer(EntityRendererProvider.Context context, EntityShape<E> shape, float scale, boolean farReaching) {
+        ShapeEntityRenderer(EntityRendererProvider.Context context, EntityShape.Several<E> shapes, float scale, boolean farReaching) {
             super(context);
-            this.shape = shape;
+            this.shapes = shapes;
             this.scale = scale;
             this.farReaching = farReaching;
         }
 
         @Override
         public boolean shouldRender(E entity, Frustum frustum, double cameraX, double cameraY, double cameraZ) {
+            // Other mods look here too before they leave out what stands behind a wall.
+            entity.noCulling |= farReaching;
             return farReaching || super.shouldRender(entity, frustum, cameraX, cameraY, cameraZ);
         }
 
@@ -90,7 +141,7 @@ public final class ShapeRendering {
         public void render(E entity, float yaw, float partialTick, PoseStack poseStack, MultiBufferSource buffers, int light) {
             poseStack.pushPose();
             poseStack.scale(scale, scale, scale);
-            draw(shape.at(entity, partialTick), poseStack, buffers);
+            shapes.at(entity, partialTick).forEach(part -> draw(part, poseStack, buffers, light));
             poseStack.popPose();
             super.render(entity, yaw, partialTick, poseStack, buffers, light);
         }
@@ -103,17 +154,17 @@ public final class ShapeRendering {
     //?} else {
     /*/^* What the entity looks like in the frame. ^/
     private static final class ShapeState extends EntityRenderState {
-        private WorldShape shape;
+        private List<WorldShape> shapes;
     }
 
     static final class ShapeEntityRenderer<E extends Entity> extends EntityRenderer<E, ShapeState> {
-        private final EntityShape<E> shape;
+        private final EntityShape.Several<E> shapes;
         private final float scale;
         private final boolean farReaching;
 
-        ShapeEntityRenderer(EntityRendererProvider.Context context, EntityShape<E> shape, float scale, boolean farReaching) {
+        ShapeEntityRenderer(EntityRendererProvider.Context context, EntityShape.Several<E> shapes, float scale, boolean farReaching) {
             super(context);
-            this.shape = shape;
+            this.shapes = shapes;
             this.scale = scale;
             this.farReaching = farReaching;
         }
@@ -130,6 +181,12 @@ public final class ShapeRendering {
         }
         //?}
 
+        /^* Other mods ask this too before they leave out what stands behind a wall. ^/
+        @Override
+        protected boolean affectedByCulling(E entity) {
+            return !farReaching && super.affectedByCulling(entity);
+        }
+
         @Override
         public ShapeState createRenderState() {
             return new ShapeState();
@@ -138,14 +195,14 @@ public final class ShapeRendering {
         @Override
         public void extractRenderState(E entity, ShapeState state, float partialTick) {
             super.extractRenderState(entity, state, partialTick);
-            state.shape = shape.at(entity, partialTick);
+            state.shapes = shapes.at(entity, partialTick);
         }
 
         @Override
         public void submit(ShapeState state, PoseStack poseStack, SubmitNodeCollector collector, CameraRenderState camera) {
             poseStack.pushPose();
             poseStack.scale(scale, scale, scale);
-            draw(state.shape, poseStack, collector);
+            state.shapes.forEach(part -> draw(part, poseStack, collector, state.lightCoords));
             poseStack.popPose();
             super.submit(state, poseStack, collector, camera);
         }

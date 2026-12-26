@@ -90,7 +90,7 @@ public final class TooltipApi {
         String key = GEAR + definition.key() + (alternative == null ? "" : alternative.keySuffix());
         boolean detailed = ClientHooks.isAltDown();
         boolean exact = ClientHooks.isShiftDown() && definition.hasExactText();
-        Object[] arguments = !exact ? NO_ARGUMENTS : (alternative == null ? definition.arguments() : alternative.arguments()).get(stack);
+        Object[] arguments = (alternative == null ? definition.arguments() : alternative.arguments()).get(stack);
 
         List<Component> lines = new ArrayList<>();
         if (alternative != null) {
@@ -111,7 +111,7 @@ public final class TooltipApi {
     }
 
     private static MutableComponent text(String key, boolean exact, Object[] arguments) {
-        return exact ? Component.translatable(key + ".exact", arguments) : Component.translatable(key);
+        return Component.translatable(exact ? key + ".exact" : key, arguments);
     }
 
     private static Component keyPrompt(String key, String keyName) {

@@ -8,6 +8,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.effect.MobEffect;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 
@@ -48,6 +49,14 @@ public final class ModTags {
         public static final TagKey<Item> ASH = TagKey.create(Registries.ITEM, PlatformIdentifier.id(PlatformIdentifier.commonNamespace(), "ash"));
 
         private Items() {
+        }
+    }
+
+    public static final class EntityTypes {
+        /** For them the outside does not exist: it never opens around them, neither slows nor strikes them, and does not see what they take. */
+        public static final TagKey<EntityType<?>> OUTSIDE_RIFT_IMMUNE = tag(Registries.ENTITY_TYPE, "outside_rift_immune");
+
+        private EntityTypes() {
         }
     }
 

@@ -24,7 +24,7 @@ import java.util.function.Supplier;
 
 /** The machines' recipes are all there and reach the players unchanged, and what a recipe shows is what it accepts. */
 final class RecipeTests {
-    private static final int CRAFTING_RECIPES = 120;
+    private static final int CRAFTING_RECIPES = 121;
 
     private RecipeTests() {
     }
@@ -40,7 +40,7 @@ final class RecipeTests {
 
     private static void crafting(GameTestContext context) {
         Map<String, String> problems = context.tryCraftingRecipes();
-        // The recipe of the guide book is only there together with Patchouli.
+        // The recipe of the guide book is only there together with Patchouli; of those of the unwritten one there is always one.
         int count = problems.size() - (problems.containsKey("dustandash:crafting/guide_book") ? 1 : 0);
         context.checkEqual(CRAFTING_RECIPES, count, "Recipes");
         problems.values().removeIf(String::isEmpty);

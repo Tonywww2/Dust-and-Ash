@@ -129,6 +129,40 @@ class GuideBookTest {
         assertNone(failures);
     }
 
+    /**
+     * In the book that pure darkness has eaten through: the script that adds the black pages and the class that marks the way to them know the
+     * same entries, and each page has something to say.
+     */
+    @Test
+    void blackPagesHaveTheirPlaces() {
+        List<String> hosts = names("src/main/java/com/tonywww/dustandash/compat/patchouli/ChapterBook.java", "HOSTS = List.of(");
+        assertEquals(hosts, names("gradle/unwritten-book.gradle.kts", "hosts = listOf("), "Entries with black pages");
+        Set<String> pages = new TreeSet<>();
+        for (int leaf = 1; leaf <= hosts.size(); leaf++) {
+            pages.addAll(List.of("where" + leaf, "verse" + leaf, "verse" + leaf + ".title", "doing" + leaf, "doing" + leaf + ".title"));
+        }
+        Map<?, ?> chapter = json(root.resolve(ASSETS + "patchouli_books/unwritten_book/" + FIRST_LANGUAGE + "/entries/beginning/unwritten.json"));
+        for (Object page : (List<?>) chapter.get("pages")) {
+            String name = ((Map<?, ?>) page).get("page").toString();
+            if (!Set.of("sign", "end").contains(name)) {
+                pages.add(name);
+            }
+        }
+        for (String language : LANGUAGES) {
+            hosts.forEach(host -> assertTrue(BOOKS.get(language).containsKey("entries/" + host + ".json"), language + " has no " + host));
+            Map<?, ?> texts = json(root.resolve(ASSETS + "lang/" + language + ".json"));
+            pages.forEach(page -> assertTrue(texts.containsKey("dustandash.unwritten." + page), language + " has no text for " + page));
+        }
+    }
+
+    /** What stands in quotes between {@code start} and the next bracket. */
+    private static List<String> names(String file, String start) {
+        String text = String.join(" ", ArchitectureCheck.readLines(root.resolve(file)));
+        int from = text.indexOf(start);
+        assertTrue(from >= 0, file + " has no " + start);
+        return Pattern.compile("\"([^\"]*)\"").matcher(text.substring(from, text.indexOf(')', from))).results().map(found -> found.group(1)).toList();
+    }
+
     private static void assertNone(List<String> failures) {
         assertTrue(failures.isEmpty(), failures.size() + " problems in the guide book:\n" + String.join("\n", failures));
     }

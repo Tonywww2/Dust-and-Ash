@@ -1,6 +1,7 @@
 package com.tonywww.dustandash.content.equipment.weapon;
 
 import com.tonywww.dustandash.content.equipment.EquipmentConfig;
+import com.tonywww.dustandash.content.equipment.EquipmentSounds;
 import com.tonywww.dustandash.content.equipment.ImbaRules;
 import com.tonywww.dustandash.platform.data.PlatformNbt;
 import com.tonywww.dustandash.platform.entity.PlatformEntities;
@@ -17,7 +18,6 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.damagesource.DamageSource;
@@ -29,6 +29,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
+
+import java.util.function.Supplier;
 
 /**
  * Hits load charges, which the sword shoots as lightning. Used while sneaking, it turns charges into advanced ones; as long
@@ -154,7 +156,7 @@ public class WhiteLightning extends PlatformGeoSword {
             + EquipmentConfig.WEAPONS.whiteLightningExtraDamage.get() * 2;
         target.hurt(player.damageSources().indirectMagic(target, player), (float) damage);
         setAdvCharges(stack, getAdvCharges(stack) - 1);
-        playSound(level, player, SoundEvents.ENDER_DRAGON_FLAP);
+        playSound(level, player, EquipmentSounds.LIGHTNING_HIT);
         PlatformEntities.allowNextHit(target);
     }
 
@@ -169,7 +171,7 @@ public class WhiteLightning extends PlatformGeoSword {
                 PlatformEntities.allowNextHit(hit);
             }
         }
-        playSound(level, target, SoundEvents.LIGHTNING_BOLT_IMPACT);
+        playSound(level, target, EquipmentSounds.LIGHTNING_STRIKE);
         level.sendParticles(ParticleTypes.SONIC_BOOM, target.getX(), target.getY() + 1.25D, target.getZ(), 8, 0.75, 0.75, 0.75, 10);
         PlatformEntities.allowNextHit(target);
     }
@@ -183,15 +185,15 @@ public class WhiteLightning extends PlatformGeoSword {
         if (getAdvCharges(stack) > 0) {
             shoot(serverLevel, player, hand, stack, true, 25.0F);
             setAdvCharges(stack, getAdvCharges(stack) - 1);
-            playSound(serverLevel, player, SoundEvents.ENDER_DRAGON_SHOOT);
+            playSound(serverLevel, player, EquipmentSounds.LIGHTNING_SHOOT_POWERFUL);
             if (getAdvCharges(stack) <= 0) {
-                playSound(serverLevel, player, SoundEvents.BEACON_DEACTIVATE);
+                playSound(serverLevel, player, EquipmentSounds.LIGHTNING_EXPIRE);
             }
         } else if (player.isShiftKeyDown()) {
             release(serverLevel, player, hand, stack);
         } else if (getCharges(stack) >= 1) {
             shoot(serverLevel, player, hand, stack, false, 5.0F);
-            playSound(serverLevel, player, SoundEvents.EGG_THROW);
+            playSound(serverLevel, player, EquipmentSounds.LIGHTNING_SHOOT);
             setCharges(stack, getCharges(stack) - 1);
         } else {
             refuse(serverLevel, player, stack);
@@ -206,7 +208,7 @@ public class WhiteLightning extends PlatformGeoSword {
             setAdvCharges(stack, getAdvCharges(stack) + ImbaRules.whiteLightningConversionGain());
             player.addEffect(StatusEffect.SPEED.of(400, 3));
             play(player, stack, level, RELEASE);
-            playSound(level, player, SoundEvents.BEACON_ACTIVATE);
+            playSound(level, player, EquipmentSounds.LIGHTNING_RELEASE);
             showRelease(level, player, muzzle(level, player, hand));
         } else {
             refuse(level, player, stack);
@@ -223,7 +225,7 @@ public class WhiteLightning extends PlatformGeoSword {
 
     /** Not enough charges. */
     private void refuse(ServerLevel level, Player player, ItemStack stack) {
-        playSound(level, player, SoundEvents.VILLAGER_NO);
+        playSound(level, player, EquipmentSounds.LIGHTNING_EMPTY);
         play(player, stack, level, EMPTY);
     }
 
@@ -263,7 +265,7 @@ public class WhiteLightning extends PlatformGeoSword {
         level.sendParticles(PARTICLE_BLUE, target.getX(), target.getY() + 0.5D, target.getZ(), count, 0.5D, 0.5D, 0.5D, 0);
     }
 
-    private static void playSound(ServerLevel level, Entity at, SoundEvent sound) {
-        level.playSound(null, at.blockPosition(), sound, SoundSource.PLAYERS, 1F, 1F);
+    private static void playSound(ServerLevel level, Entity at, Supplier<SoundEvent> sound) {
+        level.playSound(null, at.blockPosition(), sound.get(), SoundSource.PLAYERS, 1F, 1F);
     }
 }

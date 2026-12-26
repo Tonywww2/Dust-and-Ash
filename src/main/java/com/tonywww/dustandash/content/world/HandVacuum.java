@@ -2,11 +2,9 @@ package com.tonywww.dustandash.content.world;
 
 import com.tonywww.dustandash.platform.item.PlatformItem;
 import com.tonywww.dustandash.platform.item.PlatformItems;
-import com.tonywww.dustandash.platform.level.PlatformSounds;
 import com.tonywww.dustandash.platform.player.PlatformPlayers;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -42,13 +40,13 @@ public class HandVacuum extends PlatformItem {
         }
         if (level.getRandom().nextDouble() >= WorldConfig.VACUUMS.handVacuumSuccessRate.get()) {
             PlatformPlayers.startCooldown(player, this, FAILURE_COOLDOWN);
-            level.playSound(null, pos, PlatformSounds.CHICKEN_HURT, SoundSource.BLOCKS, 1F, 1F);
+            level.playSound(null, pos, WorldSounds.HAND_VACUUM_FAIL.get(), SoundSource.BLOCKS, 1F, 1F);
             return false;
         }
         PlatformPlayers.startCooldown(player, this, SUCCESS_COOLDOWN);
         level.setBlock(pos, Blocks.AIR.defaultBlockState(), 2);
         VacuumLoot.drop(level, pos, player, VacuumLoot.HAND_VACUUM);
-        level.playSound(null, pos, SoundEvents.IRON_GOLEM_HURT, SoundSource.BLOCKS, 1F, 1F);
+        level.playSound(null, pos, WorldSounds.HAND_VACUUM_SUCK.get(), SoundSource.BLOCKS, 1F, 1F);
         return true;
     }
 }

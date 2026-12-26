@@ -1,0 +1,68 @@
+{
+  "parent": "dustandash:unwritten_book",
+  "criteria": {
+    "1": {
+      "conditions": {},
+      "trigger": "minecraft:impossible"
+    },
+    "2": {
+      "conditions": {},
+      "trigger": "minecraft:impossible"
+    },
+    "3": {
+      "conditions": {},
+      "trigger": "minecraft:impossible"
+    },
+    "4": {
+      "conditions": {},
+      "trigger": "minecraft:impossible"
+    },
+    "5": {
+      "conditions": {},
+      "trigger": "minecraft:impossible"
+    },
+    "6": {
+      "conditions": {},
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "dustandash.advancements.six_leaves.description"
+    },
+    "frame": "challenge",
+    "hidden": false,
+    "icon": {
+      "item": "dustandash:unwritten_book"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "dustandash.advancements.six_leaves.title"
+    }
+  },
+  "requirements": [
+    [
+      "1"
+    ],
+    [
+      "2"
+    ],
+    [
+      "3"
+    ],
+    [
+      "4"
+    ],
+    [
+      "5"
+    ],
+    [
+      "6"
+    ]
+  ],
+  "rewards": {
+    "experience": 10
+  },
+  "sends_telemetry_event": true
+}

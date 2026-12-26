@@ -2,6 +2,7 @@ package com.tonywww.dustandash.content.machine.centrifuge;
 
 import com.tonywww.dustandash.content.machine.MachineBlockEntities;
 import com.tonywww.dustandash.content.machine.MachineConfig;
+import com.tonywww.dustandash.content.machine.MachineSounds;
 import com.tonywww.dustandash.content.material.ModTags;
 import com.tonywww.dustandash.core.machine.BasicMachineEntity;
 import com.tonywww.dustandash.core.machine.DroppableInventory;
@@ -18,7 +19,6 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.NonNullList;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.Container;
 import net.minecraft.world.MenuProvider;
@@ -228,7 +228,7 @@ public class CentrifugeEntity extends BasicMachineEntity implements MenuProvider
         for (int slot = 0; slot < runningInput.getSlots(); slot++) {
             runningInput.setStackInSlot(slot, ItemStack.EMPTY);
         }
-        level.playSound(null, pos, SoundEvents.BRUSH_SAND, SoundSource.BLOCKS, 0.5F, 1F);
+        level.playSound(null, pos, MachineSounds.CENTRIFUGE_FINISH.get(), SoundSource.BLOCKS, 0.5F, 1F);
         inventoryChanged();
     }
 

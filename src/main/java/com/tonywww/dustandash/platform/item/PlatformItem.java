@@ -42,6 +42,14 @@ public class PlatformItem extends Item implements ItemHooks {
         this.repairMaterial = repairMaterial;
     }
 
+    //? if <26.1 {
+    /** Its name where the game shows it without a stack. */
+    @Override
+    public Component getDescription() {
+        return getName(getDefaultInstance());
+    }
+    //?}
+
     //? if >=26.1 {
     /*@Override
     public InteractionResult use(Level level, Player player, InteractionHand hand) {

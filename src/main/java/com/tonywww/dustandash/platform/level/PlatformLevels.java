@@ -1,10 +1,13 @@
 package com.tonywww.dustandash.platform.level;
 
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.Explosion;
 import net.minecraft.world.level.LevelHeightAccessor;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockState;
 //? if >=26.1 {
 /*import net.minecraft.util.ARGB;
 import net.minecraft.world.level.ServerExplosion;
@@ -26,6 +29,19 @@ public final class PlatformLevels {
         *///?} else {
         return level.getMinBuildHeight();
         //?}
+    }
+
+    /**
+     * Puts another block in a place as if it had always been there: nothing drops, no neighbour changes its form, and the old block does
+     * nothing about it.
+     */
+    public static void swap(ServerLevel level, BlockPos pos, BlockState state) {
+        int flags = Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE | Block.UPDATE_SUPPRESS_DROPS;
+        // The older versions ask the old block what else has to go, unless a piston moves it; the newer ones only ask it then.
+        //? if <26.1 {
+        flags |= Block.UPDATE_MOVE_BY_PISTON;
+        //?}
+        level.setBlock(pos, state, flags);
     }
 
     /** Starts or stops the rain. Only the overworld keeps the weather; in other dimensions nothing changes. */

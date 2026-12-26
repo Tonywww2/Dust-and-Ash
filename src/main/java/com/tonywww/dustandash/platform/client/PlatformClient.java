@@ -11,9 +11,11 @@ import net.minecraft.client.gui.screens.inventory.MenuAccess;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
+import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.FormattedText;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.projectile.ItemSupplier;
@@ -21,6 +23,7 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.inventory.tooltip.TooltipComponent;
 import net.minecraft.world.item.ItemStack;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -62,6 +65,7 @@ import net.minecraft.client.gui.GuiGraphics;
 /*import com.tonywww.dustandash.platform.PlatformRegistry;
 import net.minecraft.client.core.registries.ClientRegistries;
 import net.minecraft.client.particle.ParticleResources;
+import net.minecraft.core.Holder;
 import net.neoforged.neoforge.client.event.RegisterHudLayersEvent;
 import net.neoforged.neoforge.registries.RegisterEvent;
 *///?}
@@ -119,12 +123,17 @@ public final class PlatformClient {
 
     /** An entity looks like {@code shape}, enlarged by {@code scale}. */
     public static <E extends Entity> void shape(Supplier<EntityType<E>> type, WorldShape shape, float scale) {
-        ENTITIES.add(new EntityEntry<>(type, context -> new ShapeRendering.ShapeEntityRenderer<>(context, (entity, partialTick) -> shape, scale, false)));
+        ENTITIES.add(new EntityEntry<>(type, context -> new ShapeRendering.ShapeEntityRenderer<>(context, (entity, partialTick) -> List.of(shape), scale, false)));
     }
 
     /** Every entity has a shape of its own, which may reach far from where it stands: it is drawn even if that is out of view. */
     public static <E extends Entity> void shape(Supplier<EntityType<E>> type, EntityShape<E> shape) {
-        ENTITIES.add(new EntityEntry<>(type, context -> new ShapeRendering.ShapeEntityRenderer<>(context, shape, 1F, true)));
+        shapes(type, (entity, partialTick) -> List.of(shape.at(entity, partialTick)));
+    }
+
+    /** The same with several shapes. */
+    public static <E extends Entity> void shapes(Supplier<EntityType<E>> type, EntityShape.Several<E> shapes) {
+        ENTITIES.add(new EntityEntry<>(type, context -> new ShapeRendering.ShapeEntityRenderer<>(context, shapes, 1F, true)));
     }
 
     /** A particle that looks like coloured smoke. */
@@ -157,6 +166,32 @@ public final class PlatformClient {
         LOGOUT.add(task);
     }
 
+    /** Opens a screen, or closes the one that is open if it is null. */
+    public static void show(@Nullable Screen screen) {
+        //? if >=26.4 {
+        /*Minecraft.getInstance().gui.setScreen(screen);
+        *///?} else {
+        Minecraft.getInstance().setScreen(screen);
+        //?}
+    }
+
+    public static boolean isScreenOpen() {
+        //? if >=26.4 {
+        /*return Minecraft.getInstance().gui.screen() != null;
+        *///?} else {
+        return Minecraft.getInstance().screen != null;
+        //?}
+    }
+
+    /** A sound that comes from nowhere in the world. */
+    public static void playSound(SoundEvent sound, double volume, double pitch) {
+        //? if >=26.4 {
+        /*Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(Holder.direct(sound), (float) pitch, (float) volume));
+        *///?} else {
+        Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(sound, (float) pitch, (float) volume));
+        //?}
+    }
+
     /** Called by the loader entrypoint on the physical client. */
     public static void bind(IEventBus modBus) {
         //? if forge {
@@ -169,6 +204,10 @@ public final class PlatformClient {
         gameBus.addListener((ItemTooltipEvent event) -> TOOLTIPS.forEach(hook -> hook.accept(event.getItemStack(), event.getToolTip())));
         gameBus.addListener((RenderTooltipEvent.GatherComponents event) -> gatherParts(event.getItemStack(), event.getTooltipElements()));
         gameBus.addListener((ClientPlayerNetworkEvent.LoggingOut event) -> LOGOUT.forEach(Runnable::run));
+        PlatformView.bind(gameBus);
+        Outside.bind(modBus);
+        OutsideIcon.bind(modBus);
+        OutsideText.bind(modBus);
         bindRegistration(modBus);
     }
 

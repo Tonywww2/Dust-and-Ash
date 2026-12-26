@@ -2,10 +2,10 @@ package com.tonywww.dustandash.content.equipment.utility;
 
 import com.tonywww.dustandash.content.equipment.EquipmentConfig;
 import com.tonywww.dustandash.content.equipment.EquipmentItems;
+import com.tonywww.dustandash.content.equipment.EquipmentSounds;
 import com.tonywww.dustandash.platform.entity.StatusEffect;
 import com.tonywww.dustandash.platform.item.PlatformItem;
 import com.tonywww.dustandash.platform.player.PlatformPlayers;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
@@ -25,7 +25,7 @@ public class Indestructible extends PlatformItem {
             player.addEffect(StatusEffect.ABSORPTION.of(120, 5));
             player.addEffect(StatusEffect.RESISTANCE.of(160, 3));
             player.addEffect(StatusEffect.SLOWNESS.of(60, 0));
-            level.playSound(null, player.blockPosition(), SoundEvents.TOTEM_USE, SoundSource.PLAYERS, 1F, 1F);
+            level.playSound(null, player.blockPosition(), EquipmentSounds.INDESTRUCTIBLE.get(), SoundSource.PLAYERS, 1F, 1F);
         }
     }
 }

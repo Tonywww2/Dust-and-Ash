@@ -22,6 +22,7 @@ import java.util.stream.Stream;
 
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
@@ -35,6 +36,8 @@ class WeaponModelTest {
     private static final List<String> GECKOLIB_MODELS = List.of("gale_otaijutsu", "lord_of_blood", "white_lightning");
     /** The slot reaches this far from its middle. */
     private static final double SLOT = 8;
+    /** A spark or a drop of blood may fly this much further; the weapon itself may not. */
+    private static final double SPARKS = 2.2;
     /** GeckoLib draws a model this much higher, so that it does not share a plane with the ground. */
     private static final double GECKOLIB_RISE = 0.16;
     /** Parts may be this much larger or smaller than their pixels, so that two faces do not fight for the same place. */
@@ -59,22 +62,32 @@ class WeaponModelTest {
 
     /**
      * From 26.1 on the game cuts off what a GeckoLib weapon draws outside its slot, and an icon that covers its neighbours is no
-     * better. A slot shows the first picture of the loop that belongs to the state of the weapon.
+     * better. A slot plays the loop that belongs to the state of the weapon, so that every tick of it has to fit. Only an effect,
+     * which is what the idle loop hides, may leave the slot a little.
      */
     @TestFactory
     Stream<DynamicTest> iconFitsIntoTheSlot() {
-        return Stream.concat(ITEM_MODELS.stream().map(name -> DynamicTest.dynamicTest(name, () -> checkIcon(name, cubes(name)))),
+        return Stream.concat(ITEM_MODELS.stream().map(name -> DynamicTest.dynamicTest(name, () -> checkIcon(name, cubes(name), Set.of()))),
             GECKOLIB_MODELS.stream().map(name -> DynamicTest.dynamicTest(name, () -> {
-                for (JsonObject loop : animations(name, true).values()) checkIcon(name, geckoLibCubes(name, loop));
+                Map<String, JsonObject> loops = animations(name, true);
+                JsonObject idle = loops.get("animation." + name + ".idle");
+                Set<String> effects = new TreeSet<>(idle.keySet());
+                effects.removeIf(bone -> !isHidden(idle, bone));
+                for (Map.Entry<String, JsonObject> loop : loops.entrySet()) {
+                    for (int tick = 0; tick <= Math.round(length(name, loop.getKey()) * 20); tick++) {
+                        checkIcon(name, geckoLibCubes(name, loop.getValue(), tick / 20.0), effects);
+                    }
+                }
             })));
     }
 
-    private static void checkIcon(String name, List<Cube> cubes) throws IOException {
+    private static void checkIcon(String name, List<Cube> cubes, Set<String> effects) throws IOException {
         JsonObject gui = read("models/item/" + name + ".json").getAsJsonObject("display").getAsJsonObject("gui");
         double[] rotation = vector(gui, "rotation", 0);
         double[] translation = vector(gui, "translation", 0);
         double[] scale = vector(gui, "scale", 1);
         for (Cube cube : cubes) {
+            double limit = effects.contains(cube.name) ? SLOT + SPARKS : SLOT;
             for (int corner = 0; corner < 8; corner++) {
                 double[] point = new double[3];
                 for (int axis = 0; axis < 3; axis++) point[axis] = (corner >> axis & 1) == 0 ? cube.from[axis] : cube.to[axis];
@@ -83,7 +96,7 @@ class WeaponModelTest {
                 for (int axis = 2; axis >= 0; axis--) point = rotate(point, axis, rotation[axis]);
                 double x = point[0] + translation[0];
                 double y = point[1] + translation[1];
-                assertTrue(Math.abs(x) <= SLOT && Math.abs(y) <= SLOT, cube.name + " reaches " + x + ", " + y);
+                assertTrue(Math.abs(x) <= limit && Math.abs(y) <= limit, cube.name + " reaches " + x + ", " + y);
             }
         }
     }
@@ -108,7 +121,7 @@ class WeaponModelTest {
     Stream<DynamicTest> pictureHasTheSizeTheModelExpects() {
         return weapons(name -> {
             double[] expected = vector(read("models/item/" + name + ".json"), "texture_size", 0);
-            BufferedImage picture = ImageIO.read(ASSETS.resolve("textures/item/" + name + ".png").toFile());
+            BufferedImage picture = AnimatedTextureTest.frame(ASSETS.resolve("textures/item/" + name + ".png"));
             assertEquals(expected[0], picture.getWidth(), "width");
             assertEquals(expected[1], picture.getHeight(), "height");
         });
@@ -130,12 +143,18 @@ class WeaponModelTest {
         }));
     }
 
-    /** What shines in the dark is a part of the picture; the versions of GeckoLib disagree about what else it would do. */
+    /**
+     * What shines in the dark is a part of the picture; the versions of GeckoLib disagree about what else it would do. Neither can
+     * have frames: with a glow, GeckoLib for 1.20.1 puts all frames of the picture on the model at once.
+     */
     @TestFactory
     Stream<DynamicTest> glowBelongsToThePicture() {
         return GECKOLIB_MODELS.stream().map(name -> DynamicTest.dynamicTest(name, () -> {
-            BufferedImage picture = ImageIO.read(ASSETS.resolve("textures/item/" + name + ".png").toFile());
-            BufferedImage glow = ImageIO.read(ASSETS.resolve("textures/item/" + name + "_glowmask.png").toFile());
+            Path pictureFile = ASSETS.resolve("textures/item/" + name + ".png");
+            Path glowFile = ASSETS.resolve("textures/item/" + name + "_glowmask.png");
+            assertFalse(AnimatedTextureTest.isAnimated(pictureFile) || AnimatedTextureTest.isAnimated(glowFile), "animated");
+            BufferedImage picture = ImageIO.read(pictureFile.toFile());
+            BufferedImage glow = ImageIO.read(glowFile.toFile());
             assertEquals(picture.getWidth(), glow.getWidth(), "width");
             assertEquals(picture.getHeight(), glow.getHeight(), "height");
             int glowing = 0;
@@ -219,17 +238,17 @@ class WeaponModelTest {
             for (JsonElement element : model.getAsJsonArray("elements")) cubes.add(itemCube(element.getAsJsonObject(), picture));
             return cubes;
         }
-        return geckoLibCubes(name, animations(name, true).get("animation." + name + ".idle"));
+        return geckoLibCubes(name, animations(name, true).get("animation." + name + ".idle"), 0);
     }
 
-    /** The cubes that can be seen in the first picture of a loop, in the pose that they have there. */
-    private static List<Cube> geckoLibCubes(String name, JsonObject loop) throws IOException {
+    /** The cubes that can be seen at a time of a loop, in seconds, in the pose that they have then. */
+    private static List<Cube> geckoLibCubes(String name, JsonObject loop, double time) throws IOException {
         List<Cube> cubes = new ArrayList<>();
         JsonArray bones = bones(name);
         for (JsonElement element : bones) {
             JsonObject bone = element.getAsJsonObject();
-            if (!bone.has("cubes") || isZero(first(loop, bone, "scale", FULL_SIZE))) continue;
-            List<Turn> turns = boneTurns(bones, bone, loop);
+            if (!bone.has("cubes") || isZero(at(loop, bone, "scale", FULL_SIZE, time))) continue;
+            List<Turn> turns = boneTurns(bones, bone, loop, time);
             for (JsonElement cube : bone.getAsJsonArray("cubes")) cubes.add(geckoLibCube(bone, cube.getAsJsonObject(), turns));
         }
         return cubes;
@@ -279,12 +298,13 @@ class WeaponModelTest {
     }
 
     /** The turns of a bone and of the bones that carry it, innermost first. */
-    private static List<Turn> boneTurns(JsonArray bones, JsonObject bone, JsonObject loop) {
+    private static List<Turn> boneTurns(JsonArray bones, JsonObject bone, JsonObject loop, double time) {
         List<Turn> turns = new ArrayList<>();
-        turns.add(mirroredTurn(bone, first(loop, bone, "scale", FULL_SIZE), first(loop, bone, "rotation", NOTHING), first(loop, bone, "position", NOTHING)));
+        turns.add(mirroredTurn(bone, at(loop, bone, "scale", FULL_SIZE, time), at(loop, bone, "rotation", NOTHING, time),
+            at(loop, bone, "position", NOTHING, time)));
         if (bone.has("parent")) {
             for (JsonElement parent : bones) {
-                if (parent.getAsJsonObject().get("name").equals(bone.get("parent"))) turns.addAll(boneTurns(bones, parent.getAsJsonObject(), loop));
+                if (parent.getAsJsonObject().get("name").equals(bone.get("parent"))) turns.addAll(boneTurns(bones, parent.getAsJsonObject(), loop, time));
             }
         }
         return turns;
@@ -316,9 +336,26 @@ class WeaponModelTest {
             && moves.getAsJsonObject("scale").asMap().values().stream().allMatch(key -> isZero(vector(key.getAsJsonObject(), "vector", 1)));
     }
 
-    private static double[] first(JsonObject loop, JsonObject bone, String channel, double[] missing) {
+    /** Seconds until a loop starts over. */
+    private static double length(String name, String loop) throws IOException {
+        return read("animations/item/" + name + ".animation.json").getAsJsonObject("animations").getAsJsonObject(loop).get("animation_length").getAsDouble();
+    }
+
+    /** Where a loop has a bone at a time, in seconds. All ways between two keys count as straight, which is near enough here. */
+    private static double[] at(JsonObject loop, JsonObject bone, String channel, double[] missing, double time) {
         JsonObject moves = loop.getAsJsonObject(bone.get("name").getAsString());
-        return moves == null ? missing : first(moves, channel, missing);
+        if (moves == null || !moves.has(channel)) return missing;
+        TreeMap<Double, JsonObject> keys = keys(moves, channel);
+        Map.Entry<Double, JsonObject> before = keys.floorEntry(time);
+        Map.Entry<Double, JsonObject> after = keys.ceilingEntry(time);
+        if (before == null) before = after;
+        if (after == null) after = before;
+        double[] from = vector(before.getValue(), "vector", 0);
+        double[] to = vector(after.getValue(), "vector", 0);
+        if (before.getKey().equals(after.getKey())) return from;
+        double part = (time - before.getKey()) / (after.getKey() - before.getKey());
+        for (int axis = 0; axis < 3; axis++) from[axis] += (to[axis] - from[axis]) * part;
+        return from;
     }
 
     private static double[] first(JsonObject moves, String channel, double[] missing) {
@@ -331,9 +368,14 @@ class WeaponModelTest {
 
     private static double[] key(JsonObject moves, String channel, double[] missing, boolean last) {
         if (!moves.has(channel)) return missing;
+        TreeMap<Double, JsonObject> keys = keys(moves, channel);
+        return vector((last ? keys.lastEntry() : keys.firstEntry()).getValue(), "vector", 0);
+    }
+
+    private static TreeMap<Double, JsonObject> keys(JsonObject moves, String channel) {
         TreeMap<Double, JsonObject> keys = new TreeMap<>();
         moves.getAsJsonObject(channel).entrySet().forEach(key -> keys.put(Double.valueOf(key.getKey()), key.getValue().getAsJsonObject()));
-        return vector((last ? keys.lastEntry() : keys.firstEntry()).getValue(), "vector", 0);
+        return keys;
     }
 
     private static boolean isZero(double[] vector) {

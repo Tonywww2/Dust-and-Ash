@@ -1,0 +1,41 @@
+{
+  "parent": "dustandash:centrifuge",
+  "criteria": {
+    "requirement": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "dustandash:unwritten_book"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "dustandash.advancements.unwritten_book.description"
+    },
+    "frame": "goal",
+    "hidden": false,
+    "icon": {
+      "item": "dustandash:unwritten_book"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "dustandash.advancements.unwritten_book.title"
+    }
+  },
+  "requirements": [
+    [
+      "requirement"
+    ]
+  ],
+  "rewards": {
+    "experience": 10
+  },
+  "sends_telemetry_event": true
+}

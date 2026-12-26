@@ -1,5 +1,6 @@
 package com.tonywww.dustandash.content.equipment.weapon;
 
+import com.tonywww.dustandash.content.equipment.EquipmentSounds;
 import com.tonywww.dustandash.content.equipment.ImbaRules;
 import com.tonywww.dustandash.platform.entity.PlatformEntities;
 import com.tonywww.dustandash.platform.entity.StatusEffect;
@@ -11,7 +12,6 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
@@ -69,7 +69,7 @@ public class GaleOtaijutsu extends PlatformGeoSword {
             Vec3 motion = new Vec3(-Math.sin(angle) * 0.5, 1.0D, Math.cos(angle) * 0.5);
             if (level instanceof ServerLevel serverLevel) {
                 serverLevel.sendParticles(ParticleTypes.CLOUD, player.getX(), player.getY() + 0.5D, player.getZ(), 50, 0, -0.5, 0, 1);
-                level.playSound(null, player.blockPosition(), SoundEvents.PISTON_EXTEND, SoundSource.PLAYERS, 1F, 1F);
+                level.playSound(null, player.blockPosition(), EquipmentSounds.GALE_LEAP.get(), SoundSource.PLAYERS, 1F, 1F);
                 PlatformPlayers.startCooldown(player, this, ImbaRules.galeCooldownTicks());
                 play(player, stack, serverLevel, LEAP);
                 if (player instanceof ServerPlayer serverPlayer) {

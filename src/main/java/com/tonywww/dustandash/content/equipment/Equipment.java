@@ -4,11 +4,15 @@ import com.tonywww.dustandash.content.equipment.client.EquipmentClient;
 import com.tonywww.dustandash.content.equipment.curio.CurioCombat;
 import com.tonywww.dustandash.content.equipment.curio.CurioCooldownManager;
 import com.tonywww.dustandash.content.equipment.curio.CurioCooldownSyncPacket;
+import com.tonywww.dustandash.content.equipment.curio.OutsideEntity;
+import com.tonywww.dustandash.content.equipment.curio.OutsidePacket;
+import com.tonywww.dustandash.content.equipment.curio.OutsideRift;
 import com.tonywww.dustandash.content.equipment.curio.TemporaryGameModeController;
 import com.tonywww.dustandash.content.equipment.curio.VoidRingRescue;
 import com.tonywww.dustandash.platform.Platform;
 import com.tonywww.dustandash.platform.PlatformConfig;
 import com.tonywww.dustandash.platform.entity.PlatformEntityEvents;
+import com.tonywww.dustandash.platform.level.PlatformLevelEvents;
 import com.tonywww.dustandash.platform.player.PlatformPlayerEvents;
 import net.minecraft.server.level.ServerPlayer;
 
@@ -22,10 +26,15 @@ public final class Equipment {
         EquipmentConfig.bootstrap();
         EquipmentEntities.bootstrap();
         EquipmentParticles.bootstrap();
+        EquipmentSounds.bootstrap();
         CurioCooldownSyncPacket.bootstrap();
         ImbaModeSyncPacket.bootstrap();
+        OutsidePacket.bootstrap();
         PlatformEntityEvents.onAttack(CurioCombat::onAttack);
         PlatformEntityEvents.onDamage(CurioCombat::onDamage);
+        // After the halos, which change the damage.
+        PlatformEntityEvents.onDamage(OutsideRift::onDamage);
+        PlatformLevelEvents.onTickEnd(OutsideEntity::settle);
         PlatformEntityEvents.onDeath(VoidRingRescue::rescue);
         keepPlayerState();
         if (Platform.isPhysicalClient()) {

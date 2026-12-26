@@ -2,6 +2,7 @@ package com.tonywww.dustandash.content.recipes.data;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
+import com.tonywww.dustandash.content.boss.Chapter;
 import com.tonywww.dustandash.content.machine.data.IntegrateFile;
 import com.tonywww.dustandash.content.material.ElementItems;
 import com.tonywww.dustandash.content.material.MaterialItems;
@@ -19,8 +20,11 @@ import static com.tonywww.dustandash.core.datagen.RecipeJson.item;
 import static com.tonywww.dustandash.core.datagen.RecipeJson.tag;
 import static com.tonywww.dustandash.platform.datagen.DataFormat.commonTag;
 
-/** Recipes for the items of other mods, and the guide book, whose recipe type is Patchouli's. */
+/** Recipes for the items of other mods, and the guide books, which are Patchouli's. */
 final class CompatRecipes {
+    private static final String BOOKS = "patchouli";
+    private static final String GUIDE = "dustandash:dustandash_guide_book";
+
     private final PlatformDatagen.Output out;
 
     private CompatRecipes(PlatformDatagen.Output out) {
@@ -46,6 +50,7 @@ final class CompatRecipes {
                 .toJson());
         recipes.jewel();
         recipes.guideBook();
+        recipes.unwrittenBook();
     }
 
     /** All of them take order dust as the template. The file has the name of the result. */
@@ -77,7 +82,25 @@ final class CompatRecipes {
         JsonObject recipe = new JsonObject();
         recipe.addProperty("type", "patchouli:shapeless_book_recipe");
         recipe.add("ingredients", ingredients);
-        recipe.addProperty("book", "dustandash:dustandash_guide_book");
+        recipe.addProperty("book", GUIDE);
         RecipeFile.save(out, "crafting/guide_book", recipe);
+    }
+
+    /** Pure darkness and the guide book. Without Patchouli there is no guide book; any other book will do. */
+    private void unwrittenBook() {
+        JsonObject guide = DataFormat.partialData("patchouli:guide_book", "{\"patchouli:book\":\"" + GUIDE + "\"}");
+        RecipeFile.save(out, "crafting/unwritten_book", DataFormat.ifLoaded(BOOKS, unwritten(guide)));
+        RecipeFile.save(out, "crafting/unwritten_book_from_book", DataFormat.ifMissing(BOOKS, unwritten(item(Items.BOOK))));
+    }
+
+    private static JsonObject unwritten(JsonObject book) {
+        JsonArray ingredients = new JsonArray();
+        ingredients.add(item(MaterialItems.PURE_DARKNESS));
+        ingredients.add(book);
+        JsonObject recipe = new JsonObject();
+        recipe.addProperty("type", "minecraft:crafting_shapeless");
+        recipe.add("ingredients", ingredients);
+        recipe.add("result", RecipeJson.stack(RecipeJson.id(Chapter.BOOK.get()), 1));
+        return recipe;
     }
 }

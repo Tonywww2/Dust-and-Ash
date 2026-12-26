@@ -11,6 +11,7 @@ public final class World {
     public static void bootstrap() {
         WorldBlocks.bootstrap();
         WorldItems.bootstrap();
+        WorldSounds.bootstrap();
         WorldConfig.bootstrap();
         if (Platform.isPhysicalClient()) {
             WorldClient.bootstrap();

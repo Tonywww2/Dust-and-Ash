@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "dustandash:judgement_reflection"
+    "dustandash:judgement_reflection",
+    "dustandash:outside"
   ]
 }

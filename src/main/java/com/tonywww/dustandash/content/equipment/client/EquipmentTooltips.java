@@ -5,6 +5,7 @@ import com.tonywww.dustandash.content.equipment.EquipmentItems;
 import com.tonywww.dustandash.content.equipment.ImbaRules;
 import com.tonywww.dustandash.content.equipment.weapon.WhiteLightning;
 import com.tonywww.dustandash.core.text.client.TooltipApi;
+import com.tonywww.dustandash.platform.OutsideWord;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
@@ -51,6 +52,11 @@ final class EquipmentTooltips {
         imba(EquipmentItems.LIGHT_FORGED_HALO, "light_forged_halo", 4, lines(1, 2, 3, 4), EquipmentTooltips::lightForgedHalo);
         imba(EquipmentItems.DARK_FORGED_HALO, "dark_forged_halo", 5, lines(1, 2, 3, 4, 5), EquipmentTooltips::darkForgedHalo);
         imba(EquipmentItems.VOID_RING, "void_ring", 4, lines(1, 2, 3, 4), EquipmentTooltips::voidRing);
+
+        exact(EquipmentItems.OUTSIDE_RIFT, "outside_rift", 5, lines(2, 3, 4), stack -> values(
+            percent(EquipmentConfig.CURIOS.outsideRiftThreshold.get()), blocks(EquipmentConfig.CURIOS.outsideRiftRange.get()),
+            percent(EquipmentConfig.CURIOS.outsideRiftSlowness.get()), seconds(EquipmentConfig.CURIOS.outsideRiftIntervalTicks.get()),
+            percent(EquipmentConfig.CURIOS.outsideRiftDamageShare.get()), OutsideWord.get()));
 
         exact(EquipmentItems.NANO_MACHINE, "nano_machine", 4, lines(2, 3, 4), stack -> values(
             seconds(60), seconds(2400), seconds(12000), seconds(24000)));

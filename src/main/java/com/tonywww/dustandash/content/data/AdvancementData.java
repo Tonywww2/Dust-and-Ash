@@ -2,6 +2,7 @@ package com.tonywww.dustandash.content.data;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
+import com.tonywww.dustandash.content.boss.Chapter;
 import com.tonywww.dustandash.content.equipment.EquipmentItems;
 import com.tonywww.dustandash.content.machine.MachineBlocks;
 import com.tonywww.dustandash.content.material.ElementItems;
@@ -16,9 +17,11 @@ import com.tonywww.dustandash.platform.datagen.PlatformDatagen;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ItemLike;
 
+import java.util.List;
 import java.util.function.Supplier;
+import java.util.stream.IntStream;
 
-/** Writes the advancements: a tree in which each one is named after the item it takes. */
+/** Writes the advancements: a tree in which each one is named after the item it takes, but for those of the {@link Chapter}. */
 public final class AdvancementData {
     private static final String ROOT = "entry";
     private static final String TASK = "task";
@@ -37,6 +40,7 @@ public final class AdvancementData {
         advancements.root();
         advancements.dust();
         advancements.machines();
+        advancements.chapter();
     }
 
     private void dust() {
@@ -68,24 +72,25 @@ public final class AdvancementData {
         item(titaniumScrap, MaterialItems.TITANIUM_TUNGSTEN_ALLOY, TASK);
     }
 
+    /** The code gives the later ones. */
+    private void chapter() {
+        String book = item("centrifuge", Chapter.BOOK, GOAL);
+        given(book, Chapter.ALL_READ, Chapter.BOOK, IntStream.rangeClosed(1, Chapter.LEAVES).mapToObj(String::valueOf).toList());
+        given(Chapter.ALL_READ, Chapter.NAME_WRITTEN, MaterialItems.BLOODY_FLINT, List.of(Chapter.REQUIREMENT));
+        given(Chapter.NAME_WRITTEN, Chapter.AVATAR_SLAIN, ElementItems.VOID_CRYSTAL, List.of(Chapter.REQUIREMENT));
+    }
+
     /** Every player gets the first one at once. */
     private void root() {
         JsonObject json = new JsonObject();
         JsonObject display = display(ROOT, MaterialItems.ASH, GOAL);
         display.addProperty("background", ModInfo.MOD_ID + ":textures/gui/advancements/backgrounds/dust_and_ash.png");
         json.add("display", display);
-        save(ROOT, json, "minecraft:tick", new JsonObject());
+        save(ROOT, json, List.of(Chapter.REQUIREMENT), "minecraft:tick", new JsonObject());
     }
 
     private String item(String parent, Supplier<? extends ItemLike> item, String frame) {
         String name = PlatformRegistry.name(item);
-        JsonObject json = new JsonObject();
-        json.addProperty("parent", ModInfo.MOD_ID + ":" + parent);
-        json.add("display", display(name, item, frame));
-        JsonObject rewards = new JsonObject();
-        rewards.addProperty("experience", EXPERIENCE);
-        json.add("rewards", rewards);
-
         JsonArray ids = new JsonArray();
         ids.add(RecipeJson.id(item.get()));
         JsonObject predicate = new JsonObject();
@@ -94,8 +99,25 @@ public final class AdvancementData {
         items.add(predicate);
         JsonObject conditions = new JsonObject();
         conditions.add("items", items);
-        save(name, json, "minecraft:inventory_changed", conditions);
+        save(name, below(parent, display(name, item, frame)), List.of(Chapter.REQUIREMENT), "minecraft:inventory_changed", conditions);
         return name;
+    }
+
+    /** One that nobody sees before they have it, unless it can be got bit by bit. */
+    private void given(String parent, String name, Supplier<? extends ItemLike> icon, List<String> criteria) {
+        JsonObject display = display(name, icon, CHALLENGE);
+        display.addProperty("hidden", criteria.size() == 1);
+        save(name, below(parent, display), criteria, "minecraft:impossible", new JsonObject());
+    }
+
+    private static JsonObject below(String parent, JsonObject display) {
+        JsonObject json = new JsonObject();
+        json.addProperty("parent", ModInfo.MOD_ID + ":" + parent);
+        json.add("display", display);
+        JsonObject rewards = new JsonObject();
+        rewards.addProperty("experience", EXPERIENCE);
+        json.add("rewards", rewards);
+        return json;
     }
 
     private static JsonObject display(String name, Supplier<? extends ItemLike> item, String frame) {
@@ -121,18 +143,20 @@ public final class AdvancementData {
         return text;
     }
 
-    private void save(String name, JsonObject json, String trigger, JsonObject conditions) {
-        JsonObject requirement = new JsonObject();
-        requirement.addProperty("trigger", trigger);
-        requirement.add("conditions", conditions);
+    /** All of the criteria have to be met, and each of them with the same trigger. */
+    private void save(String name, JsonObject json, List<String> names, String trigger, JsonObject conditions) {
         JsonObject criteria = new JsonObject();
-        criteria.add("requirement", requirement);
-        json.add("criteria", criteria);
-
-        JsonArray anyOf = new JsonArray();
-        anyOf.add("requirement");
         JsonArray requirements = new JsonArray();
-        requirements.add(anyOf);
+        for (String criterion : names) {
+            JsonObject requirement = new JsonObject();
+            requirement.addProperty("trigger", trigger);
+            requirement.add("conditions", conditions);
+            criteria.add(criterion, requirement);
+            JsonArray anyOf = new JsonArray();
+            anyOf.add(criterion);
+            requirements.add(anyOf);
+        }
+        json.add("criteria", criteria);
         json.add("requirements", requirements);
         json.addProperty("sends_telemetry_event", true);
         out.write(PlatformDatagen.Kind.ADVANCEMENT, ModInfo.MOD_ID + ":" + name, json);

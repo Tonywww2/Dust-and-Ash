@@ -1,8 +1,10 @@
 package com.tonywww.dustandash.dev;
 
+import com.tonywww.dustandash.content.boss.data.BossLootData;
 import com.tonywww.dustandash.content.data.AdvancementData;
 import com.tonywww.dustandash.content.data.BlockLootData;
 import com.tonywww.dustandash.content.data.TagData;
+import com.tonywww.dustandash.content.equipment.EquipmentItems;
 import com.tonywww.dustandash.content.recipes.data.RecipeData;
 import com.tonywww.dustandash.content.world.data.VacuumLootData;
 import com.tonywww.dustandash.platform.datagen.PlatformDatagen;
@@ -20,6 +22,7 @@ public final class DataRun {
         PlatformDatagen.register("Tags", TagData::write);
         PlatformDatagen.register("Block loot", BlockLootData::write);
         PlatformDatagen.register("Vacuum loot", VacuumLootData::write);
+        PlatformDatagen.register("Boss loot", out -> BossLootData.write(out, EquipmentItems.OUTSIDE_RIFT));
         PlatformDatagen.register("Recipes", RecipeData::write);
         PlatformDatagen.register("Advancements", AdvancementData::write);
     }

@@ -1,0 +1,36 @@
+{
+  "altar": "minecraft:crying_obsidian",
+  "altar_after": "minecraft:obsidian",
+  "source": "dustandash:dust_source",
+  "steps": [
+    {
+      "type": "clear"
+    },
+    {
+      "type": "build",
+      "blocks": 8
+    },
+    {
+      "type": "gems",
+      "items": [
+        "dustandash:life_gem",
+        "dustandash:metal_gem",
+        "dustandash:order_gem",
+        "dustandash:earth_gem",
+        "dustandash:fire_gem"
+      ]
+    },
+    {
+      "type": "crystals",
+      "light": "dustandash:eternal_light_crystal",
+      "dark": "dustandash:forever_dark_crystal"
+    },
+    {
+      "type": "blood"
+    },
+    {
+      "type": "name",
+      "tool": "dustandash:bloody_flint"
+    }
+  ]
+}

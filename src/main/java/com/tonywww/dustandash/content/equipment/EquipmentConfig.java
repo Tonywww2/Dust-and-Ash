@@ -85,7 +85,7 @@ public final class EquipmentConfig {
         }
     }
 
-    /** Effects of Judgement, the forged halos and the Void Ring. */
+    /** Effects of Judgement, the forged halos, the Void Ring and the Rift to the Outside. */
     public static final class Curios {
         public final IntValue judgementInvulnerabilityTicks;
         public final IntValue judgementCooldownTicks;
@@ -119,6 +119,13 @@ public final class EquipmentConfig {
         public final IntValue voidRingSpectatorDurationTicks;
         public final IntValue voidRingCooldownTicks;
         public final BooleanValue voidRingBypassesHaloBrightness;
+        public final DoubleValue outsideRiftThreshold;
+        public final DoubleValue outsideRiftRange;
+        public final DoubleValue outsideRiftRangeBeyondTarget;
+        public final IntValue outsideRiftMostBlocks;
+        public final DoubleValue outsideRiftSlowness;
+        public final IntValue outsideRiftIntervalTicks;
+        public final DoubleValue outsideRiftDamageShare;
 
         private Curios(Section section) {
             this.judgementInvulnerabilityTicks = section
@@ -217,6 +224,27 @@ public final class EquipmentConfig {
             this.voidRingBypassesHaloBrightness = section
                 .comment("\nAllow Void Ring to bypass both forged halo brightness conditions.")
                 .define("voidRingBypassesHaloBrightness", true);
+            this.outsideRiftThreshold = section
+                .comment("\nPart of a target's maximum health its wearer has to take from it before the Rift to the Outside opens. Default: 0.15")
+                .defineInRange("outsideRiftThreshold", 0.15d, 0d, 100d);
+            this.outsideRiftRange = section
+                .comment("\nRange of the outside around the target in blocks. Default: 4")
+                .defineInRange("outsideRiftRange", 4d, 1d, 16d);
+            this.outsideRiftRangeBeyondTarget = section
+                .comment("\nThe outside reaches at least so many blocks beyond the body of a large target. Default: 2")
+                .defineInRange("outsideRiftRangeBeyondTarget", 2d, 0d, 16d);
+            this.outsideRiftMostBlocks = section
+                .comment("\nMaximum blocks covered by the outside of one target; those it has left longest ago go first. Default: 2048")
+                .defineInRange("outsideRiftMostBlocks", 2048, 64, 8192);
+            this.outsideRiftSlowness = section
+                .comment("\nMovement speed lost in the outside. Default: 0.2")
+                .defineInRange("outsideRiftSlowness", 0.2d, 0d, 1d);
+            this.outsideRiftIntervalTicks = section
+                .comment("\nTicks between two strikes of the outside. Default: 100")
+                .defineInRange("outsideRiftIntervalTicks", 100, 1, 72000);
+            this.outsideRiftDamageShare = section
+                .comment("\nPart of the damage taken in the outside since its last strike that everyone in it takes. Default: 0.25")
+                .defineInRange("outsideRiftDamageShare", 0.25d, 0d, 100d);
         }
     }
 

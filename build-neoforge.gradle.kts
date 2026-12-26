@@ -73,7 +73,10 @@ dependencies {
         exclude(group = "mezz.jei")
         exclude(group = "net.fabricmc")
     }
-    if (patchouli.isNotEmpty()) runtimeOnly(patchouli)
+    if (patchouli.isNotEmpty()) {
+        compileOnly(patchouli)
+        runtimeOnly(patchouli)
+    }
 
     testImplementation(platform("org.junit:junit-bom:5.11.4"))
     testImplementation("org.junit.jupiter:junit-jupiter")
@@ -117,6 +120,7 @@ tasks.processResources {
     includeEmptyDirs = false
 }
 apply(from = rootProject.file("gradle/neoforge-resources.gradle.kts"))
+apply(from = rootProject.file("gradle/unwritten-book.gradle.kts"))
 
 tasks.withType<JavaCompile>().configureEach {
     dependsOn("stonecutterGenerate")

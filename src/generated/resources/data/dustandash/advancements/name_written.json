@@ -1,0 +1,33 @@
+{
+  "parent": "dustandash:six_leaves",
+  "criteria": {
+    "requirement": {
+      "conditions": {},
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "dustandash.advancements.name_written.description"
+    },
+    "frame": "challenge",
+    "hidden": true,
+    "icon": {
+      "item": "dustandash:bloody_flint"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "dustandash.advancements.name_written.title"
+    }
+  },
+  "requirements": [
+    [
+      "requirement"
+    ]
+  ],
+  "rewards": {
+    "experience": 10
+  },
+  "sends_telemetry_event": true
+}
