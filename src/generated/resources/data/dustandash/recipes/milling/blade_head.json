@@ -1,0 +1,29 @@
+{
+  "type": "dustandash:milling",
+  "key": {
+    "#": {
+      "item": "dustandash:ash_steel_scrap"
+    },
+    "A": {
+      "item": "dustandash:lacerate_dust"
+    },
+    "G": {
+      "item": "minecraft:glowstone_dust"
+    },
+    "catalyst": {
+      "item": "dustandash:glass_container"
+    }
+  },
+  "output": {
+    "count": 1,
+    "item": "dustandash:blade_head"
+  },
+  "pattern": [
+    "  #GG",
+    " #GG#",
+    "#GG# ",
+    "#A#  ",
+    "##   "
+  ],
+  "step1": false
+}

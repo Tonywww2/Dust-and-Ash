@@ -1,0 +1,24 @@
+{
+  "name": "光能、辉度与绽放",
+  "icon": "dustandash:blade_head",
+  "category": "dustandash:illumiarm",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(k:attack)$()普攻，按住会连续出手；$(k:use)$()放技能，按住可以蓄力。$(br2)$(k:key.dustandash.illumiarm_switch)$() 切换形态，$(k:key.dustandash.illumiarm_bloom)$() 放绽放。按键可以在控制设置里改。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(thing)光能$()$(br)技能消耗光能，普攻命中会回复它。停战几秒后，光能会自己慢慢回满。$(br2)快捷栏上方的金色长条显示剩余的光能。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(thing)辉度$()$(br)每用一点光能，辉度就升高一点，光能条也随之变白；停下来便会回落。$(br2)辉度过半后，技能更强，自己受到的伤害也更多。升到顶就会$(thing)过曝$()，一小段时间内不能用技能。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(thing)绽放$()$(br)切换形态后尽快命中，就会点亮一格。攒满五格就能放一次绽放。$(br2)贯穿放出持续的粗光柱，光刃不断横扫四周。只装一种形态时，靠$(item)独照花瓣$()来攒。"
+    }
+  ]
+}

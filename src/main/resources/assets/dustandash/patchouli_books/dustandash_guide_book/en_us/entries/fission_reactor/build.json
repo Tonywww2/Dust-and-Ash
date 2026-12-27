@@ -39,7 +39,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "The upper row of the Interface takes fission fuel on the left and coolant on the right. The lower row receives the $(item)Empty Fuel Containers$() they leave behind.$(br2)With a complete structure and valid fuel, the reactor runs by itself. Remove the fuel to stop producing neutrons; the remaining heat fades slowly."
+      "text": "The upper row of the Interface takes fission fuel on the left and coolant on the right. The lower row receives the $(item)Empty Fuel Containers$() they leave behind; when a slot is full, they drop out above the Controller.$(br2)With a complete structure and valid fuel, the reactor runs by itself. Remove the fuel to stop the reaction; the remaining heat fades slowly."
     },
     {
       "type": "patchouli:crafting",
@@ -48,11 +48,11 @@
     },
     {
       "type": "patchouli:text",
-      "text": "Each fuel states its base heat, neutron output, Ideal Heat and durability. The closer the heat is to the Ideal Heat, the higher the efficiency. Adjacent Fuel Cells add heat; adjacent Cooling Cells and coolant in the Interface reduce its growth.$(br2)Fuel and coolant are consumed faster with more cells of their kind. See $(l:fission_reactor/fuel)Fuel and Coolant$(/l)."
+      "text": "The closer the core is to the ideal temperature of its fuel, the higher the efficiency. How the cells are placed decides heat, neutrons and energy, see $(l:fission_reactor/core)Core Layout$(/l).$(br2)More Fuel Cells consume fuel faster. More working Cooling Cells and a higher temperature consume coolant faster. See $(l:fission_reactor/fuel)Fuel and Coolant$(/l)."
     },
     {
       "type": "patchouli:text",
-      "text": "The panel shows heat, neutrons, energy, efficiency, cell counts and structure size. If radius and height are 0, check the frame and all six faces.$(br2)Neutrons above 2048 become energy at a configured rate.$(br2)The Controller sends stored energy to receiving devices directly beside it in the four horizontal directions. To treat items with neutrons, see $(l:fission_reactor/neutron)Neutron Bombardment$(/l)."
+      "text": "The panel shows temperature, efficiency, energy, neutrons and cell counts, and tells what the reactor lacks. The mark in the middle of the temperature bar is the ideal temperature.$(br2)The Controller sends stored energy to receiving devices directly beside it in the four horizontal directions. To make use of the neutrons, see $(l:fission_reactor/beam)Leading Neutrons Out$(/l)."
     }
   ]
 }

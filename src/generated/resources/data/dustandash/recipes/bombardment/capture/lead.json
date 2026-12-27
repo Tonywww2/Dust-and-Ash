@@ -1,0 +1,25 @@
+{
+  "type": "dustandash:bombardment",
+  "additions": [],
+  "material": {
+    "count": 1,
+    "ingredient": {
+      "tag": "forge:ingots/lead"
+    }
+  },
+  "steps": [
+    {
+      "dose": 4960,
+      "outputs": [
+        {
+          "count": 1,
+          "item": "dustandash:uranium_ingot"
+        },
+        {
+          "count": 1,
+          "item": "dustandash:electron"
+        }
+      ]
+    }
+  ]
+}

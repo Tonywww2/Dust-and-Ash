@@ -21,6 +21,12 @@ import java.util.function.Consumer;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.item.UseAnim;
 //?}
+//? if forge {
+import com.tonywww.dustandash.platform.Platform;
+import com.tonywww.dustandash.platform.client.AimPose;
+import net.minecraftforge.client.extensions.common.IClientItemExtensions;
+import java.util.function.Consumer;
+//?}
 
 /** Base of the mod's items that are not tools or armor; behaviour goes into the methods of {@link ItemHooks}. */
 public class PlatformItem extends Item implements ItemHooks {
@@ -54,7 +60,7 @@ public class PlatformItem extends Item implements ItemHooks {
     /*@Override
     public InteractionResult use(Level level, Player player, InteractionHand hand) {
         onUse(level, player, hand);
-        return super.use(level, player, hand);
+        return endsClick() && player.isUsingItem() ? InteractionResult.CONSUME : super.use(level, player, hand);
     }
 
     @Override
@@ -79,7 +85,7 @@ public class PlatformItem extends Item implements ItemHooks {
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         onUse(level, player, hand);
-        return super.use(level, player, hand);
+        return endsClick() && player.isUsingItem() ? InteractionResultHolder.consume(player.getItemInHand(hand)) : super.use(level, player, hand);
     }
 
     @Override
@@ -109,6 +115,16 @@ public class PlatformItem extends Item implements ItemHooks {
     public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> lines, TooltipFlag flag) {
         super.appendHoverText(stack, level, lines, flag);
         appendTooltip(stack, level, lines);
+    }
+
+    /** NeoForge asks for this in an event, see {@link AimPose}. */
+    @Override
+    public void initializeClient(Consumer<IClientItemExtensions> consumer) {
+        if (Platform.isPhysicalClient()) {
+            if (useStyle() == UseStyle.AIM) {
+                consumer.accept(AimPose.extensions());
+            }
+        }
     }
     //?} else {
     /*@Override

@@ -1,0 +1,10 @@
+{
+  "item": "dustandash:titanium_melee_illumiarm",
+  "style": "melee",
+  "form_slots": 2,
+  "cost": 8,
+  "light": 100,
+  "damage": 5.5,
+  "melee_light": 1.5,
+  "steady": true
+}

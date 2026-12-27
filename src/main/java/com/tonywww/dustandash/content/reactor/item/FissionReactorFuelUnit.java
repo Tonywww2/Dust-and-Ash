@@ -1,5 +1,7 @@
 package com.tonywww.dustandash.content.reactor.item;
 
+import com.tonywww.dustandash.content.reactor.rules.FuelTraits;
+import com.tonywww.dustandash.content.reactor.rules.ReactorBalance;
 import com.tonywww.dustandash.platform.item.PlatformItem;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
@@ -8,41 +10,33 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 
-/** Fuel for all fuel cells of a reactor. It wears out by one per cell and working cycle. */
+/** Fuel for all fuel cells of a reactor. It wears out with their activity. */
 public class FissionReactorFuelUnit extends PlatformItem {
-    private final double baseHeatRate;
-    private final double baseNeutronRate;
-    private final double idealHeat;
+    private final FuelTraits traits;
 
-    /** Heat and neutrons are per fuel cell; at {@code idealHeat} the reactor is most efficient. */
-    public FissionReactorFuelUnit(Properties properties, double baseHeatRate, double baseNeutronRate, double idealHeat) {
+    public FissionReactorFuelUnit(Properties properties, FuelTraits traits) {
         super(properties);
-        this.baseHeatRate = baseHeatRate;
-        this.baseNeutronRate = baseNeutronRate;
-        this.idealHeat = idealHeat;
+        this.traits = traits;
     }
 
-    public double getBaseHeatRate() {
-        return baseHeatRate;
-    }
-
-    public double getBaseNeutronRate() {
-        return baseNeutronRate;
-    }
-
-    public double getIdealHeat() {
-        return idealHeat;
+    public FuelTraits getTraits() {
+        return traits;
     }
 
     @Override
     public void appendTooltip(ItemStack stack, @Nullable Level level, List<Component> lines) {
-        lines.add(Component.translatable("tooltip.dustandash.maxDurability"));
-        lines.add(Component.literal(String.valueOf(stack.getMaxDamage())));
-        lines.add(Component.translatable("tooltip.dustandash.baseHeatRate"));
-        lines.add(Component.literal(String.valueOf(baseHeatRate)));
-        lines.add(Component.translatable("tooltip.dustandash.baseNeutronRate"));
-        lines.add(Component.literal(String.valueOf(baseNeutronRate)));
-        lines.add(Component.translatable("tooltip.dustandash.idealHeat"));
-        lines.add(Component.literal(String.valueOf(idealHeat)));
+        addLine(lines, "maxDurability", String.valueOf(stack.getMaxDamage()));
+        addLine(lines, "heatOutput", percent(traits.heat()));
+        addLine(lines, "neutronOutput", percent(traits.neutrons()));
+        addLine(lines, "idealTemperature", Math.round(ReactorBalance.idealDegrees(traits)) + " ℃");
+    }
+
+    static void addLine(List<Component> lines, String name, String value) {
+        lines.add(Component.translatable("tooltip.dustandash." + name));
+        lines.add(Component.literal(value));
+    }
+
+    static String percent(double value) {
+        return Math.round(value * 100) + "%";
     }
 }

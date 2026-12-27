@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "dustandash:crushed_seeds"
+    },
+    {
+      "item": "dustandash:dust_with_energy"
+    }
+  ],
+  "result": {
+    "item": "dustandash:lamp_flower"
+  }
+}

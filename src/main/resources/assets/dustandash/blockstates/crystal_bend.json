@@ -1,0 +1,63 @@
+{
+  "multipart": [
+    {
+      "apply": {"model": "dustandash:block/crystal_bend"}
+    },
+    {
+      "when": {
+        "OR": [
+          {"facing": "down"},
+          {"facing": "north|south|west|east", "turn": "0"}
+        ]
+      },
+      "apply": {"model": "dustandash:block/crystal_bend_neck", "x": 90}
+    },
+    {
+      "when": {
+        "OR": [
+          {"facing": "up"},
+          {"facing": "north|south|west|east", "turn": "1"}
+        ]
+      },
+      "apply": {"model": "dustandash:block/crystal_bend_neck", "x": 270}
+    },
+    {
+      "when": {
+        "OR": [
+          {"facing": "north"},
+          {"facing": "down|up", "turn": "0"},
+          {"facing": "west|east", "turn": "2"}
+        ]
+      },
+      "apply": {"model": "dustandash:block/crystal_bend_neck"}
+    },
+    {
+      "when": {
+        "OR": [
+          {"facing": "south"},
+          {"facing": "down|up", "turn": "1"},
+          {"facing": "west|east", "turn": "3"}
+        ]
+      },
+      "apply": {"model": "dustandash:block/crystal_bend_neck", "y": 180}
+    },
+    {
+      "when": {
+        "OR": [
+          {"facing": "west"},
+          {"facing": "down|up|north|south", "turn": "2"}
+        ]
+      },
+      "apply": {"model": "dustandash:block/crystal_bend_neck", "y": 270}
+    },
+    {
+      "when": {
+        "OR": [
+          {"facing": "east"},
+          {"facing": "down|up|north|south", "turn": "3"}
+        ]
+      },
+      "apply": {"model": "dustandash:block/crystal_bend_neck", "y": 90}
+    }
+  ]
+}

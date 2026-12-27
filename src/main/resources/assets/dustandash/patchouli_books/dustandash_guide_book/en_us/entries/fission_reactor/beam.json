@@ -1,0 +1,34 @@
+{
+  "name": "Leading Neutrons Out",
+  "icon": "dustandash:neutron_guide",
+  "category": "dustandash:fission_reactor",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Neutrons that leave the core are lost outside the walls. Replace a wall block with a $(item)Neutron Port$() that faces outward, and they leave as a beam.$(br2)A port fits into the sides, the top and the bottom, but not into the frame. Several ports share the neutrons evenly. The controller shows how many neutrons are taken."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dustandash:crafting/neutron_port",
+      "recipe2": "dustandash:crafting/neutron_guide"
+    },
+    {
+      "type": "patchouli:image",
+      "title": "Where a Beam Goes",
+      "images": ["dustandash:patchouli_books/dustandash_guide_book/imgs/fr_neutron_beam.png"],
+      "text": "From the top: guides, a gap of three blocks, water, a crystal bend."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(thing)Guides$(): straight on, without loss. A beam is at most 64 blocks long.$(br)$(thing)Gaps$(): 2% lost per block; no more than 3 in a row. Stone and metal do not stop neutrons.$(br)$(thing)Water and ice$(): stop them at once.$(br)$(thing)Bends$(): only a $(item)Crystal Bend$() leads around a corner; 80% remain.$(br2)In a gap the beam hurts whoever stands in it, and armor does not help."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dustandash:crafting/crystal_bend"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "One opening of a $(item)Crystal Bend$() faces the block it is placed against, the other finds a neighboring device. Use it with an empty hand to turn the second one.$(br2)A beam ends in a $(l:fission_reactor/neutron_container)Neutron Container$(/l), a $(l:fission_reactor/neutron)Bombardment Chamber$(/l) or a $(l:fission_reactor/neutron_ray)Death Ray$(/l). All take neutrons at the back; the first two pass on at the front what is left over."
+    }
+  ]
+}

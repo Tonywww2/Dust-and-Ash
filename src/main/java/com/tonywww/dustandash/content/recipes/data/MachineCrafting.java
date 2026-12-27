@@ -102,6 +102,115 @@ final class MachineCrafting {
             .define('E', ReactorBlocks.FISSION_REACTOR_CASING)
             .save(out, "crafting/fission_reactor_interface");
 
+        shaped(ReactorBlocks.NEUTRON_PORT)
+            .pattern(" A ", "BCB", " A ")
+            .define('A', commonTag("ingots/nickel"))
+            .define('B', MaterialItems.GLASS_CONTAINER)
+            .define('C', ReactorBlocks.FISSION_REACTOR_CASING)
+            .save(out, "crafting/neutron_port");
+
+        // As in reality: glass with a coat of nickel, which reflects slow neutrons.
+        shaped(ReactorBlocks.NEUTRON_GUIDE, 8)
+            .pattern("ABA", "B B", "ABA")
+            .define('A', Items.GLASS)
+            .define('B', commonTag("ingots/nickel"))
+            .save(out, "crafting/neutron_guide");
+
+        shaped(ReactorBlocks.CRYSTAL_BEND, 2)
+            .pattern("AB", "BA")
+            .define('A', ReactorBlocks.NEUTRON_GUIDE)
+            .define('B', Items.QUARTZ)
+            .save(out, "crafting/crystal_bend");
+
+        shaped(ReactorBlocks.NEUTRON_CONTAINER)
+            .pattern("A A", "BCB", "ABA")
+            .define('A', ReactorBlocks.FISSION_REACTOR_CASING)
+            .define('B', commonTag("ingots/nickel"))
+            .define('C', MaterialItems.GLASS_CONTAINER)
+            .save(out, "crafting/neutron_container");
+
+        shaped(ReactorBlocks.LIGHT_NEUTRON_CONTAINER)
+            .pattern("ABA", " C ")
+            .define('A', MaterialItems.SOUL_OF_LIGHT)
+            .define('B', ReactorBlocks.NEUTRON_CONTAINER)
+            .define('C', ElementItems.ETERNAL_LIGHT_CRYSTAL)
+            .save(out, "crafting/light_neutron_container");
+
+        shaped(ReactorBlocks.VOID_NEUTRON_CONTAINER)
+            .pattern("ABA", " C ")
+            .define('A', MaterialItems.PURE_DARKNESS)
+            .define('B', ReactorBlocks.LIGHT_NEUTRON_CONTAINER)
+            .define('C', ElementItems.VOID_CRYSTAL)
+            .save(out, "crafting/void_neutron_container");
+
+        shaped(ReactorBlocks.BOMBARDMENT_CHAMBER)
+            .pattern("ABA", "CDC", "AEA")
+            .define('A', ReactorBlocks.FISSION_REACTOR_CASING)
+            .define('B', commonTag("ingots/nickel"))
+            .define('C', MaterialItems.GLASS_CONTAINER)
+            .define('D', MaterialItems.REACTION_CHAMBER)
+            .define('E', MaterialItems.BASIC_MACHINE_FRAME)
+            .save(out, "crafting/bombardment_chamber");
+
+        shaped(ReactorBlocks.DEATH_RAY)
+            .pattern("ABA", "CDC", "AEA")
+            .define('A', ReactorBlocks.FISSION_REACTOR_CASING)
+            .define('B', ElementItems.FOREVER_DARK_CRYSTAL)
+            .define('C', MaterialItems.TITANIUM_TUNGSTEN_ALLOY)
+            .define('D', ReactorBlocks.CRYSTAL_BEND)
+            .define('E', MaterialItems.BASIC_MACHINE_FRAME)
+            .save(out, "crafting/death_ray");
+
+        shaped(ReactorItems.NEUTRON_RAY_GUN)
+            .pattern("ABC", " DC")
+            .define('A', ReactorBlocks.CRYSTAL_BEND)
+            .define('B', ReactorBlocks.NEUTRON_GUIDE)
+            .define('C', MaterialItems.TITANIUM_TUNGSTEN_ALLOY)
+            .define('D', ReactorBlocks.NEUTRON_CONTAINER)
+            .save(out, "crafting/neutron_ray_gun");
+
+        shaped(ReactorItems.LIGHT_CELL)
+            .pattern("ABA", " C ")
+            .define('A', MaterialItems.SOUL_OF_LIGHT)
+            .define('B', MaterialItems.GLASS_CONTAINER)
+            .define('C', ElementItems.ETERNAL_LIGHT_CRYSTAL)
+            .save(out, "crafting/light_neutron_cell");
+
+        shaped(ReactorItems.VOID_CELL)
+            .pattern("ABA", " C ")
+            .define('A', MaterialItems.PURE_DARKNESS)
+            .define('B', ReactorItems.LIGHT_CELL)
+            .define('C', ElementItems.VOID_CRYSTAL)
+            .save(out, "crafting/void_neutron_cell");
+
+        shaped(ReactorItems.ACTIVATION_AMPLIFIER)
+            .pattern("ABA", "BCB", "ABA")
+            .define('A', commonTag("ingots/nickel"))
+            .define('B', commonTag("ingots/uranium"))
+            .define('C', Items.QUARTZ)
+            .save(out, "crafting/activation_amplifier");
+
+        // As in reality: lead holds back what activates matter.
+        shaped(ReactorItems.ACTIVATION_FILTER)
+            .pattern("ABA", "BCB", "ABA")
+            .define('A', commonTag("ingots/nickel"))
+            .define('B', commonTag("ingots/lead"))
+            .define('C', Items.QUARTZ)
+            .save(out, "crafting/activation_filter");
+
+        shaped(ReactorItems.STEERING_CRYSTAL)
+            .pattern(" A ", "ABA", " A ")
+            .define('A', ReactorBlocks.CRYSTAL_BEND)
+            .define('B', Items.ENDER_EYE)
+            .save(out, "crafting/steering_crystal");
+
+        shaped(ReactorItems.BEAM_COLLIMATOR)
+            .pattern("AAA", "BCB", "AAA")
+            .define('A', commonTag("ingots/nickel"))
+            .define('B', ReactorBlocks.NEUTRON_GUIDE)
+            .define('C', Items.QUARTZ)
+            .save(out, "crafting/beam_collimator");
+
         shaped(MachineBlocks.INTEGRATED_BLOCK)
             .pattern("ABA", "CDC", "CEC")
             .define('A', commonTag("ingots/iron"))
@@ -177,6 +286,14 @@ final class MachineCrafting {
             .input(MachineItems.PLACEHOLDER)
             .input(MaterialItems.REDSTONE_VACUUM_TUBE)
             .save(out, "crafting/position_selector");
+
+        shaped(ReactorItems.REACTOR_SIMULATOR)
+            .pattern("SGS", "SVS", "SCS")
+            .define('S', MaterialItems.ASH_STEEL_INGOT)
+            .define('G', commonTag("glass"))
+            .define('V', MaterialItems.REDSTONE_VACUUM_TUBE)
+            .define('C', Items.COMPARATOR)
+            .save(out, "crafting/reactor_simulator");
 
         shaped(ReactorItems.U235_FUEL)
             .pattern("ABA", "ADA", "CBC")

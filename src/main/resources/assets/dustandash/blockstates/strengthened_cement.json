@@ -1,6 +1,14 @@
 {
   "variants": {
     "": {"model": "dustandash:block/strengthened_cement"}
+  },
+  "athena:loader": "athena:ctm",
+  "connect_to": {"type": "sameBlock"},
+  "ctm_textures": {
+    "particle": "dustandash:block/strengthened_cement",
+    "center": "dustandash:block/ctm/strengthened_cement/center",
+    "vertical": "dustandash:block/ctm/strengthened_cement/vertical",
+    "horizontal": "dustandash:block/ctm/strengthened_cement/horizontal",
+    "empty": "dustandash:block/ctm/strengthened_cement/empty"
   }
-
 }

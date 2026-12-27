@@ -1,0 +1,28 @@
+{
+  "type": "dustandash:integrate",
+  "ingredients": [
+    {
+      "item": "dustandash:ash_steel_ingot"
+    },
+    {
+      "item": "dustandash:ash_steel_ingot"
+    },
+    {
+      "item": "dustandash:ash_steel_ingot"
+    },
+    {
+      "item": "dustandash:glass_container"
+    },
+    {
+      "item": "dustandash:redstone_vacuum_tube"
+    },
+    {
+      "item": "dustandash:ash_steel_heavy_plate"
+    }
+  ],
+  "level": 1,
+  "output": {
+    "count": 1,
+    "item": "dustandash:ash_steel_melee_illumiarm"
+  }
+}

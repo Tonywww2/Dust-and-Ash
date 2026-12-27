@@ -1,0 +1,25 @@
+{
+  "type": "dustandash:integrate",
+  "ingredients": [
+    {
+      "item": "dustandash:reproduce_dust"
+    },
+    {
+      "item": "dustandash:reproduce_dust"
+    },
+    {
+      "item": "dustandash:glass_container"
+    },
+    {
+      "item": "minecraft:string"
+    },
+    {
+      "item": "dustandash:dust_with_energy"
+    }
+  ],
+  "level": 1,
+  "output": {
+    "count": 1,
+    "item": "dustandash:reproduce_core"
+  }
+}

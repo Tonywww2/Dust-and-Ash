@@ -1,5 +1,6 @@
 package com.tonywww.dustandash.content.data;
 
+import com.tonywww.dustandash.content.illumiarm.IllumiarmBlocks;
 import com.tonywww.dustandash.content.machine.MachineBlocks;
 import com.tonywww.dustandash.content.material.MaterialBlocks;
 import com.tonywww.dustandash.content.reactor.ReactorBlocks;
@@ -32,6 +33,14 @@ public final class BlockLootData {
         ReactorBlocks.FISSION_REACTOR_COOLING_CELL,
         ReactorBlocks.FISSION_REACTOR_FUEL_CELL,
         ReactorBlocks.FISSION_REACTOR_INTERFACE,
+        ReactorBlocks.NEUTRON_PORT,
+        ReactorBlocks.NEUTRON_GUIDE,
+        ReactorBlocks.CRYSTAL_BEND,
+        ReactorBlocks.NEUTRON_CONTAINER,
+        ReactorBlocks.LIGHT_NEUTRON_CONTAINER,
+        ReactorBlocks.VOID_NEUTRON_CONTAINER,
+        ReactorBlocks.BOMBARDMENT_CHAMBER,
+        ReactorBlocks.DEATH_RAY,
         MachineBlocks.INTEGRATED_BLOCK,
         MachineBlocks.INTEGRATED_FRAME_1,
         MachineBlocks.INTEGRATED_FRAME_2,
@@ -54,6 +63,8 @@ public final class BlockLootData {
             new LootFile("minecraft:block", 1).item(block, 1).save(out, path(block));
         }
         new LootFile("minecraft:block", 1).save(out, path(WorldBlocks.DUST));
+        // What it drops depends on what it has grown, so that the block itself says it.
+        new LootFile("minecraft:block", 1).save(out, path(IllumiarmBlocks.LAMP_FLOWER));
     }
 
     private static String path(Supplier<Block> block) {

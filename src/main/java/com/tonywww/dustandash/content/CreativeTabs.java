@@ -2,6 +2,8 @@ package com.tonywww.dustandash.content;
 
 import com.tonywww.dustandash.content.boss.Chapter;
 import com.tonywww.dustandash.content.equipment.EquipmentItems;
+import com.tonywww.dustandash.content.illumiarm.IllumiarmBlocks;
+import com.tonywww.dustandash.content.illumiarm.IllumiarmItems;
 import com.tonywww.dustandash.content.machine.MachineBlocks;
 import com.tonywww.dustandash.content.machine.MachineItems;
 import com.tonywww.dustandash.content.material.ElementItems;
@@ -16,6 +18,7 @@ import net.minecraft.world.level.ItemLike;
 
 import java.util.List;
 import java.util.function.Supplier;
+import java.util.stream.Stream;
 
 /** The mod's creative tabs and what they show, in display order. */
 final class CreativeTabs {
@@ -57,7 +60,9 @@ final class CreativeTabs {
         EquipmentItems.NANO_MACHINE, ReactorItems.REFINED_URANIUM, ReactorItems.EMPTY_FUEL_CONTAINER, ReactorItems.U235_FUEL,
         ReactorItems.U235_FUEL_METAL, ReactorItems.U235_FUEL_LIFE, ReactorItems.U235_FUEL_ORDER, ReactorItems.U235_FUEL_FIRE,
         ReactorItems.U235_FUEL_EARTH, ReactorItems.BASIC_COOLING, ReactorItems.COOLING_TIER_1, ReactorItems.COOLING_TIER_2,
-        ReactorItems.COOLING_TIER_3, Chapter.BOOK);
+        ReactorItems.COOLING_TIER_3, ReactorItems.REACTOR_SIMULATOR, Chapter.BOOK, ReactorItems.NEUTRON_RAY_GUN,
+        ReactorItems.LIGHT_CELL, ReactorItems.VOID_CELL, ReactorItems.ACTIVATION_AMPLIFIER, ReactorItems.ACTIVATION_FILTER,
+        ReactorItems.STEERING_CRYSTAL, ReactorItems.BEAM_COLLIMATOR);
 
     private static final List<Supplier<? extends ItemLike>> BLOCKS = List.of(
         WorldBlocks.DUST_SOURCE, WorldBlocks.DUST, MachineBlocks.INTEGRATED_BLOCK, MaterialBlocks.ENERGIZED_COBBLESTONE,
@@ -69,7 +74,12 @@ final class CreativeTabs {
         MaterialBlocks.COOLED_MAGMA_BLOCK, MaterialBlocks.NETHERITE_MUD, MaterialBlocks.COBBLESTONE_WITH_MOSS,
         MaterialBlocks.STRENGTHENED_CEMENT, MaterialBlocks.BRACKET, ReactorBlocks.FISSION_REACTOR_CONTROLLER,
         ReactorBlocks.FISSION_REACTOR_CASING, ReactorBlocks.FISSION_REACTOR_COOLING_CELL, ReactorBlocks.FISSION_REACTOR_FUEL_CELL,
-        ReactorBlocks.FISSION_REACTOR_INTERFACE);
+        ReactorBlocks.FISSION_REACTOR_INTERFACE, ReactorBlocks.NEUTRON_PORT, ReactorBlocks.NEUTRON_GUIDE, ReactorBlocks.CRYSTAL_BEND,
+        ReactorBlocks.NEUTRON_CONTAINER, ReactorBlocks.LIGHT_NEUTRON_CONTAINER, ReactorBlocks.VOID_NEUTRON_CONTAINER,
+        ReactorBlocks.BOMBARDMENT_CHAMBER, ReactorBlocks.DEATH_RAY);
+
+    private static final List<Supplier<? extends ItemLike>> ILLUMIARM = Stream.of(IllumiarmItems.BODIES, IllumiarmItems.PARTS, List.of(IllumiarmBlocks.LAMP_FLOWER))
+        .<Supplier<? extends ItemLike>>flatMap(List::stream).toList();
 
     private CreativeTabs() {
     }
@@ -78,5 +88,6 @@ final class CreativeTabs {
         PlatformRegistry.creativeTab("dust_tab", "creativetab.dust_tab", WorldItems.HAND_VACUUM, DUST);
         PlatformRegistry.creativeTab("ash_tab", "creativetab.ash_tab", MaterialItems.ASH, ASH);
         PlatformRegistry.creativeTab("blocks_tab", "creativetab.blocks_tab", MachineBlocks.INTEGRATED_BLOCK, BLOCKS);
+        PlatformRegistry.creativeTab("illumiarm_tab", "creativetab.illumiarm_tab", IllumiarmItems.ASH_STEEL_ILLUMIARM, ILLUMIARM);
     }
 }

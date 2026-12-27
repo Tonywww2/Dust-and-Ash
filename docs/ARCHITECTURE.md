@@ -6,7 +6,7 @@
 - `core`：机器、菜单、配方、文本和数据生成的公共框架，不认识任何具体内容。
 - `api`：给其他模组用的接口，不提到任何具体内容。
 - `content`：模组的内容，按主题分模块。
-- `compat`：与其他模组的联动（JEI 和 Patchouli）。
+- `compat`：与其他模组的联动（JEI、Patchouli，以及 Mekanism 和 NuclearCraft 的辐射），以及从配方里算出配方页要画的内容（`compat.recipe`）。
 - `dev`：只在开发环境存在的代码：游戏内测试和数据生成的入口。发行包不含它。
 
 各版本怎样构建、资源怎样转换，见 [多版本构建](MULTIVERSION.md)。
@@ -23,7 +23,7 @@
 | 3 机器 | 开放 | `core.machine` + `platform.machine` | 机器方块、方块实体、库存、物品与能量接口 |
 | 4 菜单 | 开放 | `core.gui` + `platform.gui`，`core.Core` | 菜单基类；框架的启动 |
 | 5a 材料 | 开放 | `content.material` | 材料、元素尘、标签；其他内容都可以使用 |
-| 5b 内容 | **封闭** | `content.world`，`content.boss`，`content.machine`，`content.reactor`，`content.equipment` + `platform.equipment` | 尘与吸尘器；最终 Boss（`content.boss.rules` 是不依赖游戏的战斗规则，`content.boss` 把它放进世界）；机器；裂变反应堆；武器、工具、盔甲、饰品 |
+| 5b 内容 | **封闭** | `content.world`，`content.boss`，`content.machine`，`content.reactor`，`content.equipment` + `platform.equipment`，`content.illumiarm` + `platform.illumiarm` | 尘与吸尘器；最终 Boss（`content.boss.rules` 是不依赖游戏的战斗规则，`content.boss` 把它放进世界）；机器；裂变反应堆（`content.reactor.rules` 是不依赖游戏的堆芯规则，控制器和 `content.reactor.simulator` 都用它；`content.reactor.beam` 是中子束和它经过的方块，`content.reactor.chamber` 是轰击仓，`content.reactor.ray` 是死光、射线枪和它们的射线，`content.reactor.radiation` 是放射性）；光杵（`content.illumiarm.rules` 是不依赖游戏的光能、命中、印记和装配规则）；武器、工具、盔甲、饰品 |
 | 5c 目录 | 开放 | `content.recipes`，`content` + `content.data` | 全部配方；启动各内容模块、注册顺序、创造栏、标签、战利品、进度 |
 | 6 外层 | 开放 | `compat` + `platform.compat`，`dev` + `platform.dev`，`DustAndAsh` + `platform.ModEntrypoint` | 联动、测试、启动 |
 
@@ -55,7 +55,7 @@
 
 1. 加载器创建 `platform.ModEntrypoint`。它绑定各平台类的事件，然后调用 `DustAndAsh.init()`。
 2. `Core.bootstrap()`、`Content.bootstrap()`、`Compat.bootstrap()` 依次启动框架、内容、联动；开发环境里再启动 `dev.Dev`（游戏内测试）。
-3. `Content` 按固定顺序启动内容模块：`Materials`、`World`、`Machines`、`Reactor`、`Equipment`、`Boss`、`CreativeTabs`。每个模块的启动类触发本模块的声明，并在客户端启动自己的 `client` 包。
+3. `Content` 按固定顺序启动内容模块：`Materials`、`World`、`Machines`、`Reactor`、`Equipment`、`Boss`、`Illumiarm`、`CreativeTabs`。每个模块的启动类触发本模块的声明，并在客户端启动自己的 `client` 包。
 4. `ModEntrypoint` 最后注册配置文件，并把收集到的注册项交给加载器。
 
 方块和物品的注册顺序写在 `content.RegistrationOrder`，与重构前完全相同。它决定数字 ID 和各处列表里的先后，代码换位置时不要改它。没有写进去的新条目排在最后；需要固定次序时，把名称加到对应列表的末尾。
@@ -66,16 +66,18 @@
 | --- | --- | --- |
 | `platform` | `Platform`、`PlatformIdentifier`、`PlatformRegistry`、`PlatformConfig`、`PlatformEvents`、`OutsideWord` | 环境查询、标识符、注册、配置、公共事件，“园外”这个词 |
 | `platform.item` | `PlatformItem`、`PlatformItemData`、`PlatformItems`、`PlatformBlocks`、`UseStyle` | 物品基类、物品上的数据、方块属性、使用动作 |
-| `platform.entity`、`platform.player`、`platform.level` | `PlatformEntity`、`PlatformMonster`、`PlatformEntities`、`PlatformEntityEvents`、`StatusEffect`、`PlatformPlayers`、`PlatformPlayerEvents`、`PlatformLevels`、`PlatformLevelEvents` | 实体、分部位受击的怪物、伤害、状态效果、玩家、世界操作，以及它们的事件 |
+| `platform.entity`、`platform.player`、`platform.level` | `PlatformEntity`、`PlatformMonster`、`PlatformEntities`、`PlatformEntityEvents`、`StatusEffect`、`PlatformPlayers`、`PlatformPlayerEvents`、`PlatformLevels`、`PlatformLevelEvents`、`PlatformPlantBlock` | 实体、分部位受击的怪物、伤害、状态效果、玩家、世界操作、种在地上的方块，以及它们的事件 |
 | `platform.data`、`platform.network` | `PlatformNbt`、`PlatformLoot`、`PlatformRegistryAccess`、`PlatformData`、`PlatformNetwork` | NBT、战利品、注册表访问、数据包里的文件、网络消息 |
 | `platform.recipe` | `PlatformRecipes`、`PlatformIngredient`、`PlatformOutput` | 机器配方的注册、查找、同步，原料与产物 |
 | `platform.machine` | `PlatformBlockEntity`、`PlatformMachineBlock`、`PlatformCapabilities`、`ItemStackHandler`、`EnergyStorage` | 方块实体生命周期、菜单打开、物品与能量接口 |
-| `platform.gui`、`platform.client`、`platform.client.gui` | `PlatformMenus`、`PlatformClient`、`PlatformView`、`WorldShape`、`BlockTextures`、`Outside`、`OutsideIcon`、`OutsideText`、`Squares`、`PlatformSounds`、`ClientHooks`、`Canvas`、`PlatformPicture`、`PlatformScreen`、`PlatformPlainScreen` | 菜单、屏幕、渲染、雾与镜头、提示、HUD |
+| `platform.gui`、`platform.client`、`platform.client.gui` | `PlatformMenus`、`PlatformClient`、`PlatformKeys`、`PlatformView`、`WorldShape`、`BlockTextures`、`Outside`、`OutsideIcon`、`OutsideText`、`Squares`、`PlatformSounds`、`ClientHooks`、`Canvas`、`PlatformPicture`、`PlatformScreen`、`PlatformPlainScreen` | 菜单、屏幕、按键、渲染、雾与镜头、提示、HUD |
 | `platform.equipment` | `PlatformEquipment`、`PlatformSword`、`PlatformGeoSword`、`PlatformCurio`、`ArmorSet`、`ToolTier` | 工具、盔甲、GeckoLib 武器、Curios 饰品 |
+| `platform.illumiarm` | `PlatformIllumiarm`、`PlatformCombat`、`IllumiarmRendering`（`client`） | 光杵物品的基类、战斗里因版本而异的几件事、GeckoLib 渲染 |
 | `platform.datagen` | `PlatformDatagen`、`DataFormat` | 数据生成，仅 Forge 1.20.1 编译 |
-| `platform.dev` | `PlatformGameTests`、`GameTestContext` | 游戏内测试 |
+| `platform.dev` | `PlatformGameTests`、`GameTestContext`、`PlatformTestPlayers` | 游戏内测试 |
 | `platform.compat.jei` | `DustAndAshJei` | JEI 插件；页面内容在 `compat.jei` |
 | `platform.compat.patchouli` | `PlatformBooks`、`PlatformBookPage` | 指南书：打开、在书页上画东西、整页自己画；内容在 `compat.patchouli` |
+| `platform.compat.radiation` | `ForeignRadiation` | 把放射性交给 Mekanism 或 NuclearCraft。用反射调用，不需要编译依赖；调用失败时记一条日志，改用本模组自己的放射性 |
 
 业务代码遇到版本差异时，在对应的平台类里加一个各版本签名相同的方法，再从业务代码调用它。不要把条件注释写进业务代码。
 
@@ -88,10 +90,15 @@
 - **无人执笔的一章**（蚀空的手册里的黑页）：玩家读到哪里由 `content.boss.Chapter` 记在进度里；页面内容在 `ChapterPages`，步骤图在 `ChapterFigures`，字怎样定下来在 `Verse`，文字在语言文件的 `dustandash.unwritten.*`。有 Patchouli 时黑页长在指南书的条目后面（`compat.patchouli.ChapterBook`），没有时用 `ChapterScreen`。
 - **园外之隙**（打赢 Boss 的饰品）：哪些方块归园外由 `OutsideGround` 记，伤害的累计和结算在 `OutsideEntity`，何时展开在 `OutsideRift`，都在 `content.equipment.curio`；裂口画在 `content.equipment.client.OutsideShape`，被覆盖的方块由同一个包里的 `OutsideField` 合并所有园外后一次画完，数值在 `EquipmentConfig`。实体标签 `dustandash:outside_rift_immune` 里的目标完全不受它影响，默认只有 Boss。
 - **园外的画面**：由 `platform.client.Outside` 的着色器实时算出。物品图标要露出园外时，把贴图里那一块留成透明，模型的父级写 `dustandash:outside_icon`（`platform.client.OutsideIcon`）。文字里的“园外”只有取自 `platform.OutsideWord` 的才露出园外：译文给它留一个参数的位置，代码把 `OutsideWord.get()` 作为参数传进去，指南书的正文写 `$(dustandash:outside)$()`；直接写在译文里的只是普通文字，`OutsideWordTest` 会报错。它的标记是字体 `dustandash:outside`，`platform.client.OutsideText` 见到这个字体，就在后面垫上字体 `dustandash:outside_behind` 的图案。
+- **光杵**：部件的数值都在数据文件 `data/dustandash/illumiarm/` 里，由 `content.illumiarm.part.Parts` 读取并发给玩家；写法和给其他模组的接口（`api.IllumiarmApi`）见 [光杵](ILLUMIARM.md)，所有光杵共用的规则在 `IllumiarmConfig`。算法在 `rules/`，规则测试直接跑它，包括平衡表里的伤害。`combat/` 把它放进世界：每个玩家的战斗由 `Fighter` 记，按键经 `InputPacket` 送来，伤害都走 `Hits`，印记和反应在 `Marks`，两种形态的动作是 `PierceForm` 和 `BladeForm`。花瓣的时机和效果在 `petal/`，灯花在 `flower/`。物品上装了什么由 `Loadout` 读写。加新部件时，先写数据文件，再在 `IllumiarmItems`、`content/recipes/data/IllumiarmRecipes.java` 和两个语言文件里加上它。
 - **配方**：改 `content/recipes/data/` 里对应的类，然后运行 `:1.20.1-forge:runData`。`src/generated` 里的文件不要手改。
 - **标签、战利品、进度**：改 `content/data/` 里的类，同样要运行 `runData`。
-- **配置项**：写在所属模块的配置类（`WorldConfig`、`MachineConfig`、`ReactorConfig`、`EquipmentConfig`、`BossConfig`）。同名的配置表可以由几个模块共用。
-- **音效**：在所属模块的声明类（`EquipmentSounds`、`MachineSounds`、`WorldSounds`、`BossSounds`）里用 `ModSounds.register(名称)` 声明，在 `sounds.json` 里写两条：`名称` 是本模组的声音文件（单声道 Ogg Vorbis），`legacy.名称` 是它取代的原版音效，客户端配置 `useLegacySounds` 为 true 时播放后者。以前没有声音的时刻，后者的 `sounds` 是空列表，此时什么都不播放。字幕写进两个语言文件。
+- **JEI 页面**：机器的四种页面在 `compat.jei.RecipeViews`，轰击仓的在 `BombardmentView`，每个剂量一页，光杵的三种在 `IllumiarmViews`（内容来自服务器发来的部件文件，JEI 启动后才到，所以到了再补上），小图标在 `Icons`。页面用图形说明做法，只写数字和秒数，别的话放进鼠标提示；光杵的页面例外，它写的就是部件的说明。要从配方里算的东西放在 `compat.recipe`：它不依赖客户端，游戏内测试能检查，例如 `CuttingPlan` 算出铣床切哪种料、动哪些格子。物品图标上的标记用 `PlatformClient.itemMark`。
+- **连接纹理**：装了 Athena 时，方块状态文件里 `athena:loader`、`connect_to` 和 `ctm_textures` 三项让同类方块连成一片；没装时游戏忽略它们，照 `variants` 显示。四个版本共用一份文件，不需要代码。贴图放在 `textures/block/ctm/<方块>/`：`vertical` 上下相连，`horizontal` 左右相连，`center` 四边相连而缺一角，`empty` 完全相连，单独一块时用 `particle`。Athena 把一面分成四块，各取一张贴图的一角，所以五张贴图正中的两行两列要一致。它不认方向和状态，会转向或会变样的方块不能这样写。`ConnectedTextureTest` 检查这些规则。
+- **接收中子的方块**：方块实体实现 `content.reactor.beam.NeutronReceiver`，用不完的中子由它自己用 `NeutronBeam.send` 送往下一格；只传导的方块实现 `NeutronMirror`。中子束在一刻之内走完全程，途中不存东西。界面上的大数字用 `core.gui.WideNumbers` 发送，因为菜单的数据槽只有 16 位。
+- **中子射线**：走哪条路由 `content.reactor.ray.NeutronRay` 算，伤到谁、伤多少在 `RayStrike` 和 `RayPower`，两种武器共用；看得见的射线是实体 `NeutronRayEntity`，只在客户端画。击中后的放射性一律交给 `content.reactor.radiation.Radioactivity`，其他模组要接管时调用 `Radioactivity.handle`。能装中子的物品实现 `content.reactor.chamber.NeutronStore`，轰击仓就会给它充能。
+- **配置项**：写在所属模块的配置类（`WorldConfig`、`MachineConfig`、`ReactorConfig`、`EquipmentConfig`、`BossConfig`、`IllumiarmConfig`）。同名的配置表可以由几个模块共用。
+- **音效**：在所属模块的声明类（`EquipmentSounds`、`MachineSounds`、`WorldSounds`、`BossSounds`、`IllumiarmSounds`）里用 `ModSounds.register(名称)` 声明，在 `sounds.json` 里写两条：`名称` 是本模组的声音文件（单声道 Ogg Vorbis），`legacy.名称` 是它取代的原版音效，客户端配置 `useLegacySounds` 为 true 时播放后者。以前没有声音的时刻，后者的 `sounds` 是空列表，此时什么都不播放。字幕写进两个语言文件。
 - **网络消息**：参照 `content/machine/sender/ItemSenderSavePacket.java`，由模块的启动类触发注册。
 - **测试**：在 `dev/gametest/` 里用 `PlatformGameTests.register(名称, 最长刻数, 方法)` 声明，再加进 `ModGameTests`。
 
@@ -108,7 +115,7 @@
 | `platform.DustAndAshConfig` | 各模块的 `WorldConfig`、`MachineConfig`、`ReactorConfig`、`EquipmentConfig` |
 | `block.custom`、`block.entity`、`menu`、`screen` | `content.machine.{ash, centrifuge, integrated, ionizer, milling, sender}`、`content.reactor`；屏幕在各自的 `client` 子包 |
 | `block.entity.BasicMachineEntity`、`DroppableInventory`、`menu.AbstractMachineMenu` 等公共基类 | `core.machine`、`core.gui`；`AbstractHorizontalMachineBlock` 改名为 `MachineBlock` |
-| `block.entity.FissionReactor` 里的反应堆计算 | `content.reactor.simulation` |
+| `block.entity.FissionReactor` 里的反应堆计算 | `content.reactor.rules`，读写世界的部分在 `content.reactor.simulation` |
 | `item`、`entity`、`cooldown`、`damage`、`game` | 武器 `content.equipment.weapon`，饰品 `content.equipment.curio`，其他装备 `content.equipment.utility`，吸尘器与天气结晶 `content.world`，方位选择器 `content.machine.sender` |
 | `item.FissionReactor` 的各种燃料和冷却剂类 | `content.reactor.item` 的 `FissionReactorFuelUnit`、`FissionReactorCoolingUnit`，数值在 `ReactorItems` |
 | `data.recipes` | 各机器的包；公共部分在 `core.recipe`、`platform.recipe` |

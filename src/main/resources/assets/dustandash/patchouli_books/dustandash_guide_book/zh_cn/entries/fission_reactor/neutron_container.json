@@ -1,0 +1,28 @@
+{
+  "name": "储存中子",
+  "icon": "dustandash:neutron_container",
+  "category": "dustandash:fission_reactor",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(item)中子容器$()可以储存 67,108,864 个中子。中子从后方流入，从前方流出；前方的设备需要多少，便流出多少。$(br2)容器没有盖子，重力足以留住这些缓慢的中子。比较器读取存量。破坏容器会失去其中的中子。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dustandash:crafting/neutron_container"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "自由的中子会衰变。中子容器中的存量每 10 分钟减少一半，附近没有人时也是如此。$(br2)每衰变 51,200 个中子，容器中留下一个$(l:material/electron)电子$(/l)与一个氢，可以取出。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "光让事物保持形状。$(item)光衬中子容器$()以光为内衬，存量每 100 分钟才减少一半。$(br2)没有形状的东西，也就无从失去形状。$(item)无形中子容器$()以$(l:fission_reactor/neutron)无之结晶$(/l)为内衬，其中的中子不再衰变。$(br2)三种容器的容量相同。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dustandash:crafting/light_neutron_container",
+      "recipe2": "dustandash:crafting/void_neutron_container"
+    }
+  ]
+}

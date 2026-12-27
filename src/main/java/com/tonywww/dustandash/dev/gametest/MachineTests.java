@@ -36,8 +36,8 @@ import java.util.function.Supplier;
 final class MachineTests {
     private static final List<Supplier<Block>> MACHINES = List.of(
         MachineBlocks.INTEGRATED_BLOCK, MachineBlocks.ASH_COLLECTOR, MachineBlocks.MILLING_MACHINE, MachineBlocks.CENTRIFUGE, MachineBlocks.IONIZER,
-        MachineBlocks.ITEM_SENDER, MachineBlocks.AUTOMATIC_MILLING_RECYCLER, ReactorBlocks.FISSION_REACTOR_CONTROLLER,
-        ReactorBlocks.FISSION_REACTOR_INTERFACE);
+        MachineBlocks.ITEM_SENDER, MachineBlocks.AUTOMATIC_MILLING_RECYCLER, ReactorBlocks.FISSION_REACTOR_INTERFACE,
+        ReactorBlocks.BOMBARDMENT_CHAMBER);
 
     private MachineTests() {
     }

@@ -1,0 +1,51 @@
+{
+  "type": "dustandash:bombardment",
+  "additions": [],
+  "material": {
+    "count": 1,
+    "ingredient": {
+      "tag": "forge:ingots/osmium"
+    }
+  },
+  "steps": [
+    {
+      "dose": 1120,
+      "outputs": [
+        {
+          "count": 1,
+          "item": "minecraft:gold_ingot"
+        },
+        {
+          "count": 1,
+          "item": "dustandash:electron"
+        }
+      ]
+    },
+    {
+      "dose": 2720,
+      "outputs": [
+        {
+          "count": 1,
+          "item": "dustandash:lead_ingot"
+        },
+        {
+          "count": 1,
+          "item": "dustandash:electron"
+        }
+      ]
+    },
+    {
+      "dose": 7680,
+      "outputs": [
+        {
+          "count": 1,
+          "item": "dustandash:uranium_ingot"
+        },
+        {
+          "count": 1,
+          "item": "dustandash:electron"
+        }
+      ]
+    }
+  ]
+}

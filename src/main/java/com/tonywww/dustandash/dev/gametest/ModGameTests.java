@@ -14,6 +14,10 @@ public final class ModGameTests {
         CentrifugeTests.register();
         RecyclerTests.register();
         ReactorTests.register();
+        NeutronTests.register();
+        ChamberTests.register();
+        IllumiarmTests.register();
+        RayTests.register();
         BossTests.register();
         RiteTests.register();
         ChapterTests.register();

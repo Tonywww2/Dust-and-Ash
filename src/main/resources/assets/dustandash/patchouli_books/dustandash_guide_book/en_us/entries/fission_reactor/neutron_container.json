@@ -1,0 +1,28 @@
+{
+  "name": "Storing Neutrons",
+  "icon": "dustandash:neutron_container",
+  "category": "dustandash:fission_reactor",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "A $(item)Neutron Container$() holds 67,108,864 neutrons. They come in at the back and leave at the front, as many as the device there needs.$(br2)It has no lid: gravity is enough to keep such slow neutrons in. A comparator reads how many there are. Breaking the container loses them."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dustandash:crafting/neutron_container"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Free neutrons decay. Every 10 minutes half of those in a Neutron Container are gone, even while nobody is near.$(br2)For every 51,200 that decay, one $(l:material/electron)Electron$(/l) and one hydrogen remain in the container and can be taken out."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Light keeps things in their shape. A $(item)Light-Lined Neutron Container$() takes 100 minutes to lose half of its neutrons.$(br2)What has no shape cannot lose it. A $(item)Formless Neutron Container$() is lined with a $(l:fission_reactor/neutron)Void Crystal$(/l), and nothing in it decays.$(br2)All three hold the same amount."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dustandash:crafting/light_neutron_container",
+      "recipe2": "dustandash:crafting/void_neutron_container"
+    }
+  ]
+}

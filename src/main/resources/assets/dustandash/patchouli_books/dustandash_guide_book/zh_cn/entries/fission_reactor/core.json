@@ -1,0 +1,48 @@
+{
+  "name": "堆芯布局",
+  "icon": "dustandash:reactor_simulator",
+  "category": "dustandash:fission_reactor",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "每个$(item)燃料单元$()都向六个方向射出中子。中子穿过空气，直到遇上第一样东西；遇上什么，决定了反应堆的产量。$(br2)下一页自上而下是四种情形：射出、相望、过热与吸收。"
+    },
+    {
+      "type": "patchouli:image",
+      "title": "中子的去向",
+      "images": [
+        "dustandash:patchouli_books/dustandash_guide_book/imgs/fr_core_rules.png"
+      ],
+      "text": "绿色是燃料单元，蓝色是冷却单元。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(thing)射出$()：直达墙体的中子离开堆芯，成为产量。$(br)$(thing)相望$()：两个燃料单元之间恰好隔着一个冷却单元，彼此的活性各加 1。$(br)$(thing)过热$()：燃料单元直接相对，每面只会多出一半热量。$(br)$(thing)吸收$()：其他情形下，中子被吸收。$(br2)活性越高，热量与射出的中子越多。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "紧挨燃料单元的$(item)冷却单元$()带走热量，并转化为能量，工作时会发出蓝光。$(br2)冷却越强，温度越低。温度等于理想温度时效率最高，过冷或过热都会减产。反应堆不会爆炸，只会白白消耗燃料。"
+    },
+    {
+      "type": "patchouli:image",
+      "title": "八角堆",
+      "images": [
+        "dustandash:patchouli_books/dustandash_guide_book/imgs/fr_core_example.png"
+      ],
+      "text": "左为顶层与底层，右为中层。八个燃料单元两两相望，适合作为第一座反应堆。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(thing)控制棒$()插得越深，反应越弱，插到底便会停堆。可以用控制器面板上的箭头调节，也可以向控制器输入红石信号，以较深者为准；来自下方墙体的信号不计。$(br2)红石比较器能从控制器读出温度：8 是理想温度，15 是最高温度。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "title": "反应堆模拟器",
+      "recipe": "dustandash:crafting/reactor_simulator"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(item)反应堆模拟器$()可以在动工之前试摆堆芯。选择一种单元，点击格子放置，滚轮切换层；温度、产量与所需材料会立即显示。$(br2)对成型反应堆的控制器使用，便会读入它的堆芯。"
+    }
+  ]
+}

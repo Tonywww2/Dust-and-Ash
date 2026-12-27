@@ -28,6 +28,8 @@ public final class ModTags {
         public static final TagKey<Block> NOT_DUST_ABLE = tag(Registries.BLOCK, "not_dust_able");
         /** Fills the faces of the fission reactor between its casing. */
         public static final TagKey<Block> FISSION_REACTOR_WALL = tag(Registries.BLOCK, "fission_reactor_wall");
+        /** Neutrons do not get through these blocks, nor through water. */
+        public static final TagKey<Block> STOPS_NEUTRONS = tag(Registries.BLOCK, "stops_neutrons");
 
         private Blocks() {
         }
@@ -43,7 +45,7 @@ public final class ModTags {
         public static final TagKey<Item> CENTRIFUGE_CATALYST = tag(Registries.ITEM, "centrifuge_catalyst");
         /** Nano machines leave these items alone. */
         public static final TagKey<Item> NANO_BLACKLIST = tag(Registries.ITEM, "nano_blacklist");
-        /** The reactor's controller fills these items with neutrons. */
+        /** What may hold neutrons that it has absorbed before it goes into a bombardment chamber. */
         public static final TagKey<Item> NEUTRON_CONTAINER = tag(Registries.ITEM, "neutron_container");
         /** Ash of any mod. */
         public static final TagKey<Item> ASH = TagKey.create(Registries.ITEM, PlatformIdentifier.id(PlatformIdentifier.commonNamespace(), "ash"));
@@ -55,6 +57,8 @@ public final class ModTags {
     public static final class EntityTypes {
         /** For them the outside does not exist: it never opens around them, neither slows nor strikes them, and does not see what they take. */
         public static final TagKey<EntityType<?>> OUTSIDE_RIFT_IMMUNE = tag(Registries.ENTITY_TYPE, "outside_rift_immune");
+        /** There is little water in them that could stop neutrons, so a ray of neutrons does only half the damage. */
+        public static final TagKey<EntityType<?>> HOLDS_LITTLE_WATER = tag(Registries.ENTITY_TYPE, "holds_little_water");
 
         private EntityTypes() {
         }

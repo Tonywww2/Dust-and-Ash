@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "axis=x": {"model": "dustandash:block/neutron_guide", "x": 90, "y": 90},
+    "axis=y": {"model": "dustandash:block/neutron_guide"},
+    "axis=z": {"model": "dustandash:block/neutron_guide", "x": 90}
+  }
+}

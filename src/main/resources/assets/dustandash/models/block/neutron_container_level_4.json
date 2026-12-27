@@ -1,0 +1,26 @@
+{
+  "textures": {
+    "particle": "dustandash:block/neutron_container_content",
+    "content": "dustandash:block/neutron_container_content",
+    "level": "dustandash:block/neutron_container_level"
+  },
+  "elements": [
+    {
+      "from": [3, 10, 3],
+      "to": [13, 10, 13],
+      "shade": false,
+      "faces": {
+        "up": {"texture": "#content"}
+      }
+    },
+    {
+      "from": [-0.01, 3, 7],
+      "to": [16.01, 10, 9],
+      "shade": false,
+      "faces": {
+        "west": {"texture": "#level", "uv": [7, 6, 9, 13]},
+        "east": {"texture": "#level", "uv": [7, 6, 9, 13]}
+      }
+    }
+  ]
+}

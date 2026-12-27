@@ -244,7 +244,20 @@ public class CentrifugeEntity extends BasicMachineEntity implements MenuProvider
                 }
             }
         }
+        return shortened(recipeTicks, durationPercent);
+    }
+
+    private static int shortened(int recipeTicks, int durationPercent) {
         // Integer ceiling avoids floating-point boundary errors and guarantees at least one tick.
         return (int) Math.max(1L, ((long) recipeTicks * durationPercent + 99L) / 100L);
+    }
+
+    /**
+     * How many ticks of the game a centrifuge works on a recipe when an accelerator leaves {@code durationPercent} of its
+     * duration, 100 without one. {@link Integer#MAX_VALUE} if the configuration has stopped the centrifuges.
+     */
+    public static int workTicks(int recipeTicks, int durationPercent) {
+        int progress = MachineConfig.MACHINES.centrifugeProgressPerTick.get();
+        return progress == 0 ? Integer.MAX_VALUE : (int) (((long) shortened(recipeTicks, durationPercent) + progress - 1L) / progress);
     }
 }

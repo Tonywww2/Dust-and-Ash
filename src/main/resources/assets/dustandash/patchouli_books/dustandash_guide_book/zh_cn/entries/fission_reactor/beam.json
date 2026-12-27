@@ -1,0 +1,34 @@
+{
+  "name": "引出与输送中子",
+  "icon": "dustandash:neutron_guide",
+  "category": "dustandash:fission_reactor",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "反应堆射出的中子会散失在墙外。用$(item)中子引出口$()代替一块墙体，正面朝外，中子便从这里成束离开。$(br2)引出口可以装在侧墙、顶面或底面，不能代替外框。装有多个时，中子平均分配。控制器面板会显示有多少中子被取走。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dustandash:crafting/neutron_port",
+      "recipe2": "dustandash:crafting/neutron_guide"
+    },
+    {
+      "type": "patchouli:image",
+      "title": "中子束的走向",
+      "images": ["dustandash:patchouli_books/dustandash_guide_book/imgs/fr_neutron_beam.png"],
+      "text": "自上而下：导管、三格空隙、水、晶体弯头。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(thing)导管$()：中子沿直线穿过，没有损失。一束最长 64 格。$(br)$(thing)空隙$()：每格损失 2%，连续超过 3 格便散开。石头与金属挡不住中子。$(br)$(thing)水与冰$()：立即挡下中子。$(br)$(thing)弯头$()：转弯只能依靠$(item)晶体弯头$()，保留 80%。$(br2)中子束经过空隙时，会伤害站在其中的生物，盔甲不能减免。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dustandash:crafting/crystal_bend"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "放置$(item)晶体弯头$()时，一个开口朝向所点击的方块，另一个开口自动对准相邻的设备。空手使用它，可以转动后一个开口。$(br2)中子束的终点是$(l:fission_reactor/neutron_container)中子容器$(/l)、$(l:fission_reactor/neutron)中子轰击仓$(/l)或$(l:fission_reactor/neutron_ray)死光$(/l)。它们都从后方接收中子；前两种把多余的从前方送出。"
+    }
+  ]
+}

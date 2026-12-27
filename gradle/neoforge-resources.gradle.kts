@@ -82,6 +82,9 @@ fun result(value: Any?, count: Any?): Map<String, Any?> = when (value) {
     else -> mapOf("id" to rename(value.toString())) + (if (count == null) emptyMap() else mapOf("count" to count))
 }
 
+/** An ingredient of the bombardment chamber with its count. */
+fun part(value: Any?): Map<*, *> = (value as Map<*, *>).mapValues { (key, entry) -> if (key == "ingredient") ingredient(entry) else entry }
+
 /** One or a list of them. */
 fun condition(value: Any?): Any? = when (value) {
     is List<*> -> value.map(::condition)
@@ -98,6 +101,8 @@ fun recipe(value: Map<*, *>): Map<String, Any?> {
     for (key in listOf("ingredient", "template", "base", "addition")) json[key]?.let { json[key] = ingredient(it) }
     (json["ingredients"] as? List<*>)?.let { json["ingredients"] = it.map(::ingredient) }
     (json["outputs"] as? List<*>)?.let { json["outputs"] = it.map(::ingredient) }
+    json["material"]?.let { json["material"] = part(it) }
+    (json["additions"] as? List<*>)?.let { json["additions"] = it.map(::part) }
     (json["key"] as? Map<*, *>)?.let { json["key"] = it.mapValues { (_, symbol) -> ingredient(symbol) } }
     if (json["type"] == "patchouli:shapeless_book_recipe") {
         json["type"] = "minecraft:crafting_shapeless"

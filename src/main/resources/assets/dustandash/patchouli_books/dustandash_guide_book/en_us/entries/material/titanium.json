@@ -10,7 +10,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "4. Blast the Titanium Sand for 300 seconds into $(item)Titanium Scrap$().$(br)5. Craft three scraps into a $(item)Titanium Chunk$().$(br)6. Smelt the chunk into a $(item)Titanium Ingot$().$(br2)Iron Ingots full of neutrons and Electrons also make Titanium Ingots; see $(l:fission_reactor/neutron)Neutron Bombardment$(/l)."
+      "text": "4. Blast the Titanium Sand for 300 seconds into $(item)Titanium Scrap$().$(br)5. Craft three scraps into a $(item)Titanium Chunk$().$(br)6. Smelt the chunk into a $(item)Titanium Ingot$().$(br2)Iron Ingots and Electrons also become Titanium Ingots in the $(l:fission_reactor/neutron)Bombardment Chamber$(/l)."
     },
     {
       "type": "patchouli:text",

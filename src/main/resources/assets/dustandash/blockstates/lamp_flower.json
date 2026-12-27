@@ -1,0 +1,9 @@
+{
+  "variants": {
+    "stage=0": {"model": "dustandash:block/lamp_flower_0"},
+    "stage=1": {"model": "dustandash:block/lamp_flower_1"},
+    "stage=2": {"model": "dustandash:block/lamp_flower_2"},
+    "stage=3": {"model": "dustandash:block/lamp_flower_2"},
+    "stage=4": {"model": "dustandash:block/lamp_flower_4"}
+  }
+}

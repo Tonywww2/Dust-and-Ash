@@ -1,0 +1,10 @@
+{
+  "first": "dustandash:metal",
+  "second": "dustandash:earth",
+  "keeps": true,
+  "cooldown": 40,
+  "effects": [
+    {"type": "dustandash:sure_critical", "damage": 1.5, "ticks": 100},
+    {"type": "dustandash:strengthen_mark", "strength": 0.3, "most": 1.5}
+  ]
+}

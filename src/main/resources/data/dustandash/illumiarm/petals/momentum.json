@@ -1,0 +1,14 @@
+{
+  "item": "dustandash:momentum_petal",
+  "cost": 2,
+  "when": {"type": "dustandash:skill_after_switch"},
+  "cooldown": 160,
+  "effects": [{"type": "dustandash:free_skill"}],
+  "flower": {
+    "dust": "dustandash:order_dust",
+    "maximum_light": 7,
+    "stage_seconds": 300,
+    "count": 1,
+    "seed_chance": 0.5
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "item": "dustandash:straight_mirror",
+  "ranged": {"pierces": 2},
+  "melee": {"reach": 1}
+}

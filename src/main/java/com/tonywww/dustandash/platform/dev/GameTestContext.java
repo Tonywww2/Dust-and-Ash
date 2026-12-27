@@ -8,21 +8,25 @@ import com.tonywww.dustandash.platform.equipment.PlatformCurio;
 import com.tonywww.dustandash.platform.equipment.PlatformGeoSword;
 import io.netty.buffer.Unpooled;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.network.Connection;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.PacketFlow;
+import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.network.protocol.game.ServerboundContainerButtonClickPacket;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.network.ServerGamePacketListenerImpl;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.LevelChunk;
 import org.jetbrains.annotations.Nullable;
 import top.theillusivec4.curios.api.CuriosApi;
@@ -53,6 +57,8 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.PacketSendListener;
 //?} else {
 /*import io.netty.channel.ChannelFutureListener;
+import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.core.Direction;
 import net.minecraft.network.protocol.game.ServerboundPlayerLoadedPacket;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.ProblemReporter;
@@ -217,6 +223,23 @@ public final class GameTestContext {
         return restored;
     }
 
+    /** Gives {@code seen} what the players who see {@code blockEntity} are sent when it changes. */
+    public <E extends BlockEntity> E send(BlockEntity blockEntity, E seen) {
+        seen.setLevel(level());
+        ClientboundBlockEntityDataPacket packet = (ClientboundBlockEntityDataPacket) blockEntity.getUpdatePacket();
+        check(packet != null, "Nothing is sent of " + blockEntity);
+        //? if forge {
+        seen.onDataPacket(null, packet);
+        //?}
+        //? if neoforge && <26.1 {
+        /*seen.onDataPacket(null, packet, level().registryAccess());
+        *///?}
+        //? if >=26.1 {
+        /*seen.onDataPacket(null, TagValueInput.create(ProblemReporter.DISCARDING, level().registryAccess(), packet.getTag()));
+        *///?}
+        return seen;
+    }
+
     /** Whether the world saves the chunk at {@code pos} because of what {@code change} does. */
     public boolean isSavedAfter(BlockPos pos, Runnable change) {
         LevelChunk chunk = level().getChunkAt(pos);
@@ -251,6 +274,19 @@ public final class GameTestContext {
         *///?} else {
         return helper.spawnWithNoFreeWill(EntityType.HUSK, new BlockPos(middle, middle, middle));
         //?}
+    }
+
+    /** A creature of one of vanilla's types that does not move by itself. */
+    public LivingEntity creature(String type, BlockPos pos) {
+        //? if >=26.1 {
+        /*Entity entity = BuiltInRegistries.ENTITY_TYPE.getValue(PlatformIdentifier.id("minecraft", type)).create(level(), EntitySpawnReason.COMMAND);
+        *///?} else {
+        Entity entity = BuiltInRegistries.ENTITY_TYPE.get(PlatformIdentifier.id("minecraft", type)).create(level());
+        //?}
+        ((Mob) entity).setNoAi(true);
+        entity.setPos(pos.getX() + 0.5D, pos.getY(), pos.getZ() + 0.5D);
+        check(level().addFreshEntity(entity), "Not added: " + entity);
+        return (Mob) entity;
     }
 
     /** Whether {@code stack} takes vanilla's enchantment {@code name} on an anvil. */
@@ -321,6 +357,17 @@ public final class GameTestContext {
         *///?}
         Collections.sort(amounts);
         return amounts;
+    }
+
+    /** What a comparator beside the block at {@code pos} reads. */
+    public int comparatorSignal(BlockPos pos) {
+        BlockState state = level().getBlockState(pos);
+        check(state.hasAnalogOutputSignal(), "No comparator reads " + state);
+        //? if <26.1 {
+        return state.getAnalogOutputSignal(level(), pos);
+        //?} else {
+        /*return state.getAnalogOutputSignal(level(), pos, Direction.NORTH);
+        *///?}
     }
 
     /** The number of a menu's button as the server receives it. */

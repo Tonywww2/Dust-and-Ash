@@ -6,7 +6,7 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "下界合金锭与$(l:material/solvent)研磨溶剂$(/l)在离心机中分离出$(item)钨粉$()，再放入高炉烧炼为$(item)钨锭$()。$(br2)钨锭用于$(l:material/titanium)钛钨合金$(/l)与高档$(l:ash/centrifuge_accelerator)离心加速器$(/l)。吸收满中子的铁锭与下界合金锭也能合成钨锭。"
+      "text": "下界合金锭与$(l:material/solvent)研磨溶剂$(/l)在离心机中分离出$(item)钨粉$()，再放入高炉烧炼为$(item)钨锭$()。$(br2)钨锭用于$(l:material/titanium)钛钨合金$(/l)与高档$(l:ash/centrifuge_accelerator)离心加速器$(/l)。在$(l:fission_reactor/neutron)中子轰击仓$(/l)中，铁锭与下界合金锭也能变成钨锭。"
     },
     {
       "type": "patchouli:blasting",

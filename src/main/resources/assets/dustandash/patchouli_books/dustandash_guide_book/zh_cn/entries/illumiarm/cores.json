@@ -1,0 +1,28 @@
+{
+  "name": "灯芯与反应",
+  "icon": "dustandash:smelt_core",
+  "category": "dustandash:illumiarm",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "灯芯决定光的元素。命中会在目标身上留下$(thing)印记$()：$(br)$(thing)金属$()：削弱护甲$(br)$(thing)生命$()：命中者回复生命$(br)$(thing)秩序$()：移动和攻击变慢$(br)$(thing)燃烧$()：持续受伤$(br)$(thing)大地$()：跳不起来，飞行者会下落"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "用另一种元素命中带印记的目标，就会触发$(thing)反应$()，一共十种，与$(l:dust/advance_dust)进阶尘$(/l)同名。$(br2)先后有别：顺序反了，只会换掉印记。同一个目标需要隔一会儿才能再次触发。$(br2)JEI 的$(thing)光杵反应$()页列出了全部组合。"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "title": "单色灯芯",
+      "item": "dustandash:fire_core",
+      "text": "用五行宝石在$(l:dust/integrated_block)聚合方块$(/l)中制作。普攻和技能是同一种元素，印记最强。$(br2)反应要靠队友用另一种元素来触发。"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "title": "双色灯芯",
+      "item": "dustandash:extinguish_core",
+      "text": "用进阶尘制作。普攻留下第一种印记，技能带第二种，一个人就能稳定触发一种反应，印记则弱一些。$(br2)例如$(item)灭亡灯芯$()：先用普攻点燃目标，再用技能把剩下的灼烧一次结算。"
+    }
+  ]
+}

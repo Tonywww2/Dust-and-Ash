@@ -1,9 +1,13 @@
 package com.tonywww.dustandash.platform.item;
 
 import com.tonywww.dustandash.platform.PlatformIdentifier;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.PushReaction;
 import org.jetbrains.annotations.Nullable;
 //? if >=26.4 {
@@ -55,6 +59,16 @@ public final class PlatformBlocks {
         /*return properties.sound(sound == Sound.WOOD ? BlockSoundSets.WOOD : BlockSoundSets.STONE);
         *///?} else {
         return properties.sound(sound == Sound.WOOD ? SoundType.WOOD : SoundType.STONE);
+        //?}
+    }
+
+    /** Plays the sound that the block at {@code pos} makes when it is placed, for everyone near. */
+    public static void playPlaceSound(Level level, BlockPos pos, float volume, float pitch) {
+        BlockState state = level.getBlockState(pos);
+        //? if >=26.4 {
+        /*state.getSounds(level).placeSound().ifPresent(sound -> level.playSound(null, pos, sound.value(), SoundSource.BLOCKS, volume, pitch));
+        *///?} else {
+        level.playSound(null, pos, state.getSoundType().getPlaceSound(), SoundSource.BLOCKS, volume, pitch);
         //?}
     }
 

@@ -1,0 +1,22 @@
+{
+  "type": "dustandash:integrate",
+  "ingredients": [
+    {
+      "item": "dustandash:glass_container"
+    },
+    {
+      "item": "dustandash:glass_container"
+    },
+    {
+      "item": "dustandash:nickel_ingot"
+    },
+    {
+      "item": "dustandash:metal_dust"
+    }
+  ],
+  "level": 1,
+  "output": {
+    "count": 1,
+    "item": "dustandash:straight_mirror"
+  }
+}

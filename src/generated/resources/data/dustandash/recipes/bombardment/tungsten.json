@@ -1,0 +1,34 @@
+{
+  "type": "dustandash:bombardment",
+  "additions": [
+    {
+      "count": 1,
+      "ingredient": {
+        "item": "minecraft:netherite_ingot"
+      }
+    },
+    {
+      "count": 2,
+      "ingredient": {
+        "item": "dustandash:electron"
+      }
+    }
+  ],
+  "material": {
+    "count": 1,
+    "ingredient": {
+      "item": "minecraft:iron_ingot"
+    }
+  },
+  "steps": [
+    {
+      "dose": 1280,
+      "outputs": [
+        {
+          "count": 4,
+          "item": "dustandash:tungsten_ingot"
+        }
+      ]
+    }
+  ]
+}

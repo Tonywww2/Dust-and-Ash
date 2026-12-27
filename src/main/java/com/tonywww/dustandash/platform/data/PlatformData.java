@@ -12,9 +12,13 @@ import java.io.IOException;
 import java.io.Reader;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
+import java.util.TreeMap;
 
 /** Files of the data packs. */
 public final class PlatformData {
+    private static final String JSON = ".json";
+
     private PlatformData() {
     }
 
@@ -27,12 +31,31 @@ public final class PlatformData {
     public static List<JsonElement> read(MinecraftServer server, String path) {
         List<JsonElement> files = new ArrayList<>();
         for (Resource file : server.getResourceManager().getResourceStack(PlatformIdentifier.id(path))) {
-            try (Reader reader = file.openAsReader()) {
-                files.add(0, JsonParser.parseReader(reader));
-            } catch (IOException | JsonParseException exception) {
-                ModInfo.LOGGER.error("Could not read {} from {}", path, file.sourcePackId(), exception);
-            }
+            read(path, file, files);
         }
         return files;
+    }
+
+    /**
+     * Every file {@code data/<namespace>/<folder>/<path>.json} of the data packs, by {@code namespace:path}. Each has the one that counts
+     * first and then those of the packs below, as {@link #read}.
+     */
+    public static Map<String, List<JsonElement>> readAll(MinecraftServer server, String folder) {
+        Map<String, List<JsonElement>> all = new TreeMap<>();
+        server.getResourceManager().listResourceStacks(folder, file -> file.getPath().endsWith(JSON)).forEach((file, versions) -> {
+            String path = file.getPath();
+            List<JsonElement> files = all.computeIfAbsent(file.getNamespace() + ":" + path.substring(folder.length() + 1, path.length() - JSON.length()),
+                id -> new ArrayList<>());
+            versions.forEach(version -> read(file.toString(), version, files));
+        });
+        return all;
+    }
+
+    private static void read(String name, Resource file, List<JsonElement> files) {
+        try (Reader reader = file.openAsReader()) {
+            files.add(0, JsonParser.parseReader(reader));
+        } catch (IOException | JsonParseException exception) {
+            ModInfo.LOGGER.error("Could not read {} from {}", name, file.sourcePackId(), exception);
+        }
     }
 }

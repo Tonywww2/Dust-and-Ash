@@ -2,8 +2,6 @@ package com.tonywww.dustandash.platform.client;
 
 import com.tonywww.dustandash.platform.PlatformIdentifier;
 
-import java.lang.reflect.Method;
-import java.util.function.BooleanSupplier;
 //? if <26.1 {
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -21,6 +19,7 @@ import java.io.IOException;
 import java.io.UncheckedIOException;
 //?}
 //? if forge {
+import com.mojang.blaze3d.systems.RenderSystem;
 import net.minecraftforge.client.event.RegisterShadersEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
 //?} else {
@@ -35,7 +34,6 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.render.TextureSetup;
 import net.minecraft.client.renderer.rendertype.RenderSetup;
 import net.minecraft.client.renderer.rendertype.RenderType;
-import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.state.gui.BlitRenderState;
 import net.neoforged.neoforge.client.event.RegisterRenderPipelinesEvent;
 import org.joml.Matrix3x2f;
@@ -43,6 +41,7 @@ import org.joml.Matrix3x2f;
 //? if >=26.1 && <26.4 {
 /*import com.mojang.blaze3d.pipeline.ColorTargetState;
 import com.mojang.blaze3d.pipeline.DepthStencilState;
+import com.mojang.blaze3d.platform.CompareOp;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.VertexFormat;
 import net.minecraft.client.renderer.RenderPipelines;
@@ -68,31 +67,7 @@ import org.jetbrains.annotations.Nullable;
  * {@code shaders/include/outside.glsl} draw it.
  */
 public final class Outside {
-    /** With a shader pack of Iris or Oculus nothing at all is drawn by a shader that it does not know. */
-    private static final BooleanSupplier SHADER_PACK = shaderPack();
-
     private Outside() {
-    }
-
-    private static BooleanSupplier shaderPack() {
-        try {
-            Class<?> type = Class.forName("net.irisshaders.iris.api.v0.IrisApi");
-            Object api = type.getMethod("getInstance").invoke(null);
-            Method inUse = type.getMethod("isShaderPackInUse");
-            return () -> {
-                try {
-                    return (boolean) inUse.invoke(api);
-                } catch (ReflectiveOperationException e) {
-                    throw new IllegalStateException(e);
-                }
-            };
-        } catch (ReflectiveOperationException notThere) {
-            return () -> false;
-        }
-    }
-
-    static boolean hasShaderPack() {
-        return SHADER_PACK.getAsBoolean();
     }
 
     //? if <26.1 {
@@ -103,21 +78,35 @@ public final class Outside {
     static void bind(IEventBus modBus) {
         modBus.addListener((RegisterShadersEvent event) -> {
             try {
-                event.registerShader(new ShaderInstance(event.getResourceProvider(), PlatformIdentifier.id("outside"), DefaultVertexFormat.POSITION_COLOR),
-                    loaded -> shader = loaded);
-                event.registerShader(new ShaderInstance(event.getResourceProvider(), PlatformIdentifier.id("outside_hole"),
-                    DefaultVertexFormat.POSITION_TEX_COLOR), loaded -> hole = loaded);
-                event.registerShader(new ShaderInstance(event.getResourceProvider(), PlatformIdentifier.id("outside_icon"), DefaultVertexFormat.NEW_ENTITY),
-                    loaded -> icon = loaded);
+                event.registerShader(load(event, "outside", DefaultVertexFormat.POSITION_COLOR), loaded -> shader = loaded);
+                event.registerShader(load(event, "outside_hole", DefaultVertexFormat.POSITION_TEX_COLOR), loaded -> hole = loaded);
+                event.registerShader(load(event, "outside_icon", DefaultVertexFormat.NEW_ENTITY), loaded -> icon = loaded);
             } catch (IOException e) {
                 throw new UncheckedIOException(e);
             }
         });
     }
 
+    private static ShaderInstance load(RegisterShadersEvent event, String name, VertexFormat format) throws IOException {
+        //? if forge {
+        // In 1.20.1 a shader blends as its file says, and not as its type does. The file cannot say it: 1.21.1 has the same one, and there
+        // it would keep the game from blending what comes next.
+        return new ShaderInstance(event.getResourceProvider(), PlatformIdentifier.id(name), format) {
+            @Override
+            public void apply() {
+                super.apply();
+                RenderSystem.enableBlend();
+                RenderSystem.defaultBlendFunc();
+            }
+        };
+        //?} else {
+        /*return new ShaderInstance(event.getResourceProvider(), PlatformIdentifier.id(name), format);
+        *///?}
+    }
+
     /** @param solid whether it hides what is behind it, and is never see-through */
     static RenderType type(boolean solid) {
-        if (hasShaderPack()) {
+        if (ShaderPack.locks()) {
             return solid ? Types.PLAIN_SOLID : Types.PLAIN;
         }
         return solid ? Types.SOLID : Types.SHEER;
@@ -125,7 +114,12 @@ public final class Outside {
 
     /** For the holes of an item. They come in the format in which all items are drawn. */
     static RenderType icon() {
-        return hasShaderPack() ? RenderType.entityCutoutNoCull(TextureAtlas.LOCATION_BLOCKS) : Types.ICON;
+        return ShaderPack.locks() ? RenderType.entityCutoutNoCull(TextureAtlas.LOCATION_BLOCKS) : Types.ICON;
+    }
+
+    /** What is seen through the black, and nothing else, for what is already drawn. */
+    static RenderType over() {
+        return Types.OVER;
     }
 
     /** A quad of a screen for the shader of the holes, whose (0, 0) is at (u, v) in it. */
@@ -149,13 +143,18 @@ public final class Outside {
     }
 
     private static final class Types extends RenderStateShard {
-        private static final ShaderStateShard SHADER = new ShaderStateShard(() -> withEye(shader));
+        private static final ShaderStateShard SHADER = new ShaderStateShard(() -> withEye(shader, 0F));
         private static final RenderType SOLID = type("outside_solid", SHADER, true);
         private static final RenderType SHEER = type("outside_sheer", SHADER, false);
+        // While a shader pack draws the level, nothing at all is drawn by other shaders. See OutsideAfter.
         private static final RenderType PLAIN_SOLID = type("plain_solid", POSITION_COLOR_SHADER, true);
         private static final RenderType PLAIN = type("plain_sheer", POSITION_COLOR_SHADER, false);
         private static final RenderType ICON = RenderType.create("dustandash:outside_icon", DefaultVertexFormat.NEW_ENTITY, VertexFormat.Mode.QUADS, 256, false,
-            false, RenderType.CompositeState.builder().setShaderState(new ShaderStateShard(() -> withEye(icon))).setCullState(NO_CULL).createCompositeState(false));
+            false, RenderType.CompositeState.builder().setShaderState(new ShaderStateShard(() -> withEye(icon, 0F))).setCullState(NO_CULL).createCompositeState(false));
+        private static final RenderType OVER = RenderType.create("dustandash:outside_over", DefaultVertexFormat.POSITION_COLOR, VertexFormat.Mode.QUADS, 1536,
+            false, false, RenderType.CompositeState.builder().setShaderState(new ShaderStateShard(() -> withEye(shader, 1F))).setCullState(NO_CULL)
+                .setTransparencyState(TRANSLUCENT_TRANSPARENCY).setWriteMaskState(COLOR_WRITE).setLayeringState(POLYGON_OFFSET_LAYERING)
+                .createCompositeState(false));
         private static final RenderType HOLE = RenderType.create("dustandash:outside_hole", DefaultVertexFormat.POSITION_TEX_COLOR,
             VertexFormat.Mode.QUADS, 256, false, false, RenderType.CompositeState.builder().setShaderState(new ShaderStateShard(() -> hole))
                 .setDepthTestState(NO_DEPTH_TEST).setWriteMaskState(COLOR_WRITE).createCompositeState(false));
@@ -164,9 +163,10 @@ public final class Outside {
             super("", () -> { }, () -> { });
         }
 
-        private static ShaderInstance withEye(ShaderInstance shader) {
+        private static ShaderInstance withEye(ShaderInstance shader, float over) {
             Vec3 eye = PlatformView.eye();
             shader.safeGetUniform("Eye").set(near(eye.x), near(eye.y), near(eye.z));
+            shader.safeGetUniform("Over").set(over);
             return shader;
         }
 
@@ -187,8 +187,12 @@ public final class Outside {
     //?} else {
     /*/^* @param solid whether it hides what is behind it, and is never see-through ^/
     static RenderType type(boolean solid) {
-        // Without the shaders both kinds are drawn after everything that is solid, in the order in which they come.
-        return hasShaderPack() ? RenderTypes.debugQuads() : solid ? SOLID_TYPE : SHEER_TYPE;
+        return solid ? SOLID_TYPE : SHEER_TYPE;
+    }
+
+    /^* What is seen through the black, and nothing else, for what is already drawn. ^/
+    static RenderType over() {
+        return OVER_TYPE;
     }
 
     /^* A quad of a screen for the shader of the holes, whose (0, 0) is at (u, v) in it. ^/
@@ -202,6 +206,10 @@ public final class Outside {
     /*private static final RenderPipeline SHEER = pipeline("sheer").build();
     private static final RenderPipeline SOLID = pipeline("solid").withColorTargetState(ColorTargetState.DEFAULT)
         .withDepthStencilState(DepthStencilState.DEFAULT).build();
+    /^* Many shader packs shift each frame by a part of a pixel. So it is drawn a little nearer than it was. ^/
+    private static final RenderPipeline OVER = pipeline("over").withShaderDefine("OVER")
+        .withDepthStencilState(new DepthStencilState(CompareOp.LESS_THAN_OR_EQUAL, false, -1F, -10F)).build();
+    private static final RenderType OVER_TYPE = RenderType.create("dustandash:outside_over", RenderSetup.builder(OVER).createRenderSetup());
     private static final RenderType SHEER_TYPE = RenderType.create("dustandash:outside_sheer", RenderSetup.builder(SHEER).sortOnUpload().createRenderSetup());
     private static final RenderType SOLID_TYPE = RenderType.create("dustandash:outside_solid", RenderSetup.builder(SOLID).createRenderSetup());
 
@@ -219,7 +227,10 @@ public final class Outside {
         modBus.addListener((RegisterRenderPipelinesEvent event) -> {
             event.registerPipeline(SHEER);
             event.registerPipeline(SOLID);
+            event.registerPipeline(OVER);
             event.registerPipeline(HOLE);
+            ShaderPack.draws(SHEER);
+            ShaderPack.draws(SOLID);
         });
     }
     *///?}
@@ -227,6 +238,11 @@ public final class Outside {
     //? if >=26.4 {
     /*private static final RenderPipeline SOLID = pipeline().withLocation(PlatformIdentifier.id("pipeline/outside_solid"))
         .withColorTargetState(ColorTargetState.DEFAULT).withDepthStencilState(DepthStencilState.DEFAULT).build();
+    /^* Many shader packs shift each frame by a part of a pixel. So it is drawn a little nearer than it was. ^/
+    private static final RenderPipeline OVER = pipeline().withLocation(PlatformIdentifier.id("pipeline/outside_over")).withShaderDefine("OVER")
+        .withColorTargetState(new ColorTargetState(BlendFunction.TRANSLUCENT))
+        .withDepthStencilState(new DepthStencilState(CompareOp.GREATER_THAN_OR_EQUAL, false, 1F, 10F)).build();
+    private static final RenderType OVER_TYPE = RenderType.create("dustandash:outside_over", RenderSetup.nonOitBuilder(OVER).createRenderSetup());
     private static final RenderType SHEER_TYPE = RenderType.create("dustandash:outside_sheer",
         RenderSetup.builder(Outside::sheer).sortOnUpload().createRenderSetup());
     private static final RenderType SOLID_TYPE = RenderType.create("dustandash:outside_solid", RenderSetup.nonOitBuilder(SOLID).createRenderSetup());
@@ -256,7 +272,10 @@ public final class Outside {
         modBus.addListener((RegisterRenderPipelinesEvent event) -> {
             event.registerDynamicPipelines((registrar, context) -> registrar.registerOit(Outside::sheer));
             event.registerStaticPipeline(SOLID, RenderPassLayouts.COLOR_DEPTH);
+            event.registerStaticPipeline(OVER, RenderPassLayouts.COLOR_DEPTH);
             event.registerStaticPipeline(HOLE_PIPELINE, RenderPassLayouts.COLOR_ONLY);
+            ShaderPack.draws(SOLID);
+            ShaderPack.draws(sheer(null));
         });
     }
     *///?}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "dustandash:crystal_bend"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "dustandash:blocks/crystal_bend"
+}

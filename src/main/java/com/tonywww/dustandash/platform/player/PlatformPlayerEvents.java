@@ -15,6 +15,7 @@ import java.util.function.BiPredicate;
 import java.util.function.Consumer;
 //? if forge {
 import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.event.OnDatapackSyncEvent;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.player.AdvancementEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
@@ -24,6 +25,7 @@ import net.minecraftforge.eventbus.api.EventPriority;
 //?} else {
 /*import net.neoforged.bus.api.EventPriority;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.OnDatapackSyncEvent;
 import net.neoforged.neoforge.event.entity.player.AdvancementEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
@@ -38,6 +40,7 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 public final class PlatformPlayerEvents {
     private static final List<Consumer<ServerPlayer>> TICK_END = new ArrayList<>();
     private static final List<Consumer<ServerPlayer>> LOGIN = new ArrayList<>();
+    private static final List<Consumer<ServerPlayer>> DATA_SENT = new ArrayList<>();
     private static final List<Consumer<ServerPlayer>> LOGOUT = new ArrayList<>();
     private static final List<Consumer<ServerPlayer>> DIMENSION_CHANGED = new ArrayList<>();
     private static final List<Consumer<ServerPlayer>> RESPAWN = new ArrayList<>();
@@ -57,6 +60,11 @@ public final class PlatformPlayerEvents {
 
     public static void onLogin(Consumer<ServerPlayer> handler) {
         LOGIN.add(handler);
+    }
+
+    /** A player is told what is in the data packs: when they join, and after the data packs were loaded again. */
+    public static void onDataSent(Consumer<ServerPlayer> handler) {
+        DATA_SENT.add(handler);
     }
 
     public static void onLogout(Consumer<ServerPlayer> handler) {
@@ -118,6 +126,8 @@ public final class PlatformPlayerEvents {
         bus.addListener((AdvancementEvent.AdvancementEarnEvent event) -> earn(event.getEntity(), event.getAdvancement().id().toString()));
         *///?}
         bus.addListener((PlayerEvent.PlayerLoggedInEvent event) -> run(LOGIN, event.getEntity()));
+        bus.addListener((OnDatapackSyncEvent event) -> (event.getPlayer() != null ? List.of(event.getPlayer()) : event.getPlayerList().getPlayers())
+            .forEach(player -> run(DATA_SENT, player)));
         bus.addListener((PlayerEvent.PlayerLoggedOutEvent event) -> run(LOGOUT, event.getEntity()));
         bus.addListener((PlayerEvent.PlayerChangedDimensionEvent event) -> run(DIMENSION_CHANGED, event.getEntity()));
         bus.addListener((PlayerEvent.PlayerRespawnEvent event) -> run(RESPAWN, event.getEntity()));

@@ -2,9 +2,8 @@ package com.tonywww.dustandash.dev.gametest;
 
 import com.tonywww.dustandash.content.equipment.EquipmentItems;
 import com.tonywww.dustandash.content.equipment.weapon.WhiteLightning;
-import com.tonywww.dustandash.content.reactor.simulation.NeutronContainerUpdater;
+import com.tonywww.dustandash.content.reactor.item.ItemNeutrons;
 import com.tonywww.dustandash.content.world.WorldItems;
-import com.tonywww.dustandash.platform.data.PlatformNbt;
 import com.tonywww.dustandash.platform.dev.GameTestContext;
 import com.tonywww.dustandash.platform.dev.PlatformGameTests;
 import com.tonywww.dustandash.platform.item.PlatformItemData;
@@ -34,17 +33,17 @@ final class ItemDataTests {
         context.checkEqual(123456, WhiteLightning.getAttackCounts(stack), "Attacks");
     }
 
+    /** What older versions wrote into an item still counts. */
     private static void neutrons(GameTestContext context) {
         ItemStack stack = new ItemStack(Items.IRON_INGOT);
-        CompoundTag tag = new CompoundTag();
-        tag.putInt(NeutronContainerUpdater.NEUTRON_TAG, NeutronContainerUpdater.MAX_NEUTRON - 1);
-        tag.putString("extra", "kept");
-        PlatformItemData.write(stack, tag);
-        context.check(!NeutronContainerUpdater.isFull(stack), "Full too early");
-        context.check(NeutronContainerUpdater.absorbOne(stack).absorbed(), "The last neutron was not absorbed");
-        context.check(NeutronContainerUpdater.isFull(stack), "Not full");
-        context.checkEqual("kept", PlatformNbt.getString(PlatformItemData.read(stack), "extra"), "Other data");
-        context.check(!NeutronContainerUpdater.absorbOne(stack).absorbed(), "More neutrons than fit");
+        context.check(!ItemNeutrons.isPresent(stack), "Neutrons in a new item");
+        for (int neutrons : new int[]{ItemNeutrons.MOST - 1, ItemNeutrons.MOST}) {
+            CompoundTag tag = new CompoundTag();
+            tag.putInt(ItemNeutrons.TAG, neutrons);
+            PlatformItemData.write(stack, tag);
+            context.checkEqual(neutrons, ItemNeutrons.get(stack), "Neutrons");
+            context.checkEqual(neutrons == ItemNeutrons.MOST, ItemNeutrons.isFull(stack), "Full with " + neutrons);
+        }
     }
 
     private static void unbreakable(GameTestContext context) {

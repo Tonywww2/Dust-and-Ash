@@ -1,0 +1,10 @@
+{
+  "first": "dustandash:life",
+  "second": "dustandash:order",
+  "keeps": true,
+  "cooldown": 40,
+  "effects": [
+    {"type": "dustandash:share_healing", "radius": 4, "health": 1},
+    {"type": "dustandash:strengthen_mark", "strength": 0.3, "most": 1.5}
+  ]
+}

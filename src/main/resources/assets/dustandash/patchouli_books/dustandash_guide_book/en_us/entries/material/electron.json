@@ -6,7 +6,7 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "$(item)Electrons$() power the $(l:ash/ionizer)Ionizer$(/l) and enter Pure Energy, fission fuel and neutron recipes.$(br2)Craft a $(item)Magnet$() from Nickel, Iron and $(item)Energized Dust$(). A furnace turns it into 2 Electrons; the $(l:ash/centrifuge)Centrifuge$(/l) yields 4 Electrons and 3 Iron Nuggets."
+      "text": "$(item)Electrons$() power the $(l:ash/ionizer)Ionizer$(/l) and enter Pure Energy, fission fuel and neutron bombardment.$(br2)Craft a $(item)Magnet$() from Nickel, Iron and $(item)Energized Dust$(). A furnace turns it into 2 Electrons; the $(l:ash/centrifuge)Centrifuge$(/l) yields 4 Electrons and 3 Iron Nuggets."
     },
     {
       "type": "patchouli:crafting",
@@ -18,7 +18,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "A running reactor offers a larger source: one Uranium Ingot holding 1280 neutrons and 1 Electron craft into 42 Electrons. See $(l:fission_reactor/neutron)Neutron Bombardment$(/l) for how items absorb neutrons."
+      "text": "A running reactor offers a larger source: in the $(l:fission_reactor/neutron)Bombardment Chamber$(/l), one Uranium Ingot and 1 Electron become 42 Electrons."
     }
   ]
 }

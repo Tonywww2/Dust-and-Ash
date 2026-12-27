@@ -436,6 +436,38 @@
       "dustandash:rite/return"
     ]
   },
+  "item.neutron_ray.start": {
+    "subtitle": "subtitles.dustandash.item.neutron_ray.start",
+    "sounds": [
+      "dustandash:item/neutron_ray/start"
+    ]
+  },
+  "item.neutron_ray.hum": {
+    "subtitle": "subtitles.dustandash.item.neutron_ray.hum",
+    "sounds": [
+      "dustandash:item/neutron_ray/hum_1",
+      "dustandash:item/neutron_ray/hum_2",
+      "dustandash:item/neutron_ray/hum_3"
+    ]
+  },
+  "item.neutron_ray.stop": {
+    "subtitle": "subtitles.dustandash.item.neutron_ray.stop",
+    "sounds": [
+      "dustandash:item/neutron_ray/stop"
+    ]
+  },
+  "item.neutron_ray_gun.empty": {
+    "subtitle": "subtitles.dustandash.item.neutron_ray_gun.empty",
+    "sounds": [
+      "dustandash:item/neutron_ray_gun/empty"
+    ]
+  },
+  "item.neutron_ray_gun.plugin": {
+    "subtitle": "subtitles.dustandash.item.neutron_ray_gun.plugin",
+    "sounds": [
+      "dustandash:item/neutron_ray_gun/plugin"
+    ]
+  },
   "legacy.item.rock_solid": {
     "subtitle": "subtitles.dustandash.item.rock_solid",
     "sounds": [
@@ -983,6 +1015,106 @@
   },
   "legacy.rite.return": {
     "subtitle": "subtitles.dustandash.rite.return",
+    "sounds": []
+  },
+  "item.illumiarm.beam": {
+    "subtitle": "subtitles.dustandash.item.illumiarm.beam",
+    "sounds": [
+      "dustandash:item/illumiarm/beam"
+    ]
+  },
+  "item.illumiarm.swing": {
+    "subtitle": "subtitles.dustandash.item.illumiarm.swing",
+    "sounds": [
+      "dustandash:item/illumiarm/swing"
+    ]
+  },
+  "item.illumiarm.skill": {
+    "subtitle": "subtitles.dustandash.item.illumiarm.skill",
+    "sounds": [
+      "dustandash:item/illumiarm/skill"
+    ]
+  },
+  "item.illumiarm.bloom": {
+    "subtitle": "subtitles.dustandash.item.illumiarm.bloom",
+    "sounds": [
+      "dustandash:item/illumiarm/bloom"
+    ]
+  },
+  "item.illumiarm.switch": {
+    "subtitle": "subtitles.dustandash.item.illumiarm.switch",
+    "sounds": [
+      "dustandash:item/illumiarm/switch"
+    ]
+  },
+  "item.illumiarm.reaction": {
+    "subtitle": "subtitles.dustandash.item.illumiarm.reaction",
+    "sounds": [
+      "dustandash:item/illumiarm/reaction"
+    ]
+  },
+  "item.illumiarm.ring": {
+    "subtitle": "subtitles.dustandash.item.illumiarm.ring",
+    "sounds": [
+      "dustandash:item/illumiarm/ring"
+    ]
+  },
+  "item.illumiarm.overexposed": {
+    "subtitle": "subtitles.dustandash.item.illumiarm.overexposed",
+    "sounds": [
+      "dustandash:item/illumiarm/overexposed"
+    ]
+  },
+  "legacy.item.illumiarm.beam": {
+    "subtitle": "subtitles.dustandash.item.illumiarm.beam",
+    "sounds": []
+  },
+  "legacy.item.illumiarm.swing": {
+    "subtitle": "subtitles.dustandash.item.illumiarm.swing",
+    "sounds": []
+  },
+  "legacy.item.illumiarm.skill": {
+    "subtitle": "subtitles.dustandash.item.illumiarm.skill",
+    "sounds": []
+  },
+  "legacy.item.illumiarm.bloom": {
+    "subtitle": "subtitles.dustandash.item.illumiarm.bloom",
+    "sounds": []
+  },
+  "legacy.item.illumiarm.switch": {
+    "subtitle": "subtitles.dustandash.item.illumiarm.switch",
+    "sounds": []
+  },
+  "legacy.item.illumiarm.reaction": {
+    "subtitle": "subtitles.dustandash.item.illumiarm.reaction",
+    "sounds": []
+  },
+  "legacy.item.illumiarm.ring": {
+    "subtitle": "subtitles.dustandash.item.illumiarm.ring",
+    "sounds": []
+  },
+  "legacy.item.illumiarm.overexposed": {
+    "subtitle": "subtitles.dustandash.item.illumiarm.overexposed",
+    "sounds": []
+  },
+  "legacy.item.neutron_ray.start": {
+    "subtitle": "subtitles.dustandash.item.neutron_ray.start",
+    "sounds": []
+  },
+  "legacy.item.neutron_ray.hum": {
+    "subtitle": "subtitles.dustandash.item.neutron_ray.hum",
+    "sounds": []
+  },
+  "legacy.item.neutron_ray.stop": {
+    "subtitle": "subtitles.dustandash.item.neutron_ray.stop",
+    "sounds": []
+  },
+  "legacy.item.neutron_ray_gun.empty": {
+    "subtitle": "subtitles.dustandash.item.neutron_ray_gun.empty",
+    "sounds": []
+  },
+  "legacy.item.neutron_ray_gun.plugin": {
+    "subtitle": "subtitles.dustandash.item.neutron_ray_gun.plugin",
     "sounds": []
   }
 }

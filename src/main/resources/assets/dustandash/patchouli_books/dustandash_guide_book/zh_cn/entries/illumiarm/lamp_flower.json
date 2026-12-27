@@ -1,0 +1,30 @@
+{
+  "name": "花瓣与灯花",
+  "icon": "dustandash:lamp_flower",
+  "category": "dustandash:illumiarm",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "花瓣的作用都是“在某个时候，多发生一件事”。每片花瓣占用 COST，总数不能超过杵身的上限，同一种只能装一片。$(br2)花瓣不能合成，只能从$(item)灯花$()上收。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dustandash:crafting/lamp_flower"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "把灯花种在泥土或耕地上，用$(l:dust/basic_dust)基础尘$(/l)对它使用，每个阶段喂一份，一共四份。$(br2)第一次喂的尘和周围的明暗，决定它长出哪种花瓣。之后只认同一种尘。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "明暗不合适时灯花只会停住，不会枯死；空手对它使用，可以知道它在等什么。$(br2)长成后收下花瓣，有时还能收回一粒种子。每种花瓣要的尘、亮度与时间，见 JEI 的$(thing)灯花$()页，或按住 $(thing)Alt$() 看花瓣的说明。"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "title": "独自生长",
+      "item": "dustandash:solitude_petal",
+      "text": "有一种花瓣不需要喂尘：周围几格内没有别的灯花时，它会自己慢慢长出$(item)独照花瓣$()。"
+    }
+  ]
+}

@@ -39,7 +39,7 @@ import net.neoforged.neoforge.network.handling.IPayloadContext;
  * order of declaration. Handlers run on the main thread of the receiving side.
  */
 public final class PlatformNetwork {
-    private static final String PROTOCOL = "3";
+    private static final String PROTOCOL = "5";
     private static final List<Message<?>> MESSAGES = new ArrayList<>();
 
     private PlatformNetwork() {

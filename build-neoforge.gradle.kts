@@ -77,6 +77,7 @@ dependencies {
         compileOnly(patchouli)
         runtimeOnly(patchouli)
     }
+    runtimeOnly("maven.modrinth:athena-ctm:${property("deps.athena")}")
 
     testImplementation(platform("org.junit:junit-bom:5.11.4"))
     testImplementation("org.junit.jupiter:junit-jupiter")
@@ -165,7 +166,7 @@ publishMods {
         client = true
         server = true
         requires("geckolib", "curios")
-        optional("jei")
+        optional("jei", "athena")
         if (patchouli.isNotEmpty()) optional("patchouli")
     }
 }

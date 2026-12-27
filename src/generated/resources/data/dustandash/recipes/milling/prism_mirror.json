@@ -1,0 +1,29 @@
+{
+  "type": "dustandash:milling",
+  "key": {
+    "#": {
+      "item": "dustandash:iron_scrap"
+    },
+    "A": {
+      "item": "dustandash:order_dust"
+    },
+    "Q": {
+      "item": "minecraft:quartz"
+    },
+    "catalyst": {
+      "item": "dustandash:glass_container"
+    }
+  },
+  "output": {
+    "count": 1,
+    "item": "dustandash:prism_mirror"
+  },
+  "pattern": [
+    "  Q  ",
+    " QAQ ",
+    " QAQ ",
+    "QQAQQ",
+    "#####"
+  ],
+  "step1": false
+}

@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "dustandash:crystal_bend"
+    },
+    "B": {
+      "item": "dustandash:neutron_guide"
+    },
+    "C": {
+      "item": "dustandash:titanium_tungsten_alloy"
+    },
+    "D": {
+      "item": "dustandash:neutron_container"
+    }
+  },
+  "pattern": [
+    "ABC",
+    " DC"
+  ],
+  "result": {
+    "item": "dustandash:neutron_ray_gun"
+  },
+  "show_notification": true
+}

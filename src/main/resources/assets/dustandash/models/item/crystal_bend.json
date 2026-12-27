@@ -1,0 +1,45 @@
+{
+  "parent": "block/block",
+  "textures": {
+    "particle": "dustandash:block/crystal_bend_side",
+    "side": "dustandash:block/crystal_bend_side",
+    "ring": "dustandash:block/neutron_guide_side",
+    "end": "dustandash:block/neutron_guide_end"
+  },
+  "elements": [
+    {
+      "from": [2, 2, 2],
+      "to": [14, 14, 14],
+      "faces": {
+        "north": {"texture": "#side", "uv": [2, 2, 14, 14]},
+        "east": {"texture": "#side", "uv": [2, 2, 14, 14]},
+        "south": {"texture": "#side", "uv": [2, 2, 14, 14]},
+        "west": {"texture": "#side", "uv": [2, 2, 14, 14]},
+        "up": {"texture": "#side", "uv": [2, 2, 14, 14]},
+        "down": {"texture": "#side", "uv": [2, 2, 14, 14]}
+      }
+    },
+    {
+      "from": [3, 3, 0],
+      "to": [13, 13, 2],
+      "faces": {
+        "north": {"texture": "#end", "uv": [3, 3, 13, 13], "cullface": "north"},
+        "up": {"texture": "#ring", "uv": [3, 0, 13, 2]},
+        "down": {"texture": "#ring", "uv": [3, 14, 13, 16]},
+        "east": {"texture": "#ring", "uv": [3, 0, 13, 2], "rotation": 90},
+        "west": {"texture": "#ring", "uv": [3, 0, 13, 2], "rotation": 270}
+      }
+    },
+    {
+      "from": [3, 14, 3],
+      "to": [13, 16, 13],
+      "faces": {
+        "up": {"texture": "#end", "uv": [3, 3, 13, 13], "cullface": "up"},
+        "north": {"texture": "#ring", "uv": [3, 0, 13, 2]},
+        "east": {"texture": "#ring", "uv": [3, 0, 13, 2]},
+        "south": {"texture": "#ring", "uv": [3, 0, 13, 2]},
+        "west": {"texture": "#ring", "uv": [3, 0, 13, 2]}
+      }
+    }
+  ]
+}

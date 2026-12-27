@@ -1,54 +1,37 @@
 {
   "name": "Neutron Bombardment",
-  "icon": "dustandash:pure_energy",
+  "icon": "dustandash:bombardment_chamber",
   "category": "dustandash:fission_reactor",
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "The $(item)Fission Reactor Controller$() has one neutron bombardment slot. Items in the $(thing)dustandash:neutron_container$() data tag absorb neutrons while the reactor has any stored.$(br2)Each absorption adds 1 neutron to the item and removes 1 from the reactor."
+      "text": "A $(item)Bombardment Chamber$() holds items in a beam. Neutrons come in at the back; those left over leave at the front, for another chamber or a $(l:fission_reactor/neutron_container)Neutron Container$(/l).$(br2)An item absorbs up to 160 neutrons per second. A whole stack does so at once and is as fast as one item if there are enough. See $(l:fission_reactor/beam)Leading Neutrons Out$(/l)."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dustandash:crafting/bombardment_chamber"
     },
     {
       "type": "patchouli:text",
-      "text": "One item can hold up to 1280 neutrons. Its tooltip has a small readout like the controller's, with the exact amount and whether the item is full.$(br2)A full item stops absorbing and can be removed for neutron-based crafting."
+      "text": "The material goes into the single slot on the left, additions into the nine in the middle; products come out on the right. Hoppers work on every side.$(br2)The row on top shows what can be made. A click chooses a product and sets its $(thing)dose per item$(); the arrows change it. Without additions the chamber waits and does not make anything else."
+    },
+    {
+      "type": "patchouli:image",
+      "title": "What Becomes of Iron",
+      "images": ["dustandash:patchouli_books/dustandash_guide_book/imgs/fr_neutron_ladder.png"],
+      "text": "Metals get heavier with neutrons. The numbers are doses per item."
     },
     {
       "type": "patchouli:text",
-      "text": "Every current neutron recipe requires and consumes material containing 1280 neutrons. The data tag controls which items accept neutrons, while JEI shows each recipe's items, counts and additions.$(br2)The following pages list all nine recipes."
-    },
-    {
-      "type": "patchouli:crafting",
-      "recipe": "dustandash:crafting/neutron_diamond_block",
-      "recipe2": "dustandash:crafting/neutron_gold_block"
-    },
-    {
-      "type": "patchouli:crafting",
-      "title": "Electron, Indestructible",
-      "recipe": "dustandash:crafting/neutron_electron",
-      "recipe2": "dustandash:crafting/neutron_indestructible"
-    },
-    {
-      "type": "patchouli:crafting",
-      "recipe": "dustandash:crafting/neutron_titanium",
-      "recipe2": "dustandash:crafting/neutron_tungsten"
+      "text": "The dose decides where a metal stops, and each item also leaves one Electron. Between any two metals it is the difference of their atomic weights times 160.$(br2)From light to heavy: Aluminum, Titanium, Iron, Nickel, Copper, Silver, Tin, Tungsten, Osmium, Gold, Lead, Uranium."
     },
     {
       "type": "patchouli:text",
-      "text": "Once full of neutrons, an $(item)Apotheosis Crystal$() and a $(item)Depravity Crystal$() are crafted with Souls of Light and Pure Darkness into an $(item)Eternal Light Crystal$() and a $(item)Forever Dark Crystal$().$(br2)These two, each filled again, form a $(item)Void Crystal$(). The three make the Light Forged Halo, Dark Forged Halo and Imaginary Ring."
+      "text": "Nine products need additions and a dose of 1,280. Besides Electrons:$(br)$(thing)Block of Coal$(): Block of Diamond$(br)$(thing)Stone$(): Block of Gold$(br)$(thing)Uranium Ingot$(): 42 Electrons$(br)$(thing)Rock Solid$(): Indestructible$(br)$(thing)5 Iron Ingots$(): 6 Titanium Ingots$(br)$(thing)Iron and Netherite$(): 4 Tungsten Ingots$(br2)The others are crystals. JEI shows how many Electrons they take."
     },
     {
-      "type": "patchouli:crafting",
-      "title": "Eternal Light Crystal",
-      "recipe": "dustandash:crafting/neutron_eternal_light_crystal"
-    },
-    {
-      "type": "patchouli:crafting",
-      "title": "Forever Dark Crystal",
-      "recipe": "dustandash:crafting/neutron_forever_dark_crystal"
-    },
-    {
-      "type": "patchouli:crafting",
-      "title": "Void Crystal",
-      "recipe": "dustandash:crafting/neutron_void_crystal"
+      "type": "patchouli:text",
+      "text": "An $(item)Apotheosis Crystal$() with six Souls of Light becomes an $(item)Eternal Light Crystal$(), a $(item)Depravity Crystal$() with six Pure Darkness a $(item)Forever Dark Crystal$().$(br2)These two and one Pure Energy become a $(item)Void Crystal$(). The three make the Light Forged Halo, Dark Forged Halo and Imaginary Ring."
     }
   ]
 }

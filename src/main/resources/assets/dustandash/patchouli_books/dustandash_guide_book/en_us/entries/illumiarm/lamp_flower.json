@@ -1,0 +1,30 @@
+{
+  "name": "Petals",
+  "icon": "dustandash:lamp_flower",
+  "category": "dustandash:illumiarm",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Each petal makes something more happen at a certain moment. Petals take COST, and the body sets how much there is; two of a kind do not fit.$(br2)Petals cannot be crafted. They grow on $(item)Lamp Flowers$()."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dustandash:crafting/lamp_flower"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Plant it on dirt or farmland and use a $(l:dust/basic_dust)basic dust$(/l) on it, one in each of its four stages.$(br2)The first dust and the light around it decide which petal it grows. After that it only takes the same dust."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "In the wrong light it only waits and never dies; use an empty hand on it to learn what it is waiting for.$(br2)A ripe one gives its petal, and sometimes a seed, too. JEI shows the dust, light and time of each petal under $(thing)Lamp Flower$(), and so does the tooltip of the petal while $(thing)Alt$() is held."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "title": "Growing Alone",
+      "item": "dustandash:solitude_petal",
+      "text": "One petal takes no dust: a lamp flower with no other one within a few blocks slowly grows a $(item)Solitude Petal$() by itself."
+    }
+  ]
+}

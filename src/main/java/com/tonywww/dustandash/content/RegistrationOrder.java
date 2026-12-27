@@ -18,7 +18,9 @@ final class RegistrationOrder {
         "automatic_milling_recycler", "ionizer", "item_sender", "log_pile", "smooth_cobblestone", "block_of_ash_steel",
         "titanium_sand_block", "integrated_frame_1", "integrated_frame_2", "integrated_frame_3", "cooled_magma_block", "netherite_mud",
         "cobblestone_with_moss", "strengthened_cement", "bracket", "fission_reactor_controller", "fission_reactor_casing",
-        "fission_reactor_cooling_cell", "fission_reactor_fuel_cell", "fission_reactor_interface");
+        "fission_reactor_cooling_cell", "fission_reactor_fuel_cell", "fission_reactor_interface", "neutron_port", "neutron_guide",
+        "crystal_bend", "neutron_container", "light_neutron_container", "void_neutron_container", "bombardment_chamber",
+        "lamp_flower", "death_ray");
 
     /** The items without the block items, which follow in the order of the blocks. */
     private static final List<String> ITEMS = List.of(
@@ -42,7 +44,15 @@ final class RegistrationOrder {
         "ash_steel_structural_components", "ash_steel_cylinder", "ash_steel_lever", "reaction_chamber", "power_converter",
         "redstone_vacuum_tube", "iron_scrap", "redstone_scrap", "ash_steel_scrap", "carbon_fiber_scrap", "titanium_plate_scrap",
         "refined_uranium", "empty_fuel_container", "u235_fuel", "u235_fuel_metal", "u235_fuel_life", "u235_fuel_order", "u235_fuel_fire",
-        "u235_fuel_earth", "basic_cooling", "cooling_tier_1", "cooling_tier_2", "cooling_tier_3", "unwritten_book", "outside_rift", "shape_imprint");
+        "u235_fuel_earth", "basic_cooling", "cooling_tier_1", "cooling_tier_2", "cooling_tier_3", "unwritten_book", "outside_rift", "shape_imprint",
+        "reactor_simulator",
+        "ash_steel_illumiarm", "ash_steel_melee_illumiarm", "titanium_illumiarm", "titanium_melee_illumiarm", "pierce_head", "blade_head",
+        "straight_mirror", "prism_mirror", "focus_mirror", "metal_core", "life_core", "order_core", "fire_core", "earth_core",
+        "reproduce_core", "inherit_core", "metamorphose_core", "crystallize_core", "seep_core", "extinguish_core", "absorb_core",
+        "smelt_core", "blocking_core", "lacerate_core", "ring_petal", "divination_petal", "momentum_petal", "gleam_petal",
+        "overexposure_petal", "solitude_petal",
+        "neutron_ray_gun", "light_neutron_cell", "void_neutron_cell", "activation_amplifier", "activation_filter", "steering_crystal",
+        "beam_collimator");
 
     private RegistrationOrder() {
     }

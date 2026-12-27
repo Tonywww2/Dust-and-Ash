@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "dustandash:fission_reactor_casing"
+    },
+    "B": {
+      "tag": "forge:ingots/nickel"
+    },
+    "C": {
+      "item": "dustandash:glass_container"
+    },
+    "D": {
+      "item": "dustandash:reaction_chamber"
+    },
+    "E": {
+      "item": "dustandash:basic_machine_frame"
+    }
+  },
+  "pattern": [
+    "ABA",
+    "CDC",
+    "AEA"
+  ],
+  "result": {
+    "item": "dustandash:bombardment_chamber"
+  },
+  "show_notification": true
+}

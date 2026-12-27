@@ -1,0 +1,58 @@
+{
+  "name": "Neutron Rays",
+  "icon": "dustandash:neutron_ray_gun",
+  "category": "dustandash:fission_reactor",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "A $(item)Death Ray$() goes to the end of a $(l:fission_reactor/beam)neutron beam$(/l) and takes the neutrons at its back. With a redstone signal it shoots a ray 64 blocks long, which hurts every creature in its way twice a second.$(br2)More neutrons per tick do more damage, up to 1,280. Without a signal it takes none."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dustandash:crafting/death_ray"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "The $(item)Neutron Ray Gun$() is charged in a $(l:fission_reactor/neutron)Bombardment Chamber$(/l), in the slots for materials. Hold the use key for a steady ray 32 blocks long.$(br2)The neutrons in the gun decay as well: after 10 minutes half of them are gone."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dustandash:crafting/neutron_ray_gun"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Both rays go through armor, shields, stone and metal, and break no blocks.$(br2)A single block of water stops them.$(br2)They pierce every creature in their way and lose 25% of their damage at each. Neutrons hurt through water: skeletons, golems and others that hold little of it take half the damage."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "The gun takes two plugins. Put plugin and gun on top of each other in the inventory with a right click. A right click on the gun with nothing on the cursor takes out the last one.$(br2)$(thing)Light-Lined Cell$(): neutrons decay more slowly.$(br)$(thing)Formless Cell$(): neutrons no longer decay.$(br)Only one of the two fits."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dustandash:crafting/light_neutron_cell",
+      "recipe2": "dustandash:crafting/void_neutron_cell"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(thing)Activation Amplifier$(): the ray leaves stronger radioactivity.$(br)$(thing)Activation Filter$(): the ray leaves no radioactivity and does the same damage.$(br)Only one of the two fits."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dustandash:crafting/activation_amplifier",
+      "recipe2": "dustandash:crafting/activation_filter"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(thing)Steering Crystal$(): the ray bends toward the monsters near the line of sight, one after another.$(br)$(thing)Beam Collimator$(): the same damage for half the neutrons."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dustandash:crafting/steering_crystal",
+      "recipe2": "dustandash:crafting/beam_collimator"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Creatures and blocks hit by a ray become radioactive. A radioactive creature is hurt again and again and regains half as much health. So does whoever stays close to a radioactive block. It fades with time.$(br2)A ray also bombards items on the ground, but they absorb few of its neutrons."
+    }
+  ]
+}

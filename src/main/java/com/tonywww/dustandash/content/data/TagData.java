@@ -61,7 +61,9 @@ public final class TagData {
         blocks(ModTags.Blocks.FISSION_REACTOR_WALL)
             .addTags(commonBlockTag("storage_blocks"))
             .add(Blocks.GRAY_STAINED_GLASS, Blocks.GRAY_CONCRETE)
+            .add(ReactorBlocks.NEUTRON_PORT)
             .save(out);
+        blocks(ModTags.Blocks.STOPS_NEUTRONS).addTags(BlockTags.ICE).save(out);
         blocks(BlockTags.MOSS_REPLACEABLE).add(MaterialBlocks.COBBLESTONE_WITH_MOSS).save(out);
         blocks(BlockTags.MINEABLE_WITH_AXE).add(MaterialBlocks.LOG_PILE).save(out);
         // Nothing yet; the file has always been there.
@@ -75,7 +77,10 @@ public final class TagData {
                 MaterialBlocks.COOLED_MAGMA_BLOCK, MaterialBlocks.COBBLESTONE_WITH_MOSS, MachineBlocks.ITEM_SENDER,
                 MaterialBlocks.STRENGTHENED_CEMENT, ReactorBlocks.FISSION_REACTOR_CONTROLLER, ReactorBlocks.FISSION_REACTOR_CASING,
                 ReactorBlocks.FISSION_REACTOR_COOLING_CELL, ReactorBlocks.FISSION_REACTOR_FUEL_CELL,
-                ReactorBlocks.FISSION_REACTOR_INTERFACE, MaterialBlocks.SMOOTH_COBBLESTONE)
+                ReactorBlocks.FISSION_REACTOR_INTERFACE, ReactorBlocks.NEUTRON_PORT, ReactorBlocks.NEUTRON_GUIDE,
+                ReactorBlocks.CRYSTAL_BEND, ReactorBlocks.NEUTRON_CONTAINER, ReactorBlocks.LIGHT_NEUTRON_CONTAINER,
+                ReactorBlocks.VOID_NEUTRON_CONTAINER, ReactorBlocks.BOMBARDMENT_CHAMBER, ReactorBlocks.DEATH_RAY,
+                MaterialBlocks.SMOOTH_COBBLESTONE)
             .save(out);
         blocks(BlockTags.MINEABLE_WITH_SHOVEL)
             .add(WorldBlocks.DUST_SOURCE, MaterialBlocks.TITANIUM_SAND_BLOCK, MaterialBlocks.NETHERITE_MUD)
@@ -123,12 +128,15 @@ public final class TagData {
                 ElementItems.SEEP_DUST, ElementItems.EXTINGUISH_DUST, ElementItems.ABSORB_DUST, ElementItems.SMELT_DUST,
                 ElementItems.BLOCKING_DUST, ElementItems.LACERATE_DUST)
             .save(out);
-        // The materials of the recipes that need neutrons.
+        // The materials that a reactor could fill with neutrons before there were bombardment chambers, and those that neutrons make heavier.
         items(ModTags.Items.NEUTRON_CONTAINER)
             .add(Items.COAL_BLOCK, Items.STONE, Items.IRON_INGOT, Items.NETHERITE_INGOT)
             .add(MaterialItems.URANIUM_INGOT, EquipmentItems.ROCK_SOLID)
             .add(ElementItems.APOTHEOSIS_CRYSTAL, ElementItems.DEPRAVITY_CRYSTAL, ElementItems.ETERNAL_LIGHT_CRYSTAL,
                 ElementItems.FOREVER_DARK_CRYSTAL)
+            .addTags(commonTag("ingots/aluminum"), commonTag("ingots/titanium"), commonTag("ingots/nickel"), commonTag("ingots/copper"),
+                commonTag("ingots/silver"), commonTag("ingots/tin"), commonTag("ingots/tungsten"), commonTag("ingots/osmium"),
+                commonTag("ingots/gold"), commonTag("ingots/lead"))
             .save(out);
     }
 

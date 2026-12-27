@@ -1,6 +1,30 @@
 {
   "variants": {
     "": {"model": "dustandash:block/ash_collector"}
+  },
+  "athena:loader": "athena:ctm",
+  "connect_to": {"type": "sameBlock"},
+  "ctm_textures": {
+    "default": {
+      "particle": "dustandash:block/ash_collector_side",
+      "center": "dustandash:block/ctm/ash_collector_side/empty",
+      "vertical": "dustandash:block/ash_collector_side",
+      "horizontal": "dustandash:block/ctm/ash_collector_side/empty",
+      "empty": "dustandash:block/ctm/ash_collector_side/empty"
+    },
+    "up": {
+      "particle": "dustandash:block/ash_collector_top",
+      "center": "dustandash:block/ctm/ash_collector_top/center",
+      "vertical": "dustandash:block/ctm/ash_collector_top/vertical",
+      "horizontal": "dustandash:block/ctm/ash_collector_top/horizontal",
+      "empty": "dustandash:block/ctm/ash_collector_top/empty"
+    },
+    "down": {
+      "particle": "dustandash:block/ash_collector_top",
+      "center": "dustandash:block/ctm/ash_collector_top/center",
+      "vertical": "dustandash:block/ctm/ash_collector_top/vertical",
+      "horizontal": "dustandash:block/ctm/ash_collector_top/horizontal",
+      "empty": "dustandash:block/ctm/ash_collector_top/empty"
+    }
   }
-
 }

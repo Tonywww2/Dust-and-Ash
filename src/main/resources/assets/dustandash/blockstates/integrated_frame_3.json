@@ -1,6 +1,22 @@
 {
   "variants": {
     "": {"model": "dustandash:block/integrated_frame_3"}
+  },
+  "athena:loader": "athena:ctm",
+  "connect_to": {
+    "type": "or",
+    "conditions": [
+      {"type": "state", "block": "dustandash:integrated_block"},
+      {"type": "state", "block": "dustandash:integrated_frame_1"},
+      {"type": "state", "block": "dustandash:integrated_frame_2"},
+      {"type": "state", "block": "dustandash:integrated_frame_3"}
+    ]
+  },
+  "ctm_textures": {
+    "particle": "dustandash:block/integrated_frame_3",
+    "center": "dustandash:block/ctm/integrated_frame_3/center",
+    "vertical": "dustandash:block/ctm/integrated_frame_3/vertical",
+    "horizontal": "dustandash:block/ctm/integrated_frame_3/horizontal",
+    "empty": "dustandash:block/ctm/integrated_frame_3/empty"
   }
-
 }

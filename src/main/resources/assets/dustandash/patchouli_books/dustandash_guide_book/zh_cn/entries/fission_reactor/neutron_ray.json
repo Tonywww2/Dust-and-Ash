@@ -1,0 +1,58 @@
+{
+  "name": "中子射线",
+  "icon": "dustandash:neutron_ray_gun",
+  "category": "dustandash:fission_reactor",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(item)死光$()装在$(l:fission_reactor/beam)中子束$(/l)的末端，从后方接收中子。得到红石信号后，它向前方射出 64 格的射线，每半秒伤害一次途中的生物。$(br2)每刻得到的中子越多，伤害越高，至多 1,280 个。没有信号时，它不取用中子。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dustandash:crafting/death_ray"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(item)中子射线枪$()在$(l:fission_reactor/neutron)中子轰击仓$(/l)中充入中子，与材料放入同样的槽位。按住使用键，射线持续照射 32 格。$(br2)枪里的中子同样会衰变，放置 10 分钟只剩一半。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dustandash:crafting/neutron_ray_gun"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "两种射线都穿过护甲、盾牌、石头与金属，也不破坏方块。$(br2)一格水便能挡下它们。$(br2)射线贯穿途中的每一个生物，每贯穿一个，伤害减少 25%。中子依靠水分伤害生物，骷髅、铁傀儡之类含水很少，只承受一半伤害。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "射线枪可以装入两个插件。在物品栏中把插件与枪叠在一起，按右键装入；空手右键点击枪，取出最后装入的插件。$(br2)$(thing)光衬弹仓$()：中子衰变得更慢。$(br)$(thing)无形弹仓$()：中子不再衰变。$(br)两种弹仓只能选择一种。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dustandash:crafting/light_neutron_cell",
+      "recipe2": "dustandash:crafting/void_neutron_cell"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(thing)活化增幅器$()：射线带来的放射性增强。$(br)$(thing)活化滤片$()：射线不再带来放射性，伤害不变。$(br)两者只能选择一种。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dustandash:crafting/activation_amplifier",
+      "recipe2": "dustandash:crafting/activation_filter"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(thing)引束晶体$()：射线会拐弯，依次转向视线附近的怪物。$(br)$(thing)聚束器$()：伤害不变，消耗的中子减半。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dustandash:crafting/steering_crystal",
+      "recipe2": "dustandash:crafting/beam_collimator"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "射线击中的生物与方块都会带上放射性。带有放射性的生物不断受到伤害，回复的生命减半；靠近带有放射性的方块也是如此。放射性随时间消退。$(br2)射线击中地上的物品时，也会对它们进行轰击，但只有很少的中子被吸收。"
+    }
+  ]
+}

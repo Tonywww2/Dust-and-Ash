@@ -1,0 +1,7 @@
+{
+  "first": "dustandash:earth",
+  "second": "dustandash:life",
+  "keeps": false,
+  "cooldown": 40,
+  "effects": [{"type": "dustandash:absorption", "health": 4, "ticks": 200}]
+}

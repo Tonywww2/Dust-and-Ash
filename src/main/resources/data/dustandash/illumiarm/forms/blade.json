@@ -1,0 +1,8 @@
+{
+  "item": "dustandash:blade_head",
+  "action": "dustandash:blade",
+  "melee": true,
+  "attack": {"damage": [1, 1.1, 1.65], "interval": 10, "reach": 3.5, "width": 100, "targets": 8, "light": 4},
+  "skill": {"damage": 4.5, "cost": 25, "charge": 0, "reach": 5, "width": 0.9},
+  "bloom": {"damage": 2.5, "interval": 10, "lasts": 40, "reach": 5}
+}

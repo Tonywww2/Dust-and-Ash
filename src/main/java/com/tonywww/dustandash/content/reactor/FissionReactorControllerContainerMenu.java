@@ -1,26 +1,25 @@
 package com.tonywww.dustandash.content.reactor;
 
-import com.tonywww.dustandash.content.reactor.simulation.NeutronSlotState;
 import com.tonywww.dustandash.content.reactor.simulation.ReactorOperatingState;
 import com.tonywww.dustandash.content.reactor.simulation.ReactorStructureIssue;
 import com.tonywww.dustandash.core.gui.AbstractMachineMenu;
-import com.tonywww.dustandash.platform.gui.SlotItemHandler;
-import com.tonywww.dustandash.platform.machine.PlatformCapabilities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.inventory.SimpleContainerData;
-import net.minecraft.world.item.ItemStack;
 
 public class FissionReactorControllerContainerMenu extends AbstractMachineMenu<FissionReactorControllerEntity> {
+    public static final int PULL_RODS = 0;
+    public static final int PUSH_RODS = 1;
+
     private final ContainerData data;
 
     public FissionReactorControllerContainerMenu(int id, Inventory playerInventory, FissionReactorControllerEntity controller, ContainerData data) {
         super(ReactorMenus.FISSION_REACTOR_CONTROLLER_CONTAINER.get(), id, playerInventory, controller,
-            ReactorBlocks.FISSION_REACTOR_CONTROLLER.get(), 1, 17, 117);
+            ReactorBlocks.FISSION_REACTOR_CONTROLLER.get(), 0, 17, 117);
         this.data = data;
-        controller.getCapability(PlatformCapabilities.ITEM_HANDLER).ifPresent(handler -> addSlot(new SlotItemHandler(handler, 0, 7, 92)));
         addDataSlots(data);
     }
 
@@ -33,8 +32,14 @@ public class FissionReactorControllerContainerMenu extends AbstractMachineMenu<F
         return tileEntity.getBlockPos();
     }
 
-    public int getHeat() {
-        return ReactorReading.HEAT.read(data);
+    /** In degrees. */
+    public int getTemperature() {
+        return ReactorReading.TEMPERATURE.read(data);
+    }
+
+    /** The temperature at which the fuel reacts best. */
+    public int getIdealTemperature() {
+        return ReactorReading.IDEAL_TEMPERATURE.read(data);
     }
 
     public int getEnergy() {
@@ -49,8 +54,9 @@ public class FissionReactorControllerContainerMenu extends AbstractMachineMenu<F
         return ReactorReading.HEIGHT.read(data);
     }
 
-    public int getNeutron() {
-        return ReactorReading.NEUTRON.read(data);
+    /** Neutrons per tick. */
+    public int getNeutronRate() {
+        return ReactorReading.NEUTRON_RATE.read(data);
     }
 
     public int getFuelCellCount() {
@@ -61,6 +67,22 @@ public class FissionReactorControllerContainerMenu extends AbstractMachineMenu<F
         return ReactorReading.COOLING_CELL_COUNT.read(data);
     }
 
+    /** How many of the cooling cells carry heat away. */
+    public int getWorkingCellCount() {
+        return ReactorReading.WORKING_CELL_COUNT.read(data);
+    }
+
+    /** The control rods as the player has set them, from 0 to 15. */
+    public int getSetRods() {
+        return ReactorReading.SET_RODS.read(data);
+    }
+
+    /** The control rods as the redstone signal pushes them, from 0 to 15. */
+    public int getSignalRods() {
+        return ReactorReading.SIGNAL_RODS.read(data);
+    }
+
+    /** In percent. */
     public int getEfficiency() {
         return ReactorReading.EFFICIENCY.read(data);
     }
@@ -78,15 +100,28 @@ public class FissionReactorControllerContainerMenu extends AbstractMachineMenu<F
         return new BlockPos(ReactorReading.PROBLEM_X.read(data), ReactorReading.PROBLEM_Y.read(data), ReactorReading.PROBLEM_Z.read(data));
     }
 
-    public NeutronSlotState getNeutronSlotState() {
-        return NeutronSlotState.byId(ReactorReading.NEUTRON_SLOT_STATE.read(data));
+    /** How many ports there are in the wall. */
+    public int getPorts() {
+        return ReactorReading.PORTS.read(data);
     }
 
-    public int getEnergyGenerationRate() {
+    /** How many of the neutrons somebody takes, per tick. */
+    public int getNeutronsTaken() {
+        return ReactorReading.NEUTRONS_TAKEN.read(data);
+    }
+
+    /** FE per tick. */
+    public int getEnergyRate() {
         return ReactorReading.ENERGY_RATE.read(data);
     }
 
-    public ItemStack getNeutronContainer() {
-        return this.slots.get(PLAYER_SLOT_COUNT).getItem();
+    /** The two buttons beside the control rods. The game sends the click to the server. */
+    @Override
+    public boolean clickMenuButton(Player player, int button) {
+        if (player.isSpectator() || !stillValid(player) || button != PULL_RODS && button != PUSH_RODS) {
+            return false;
+        }
+        tileEntity.setRods(tileEntity.getSetRods() + (button == PUSH_RODS ? 1 : -1));
+        return true;
     }
 }

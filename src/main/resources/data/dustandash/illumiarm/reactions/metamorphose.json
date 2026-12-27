@@ -1,0 +1,10 @@
+{
+  "first": "dustandash:earth",
+  "second": "dustandash:fire",
+  "keeps": true,
+  "cooldown": 40,
+  "effects": [
+    {"type": "dustandash:scorch", "radius": 2.5, "damage": 0.3, "ticks": 60, "every": 10},
+    {"type": "dustandash:strengthen_mark", "strength": 0.3, "most": 1.5}
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "name": "Cores and Reactions",
+  "icon": "dustandash:smelt_core",
+  "category": "dustandash:illumiarm",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "The core gives the light an element. Hits leave its $(thing)mark$():$(br)$(thing)Metal$(): less armor$(br)$(thing)Life$(): whoever hits is healed$(br)$(thing)Order$(): slower moves and attacks$(br)$(thing)Fire$(): burns$(br)$(thing)Earth$(): no jumps, and flyers sink"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "A target with a mark that is hit with another element $(thing)reacts$(). There are ten reactions, named like the $(l:dust/advance_dust)advanced dusts$(/l).$(br2)The order counts: the other way round, only the mark changes. A target needs a moment before it can react again.$(br2)JEI lists all of them under $(thing)Illumiarm Reactions$()."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "title": "Cores of One Element",
+      "item": "dustandash:fire_core",
+      "text": "Made of a gem in the $(l:dust/integrated_block)Integrated Block$(/l). Attacks and skills have the same element, and its mark has its full strength.$(br2)It takes someone else with another element to set off a reaction."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "title": "Cores of Two Elements",
+      "item": "dustandash:extinguish_core",
+      "text": "Made of an advanced dust. Attacks leave the first mark, skills bring the second, so that one person can set off one reaction again and again; the marks are weaker.$(br2)With the $(item)Core of Extinguish$(), attacks set a target on fire and the skill does the rest of the burning at once."
+    }
+  ]
+}

@@ -60,6 +60,7 @@ layer 5b closed content modules
   content.machine       content.machine..
   content.reactor       content.reactor..
   content.equipment     content.equipment.. platform.equipment..
+  content.illumiarm     content.illumiarm.. platform.illumiarm..
 
 # The recipes name the items of all modules; the catalogue (content.Content) starts all modules.
 layer 5c open recipes and catalogue

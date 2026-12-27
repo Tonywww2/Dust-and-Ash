@@ -8,24 +8,23 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 
-/** Coolant for all cooling cells of a reactor. It wears out by one per cell and working cycle. */
+/** Coolant for all cooling cells of a reactor. It wears out with the heat they carry away. */
 public class FissionReactorCoolingUnit extends PlatformItem {
-    private final double baseCoolingRate;
+    private final double strength;
 
-    public FissionReactorCoolingUnit(Properties properties, double baseCoolingRate) {
+    /** Basic coolant has the strength 1. */
+    public FissionReactorCoolingUnit(Properties properties, double strength) {
         super(properties);
-        this.baseCoolingRate = baseCoolingRate;
+        this.strength = strength;
     }
 
-    public double getBaseCoolingRate() {
-        return baseCoolingRate;
+    public double getStrength() {
+        return strength;
     }
 
     @Override
     public void appendTooltip(ItemStack stack, @Nullable Level level, List<Component> lines) {
-        lines.add(Component.translatable("tooltip.dustandash.maxDurability"));
-        lines.add(Component.literal(String.valueOf(stack.getMaxDamage())));
-        lines.add(Component.translatable("tooltip.dustandash.baseCoolingRate"));
-        lines.add(Component.literal(String.valueOf(baseCoolingRate)));
+        FissionReactorFuelUnit.addLine(lines, "maxDurability", String.valueOf(stack.getMaxDamage()));
+        FissionReactorFuelUnit.addLine(lines, "coolingStrength", FissionReactorFuelUnit.percent(strength));
     }
 }

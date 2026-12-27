@@ -1,0 +1,5 @@
+{
+  "item": "dustandash:prism_mirror",
+  "ranged": {"beams": 3, "damage": 0.45, "spread": 8},
+  "melee": {"side_blades": 1, "side_damage": 0.45}
+}

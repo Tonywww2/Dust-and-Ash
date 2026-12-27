@@ -10,5 +10,11 @@ in vec4 vertexColor;
 out vec4 fragColor;
 
 void main() {
-    fragColor = outsideThrough(vertexColor * ColorModulator, direction, vec3(CameraBlockPos & 4095) - CameraOffset, GameTime * 1200.0);
+    vec4 color = vertexColor * ColorModulator;
+    vec3 eye = vec3(CameraBlockPos & 4095) - CameraOffset;
+    #ifdef OVER
+    fragColor = outsideOver(color, direction, eye, GameTime * 1200.0);
+    #else
+    fragColor = outsideThrough(color, direction, eye, GameTime * 1200.0);
+    #endif
 }

@@ -110,7 +110,9 @@ public class PlatformBlockEntity extends BlockEntity {
 
     @Override
     public void onDataPacket(Connection connection, ClientboundBlockEntityDataPacket packet) {
-        load(packet.getTag());
+        // A packet with nothing in it arrives without a tag.
+        CompoundTag tag = packet.getTag();
+        load(tag == null ? new CompoundTag() : tag);
     }
     //?}
 

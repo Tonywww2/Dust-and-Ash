@@ -1,6 +1,10 @@
 {
   "variants": {
-    "": {"model": "dustandash:block/fission_reactor_cooling_cell"}
+    "lit=false": {
+      "model": "dustandash:block/fission_reactor_cooling_cell"
+    },
+    "lit=true": {
+      "model": "dustandash:block/fission_reactor_cooling_cell_on"
+    }
   }
-
 }

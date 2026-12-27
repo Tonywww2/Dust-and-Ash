@@ -18,7 +18,12 @@ void main() {
     #ifdef OIT_ALPHA_ONLY
     executeAlphaOnlyPhase(gl_FragCoord.z, color.a);
     #else
-    color = outsideThrough(color, direction, vec3(CameraBlockPos & 4095) - CameraOffset, GameTime * 1200.0);
+    vec3 eye = vec3(CameraBlockPos & 4095) - CameraOffset;
+    #ifdef OVER
+    color = outsideOver(color, direction, eye, GameTime * 1200.0);
+    #else
+    color = outsideThrough(color, direction, eye, GameTime * 1200.0);
+    #endif
     #ifdef OIT_ACCUMULATE
     color = sampleColorForAccumulation(color);
     #endif

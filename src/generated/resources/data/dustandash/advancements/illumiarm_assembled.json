@@ -1,0 +1,33 @@
+{
+  "parent": "dustandash:ash_steel_ingot",
+  "criteria": {
+    "assembled": {
+      "conditions": {},
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "dustandash.advancements.illumiarm_assembled.description"
+    },
+    "frame": "goal",
+    "hidden": false,
+    "icon": {
+      "item": "dustandash:ash_steel_illumiarm"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "dustandash.advancements.illumiarm_assembled.title"
+    }
+  },
+  "requirements": [
+    [
+      "assembled"
+    ]
+  ],
+  "rewards": {
+    "experience": 10
+  },
+  "sends_telemetry_event": true
+}

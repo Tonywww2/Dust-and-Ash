@@ -2,6 +2,7 @@ package com.tonywww.dustandash.dev.gametest;
 
 import com.tonywww.dustandash.content.machine.MachineBlocks;
 import com.tonywww.dustandash.content.machine.MachineConfig;
+import com.tonywww.dustandash.content.machine.centrifuge.CentrifugeAccelerator;
 import com.tonywww.dustandash.content.machine.centrifuge.CentrifugeEntity;
 import com.tonywww.dustandash.content.material.MaterialItems;
 import com.tonywww.dustandash.platform.dev.GameTestContext;
@@ -64,7 +65,7 @@ final class CentrifugeTests {
         start(context, centrifuge);
         context.level().setBlockAndUpdate(pos.above(), Blocks.AIR.defaultBlockState());
         context.level().setBlockAndUpdate(pos.below(), Blocks.AIR.defaultBlockState());
-        finish(context, centrifuge, 1, DURATIONS[tier]);
+        finish(context, centrifuge, 1, DURATIONS[tier], ((CentrifugeAccelerator) ACCELERATORS.get(tier).get()).getDurationPercent());
     }
 
     /** A centrifuge that is loaded again goes on where it was and has taken one of each only. */
@@ -74,7 +75,7 @@ final class CentrifugeTests {
         int elapsed = 100 / progress(context);
         MachineTests.tick(centrifuge, elapsed - 1);
         CentrifugeEntity loaded = (CentrifugeEntity) context.reload(centrifuge);
-        finish(context, loaded, elapsed, DURATION);
+        finish(context, loaded, elapsed, DURATION, 100);
         for (int slot = 0; slot < 2; slot++) {
             context.checkEqual(1, loaded.invItemStackHandler.getStackInSlot(slot).getCount(), "Items left in slot " + slot);
         }
@@ -116,14 +117,15 @@ final class CentrifugeTests {
         context.checkEqual(Math.max(1, (WORK_CYCLE + progress - 1) / progress), ticks, "Ticks until the work starts");
     }
 
-    /** Lets time pass until the result is there, and checks how long the work took. */
-    private static void finish(GameTestContext context, CentrifugeEntity centrifuge, int elapsed, int duration) {
+    /** Lets time pass until the result is there, and checks that the work took as long as recipe viewers say. */
+    private static void finish(GameTestContext context, CentrifugeEntity centrifuge, int elapsed, int duration, int durationPercent) {
         int progress = progress(context);
         while (centrifuge.invItemStackHandler.getStackInSlot(RESULT).isEmpty() && elapsed < 220) {
             MachineTests.tick(centrifuge, 1);
             elapsed++;
         }
         context.checkEqual((duration + progress - 1) / progress, elapsed, "Ticks of work");
+        context.checkEqual(elapsed, CentrifugeEntity.workTicks(DURATION, durationPercent), "Ticks of work that recipe viewers show");
         context.check(centrifuge.invItemStackHandler.getStackInSlot(RESULT).is(MaterialItems.BASE_OIL.get()), "Wrong result");
     }
 }

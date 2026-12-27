@@ -43,7 +43,11 @@ public final class ShapeRendering {
     }
 
     private static void draw(WorldShape shape, PoseStack poseStack, SubmitNodeCollector collector, int light) {
-        collector.submitCustomGeometry(poseStack, renderType(shape.mode()), (pose, consumer) -> shape.draw(new PoseVertices(pose, consumer, light)));
+        OutsideAfter.Drawing drawing = (pose, consumer) -> shape.draw(new PoseVertices(pose, consumer, light));
+        collector.submitCustomGeometry(poseStack, renderType(shape.mode()), drawing::draw);
+        if (showsOutside(shape.mode())) {
+            OutsideAfter.hold(poseStack, drawing);
+        }
     }
 
     private static RenderType renderType(WorldShape.Mode mode) {
@@ -62,7 +66,11 @@ public final class ShapeRendering {
     }
 
     private static void draw(WorldShape shape, PoseStack poseStack, MultiBufferSource buffers, int light) {
-        shape.draw(new PoseVertices(poseStack.last(), buffers.getBuffer(renderType(shape.mode())), light));
+        OutsideAfter.Drawing drawing = (pose, consumer) -> shape.draw(new PoseVertices(pose, consumer, light));
+        drawing.draw(poseStack.last(), buffers.getBuffer(renderType(shape.mode())));
+        if (showsOutside(shape.mode())) {
+            OutsideAfter.hold(poseStack, drawing);
+        }
     }
 
     private static RenderType renderType(WorldShape.Mode mode) {
@@ -76,6 +84,10 @@ public final class ShapeRendering {
     }
 
     //?}
+
+    private static boolean showsOutside(WorldShape.Mode mode) {
+        return mode == WorldShape.Mode.FLAT || mode == WorldShape.Mode.HOLES;
+    }
 
     /** @param light the light where the shape is */
     private record PoseVertices(PoseStack.Pose pose, VertexConsumer consumer, int light) implements WorldShape.Vertices {

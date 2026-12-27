@@ -4,6 +4,7 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import com.tonywww.dustandash.content.boss.Chapter;
 import com.tonywww.dustandash.content.equipment.EquipmentItems;
+import com.tonywww.dustandash.content.illumiarm.IllumiarmItems;
 import com.tonywww.dustandash.content.machine.MachineBlocks;
 import com.tonywww.dustandash.content.material.ElementItems;
 import com.tonywww.dustandash.content.material.MaterialBlocks;
@@ -40,6 +41,7 @@ public final class AdvancementData {
         advancements.root();
         advancements.dust();
         advancements.machines();
+        advancements.illumiarm();
         advancements.chapter();
     }
 
@@ -70,6 +72,16 @@ public final class AdvancementData {
         item(titaniumScrap, MaterialBlocks.NETHERITE_MUD, TASK);
         item(titaniumScrap, MaterialItems.TITANIUM_ALUMINUM_ALLOY, TASK);
         item(titaniumScrap, MaterialItems.TITANIUM_TUNGSTEN_ALLOY, TASK);
+    }
+
+    /** The code gives them. */
+    private void illumiarm() {
+        shown("ash_steel_ingot", "illumiarm_assembled", IllumiarmItems.ASH_STEEL_ILLUMIARM, GOAL, "assembled");
+        shown("illumiarm_assembled", "illumiarm_reaction", IllumiarmItems.SMELT_CORE, TASK, "reaction");
+    }
+
+    private void shown(String parent, String name, Supplier<? extends ItemLike> icon, String frame, String criterion) {
+        save(name, below(parent, display(name, icon, frame)), List.of(criterion), "minecraft:impossible", new JsonObject());
     }
 
     /** The code gives the later ones. */

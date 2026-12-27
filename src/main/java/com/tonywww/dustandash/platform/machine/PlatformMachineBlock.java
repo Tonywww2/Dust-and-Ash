@@ -29,7 +29,8 @@ import net.minecraftforge.network.NetworkHooks;
 import net.minecraft.world.item.TooltipFlag;
 *///?}
 //? if >=26.1 {
-/*import net.minecraft.network.RegistryFriendlyByteBuf;
+/*import net.minecraft.core.Direction;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 *///?}
@@ -55,6 +56,33 @@ public abstract class PlatformMachineBlock extends BaseEntityBlock implements Bl
 
     /** Another block replaces this one and the block entity is still there: drop the contents. */
     protected abstract void onMachineRemoved(Level level, BlockPos pos);
+
+    /** Whether a comparator can read the machine, see {@link #comparatorSignal}. */
+    protected boolean hasComparatorSignal() {
+        return false;
+    }
+
+    /** What a comparator reads, from 0 to 15. Call {@code level.updateNeighbourForOutputSignal} when it changes. */
+    protected int comparatorSignal(Level level, BlockPos pos) {
+        return 0;
+    }
+
+    @Override
+    public boolean hasAnalogOutputSignal(BlockState state) {
+        return hasComparatorSignal();
+    }
+
+    //? if <26.1 {
+    @Override
+    public int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos) {
+        return comparatorSignal(level, pos);
+    }
+    //?} else {
+    /*@Override
+    public int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos, Direction side) {
+        return comparatorSignal(level, pos);
+    }
+    *///?}
 
     @Override
     public void appendTooltip(ItemStack stack, List<Component> tooltip) {

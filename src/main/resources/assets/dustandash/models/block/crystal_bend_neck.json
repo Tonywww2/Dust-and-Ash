@@ -1,0 +1,21 @@
+{
+  "parent": "block/block",
+  "textures": {
+    "particle": "dustandash:block/crystal_bend_side",
+    "ring": "dustandash:block/neutron_guide_side",
+    "end": "dustandash:block/neutron_guide_end"
+  },
+  "elements": [
+    {
+      "from": [3, 3, 0],
+      "to": [13, 13, 2],
+      "faces": {
+        "north": {"texture": "#end", "uv": [3, 3, 13, 13], "cullface": "north"},
+        "up": {"texture": "#ring", "uv": [3, 0, 13, 2]},
+        "down": {"texture": "#ring", "uv": [3, 14, 13, 16]},
+        "east": {"texture": "#ring", "uv": [3, 0, 13, 2], "rotation": 90},
+        "west": {"texture": "#ring", "uv": [3, 0, 13, 2], "rotation": 270}
+      }
+    }
+  ]
+}

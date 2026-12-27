@@ -14,11 +14,11 @@
     },
     {
       "type": "patchouli:text",
-      "text": "Unused U-235 Fission Fuel and one $(l:material/gem)gem$(/l) become infused fuel in the Centrifuge:$(br)$(thing)Metal$(): more neutrons, less durability$(br)$(thing)Life$(): more durability$(br)$(thing)Order$(): less heat$(br)$(thing)Fire$(): more heat and neutrons, higher Ideal Heat$(br)$(thing)Earth$(): slightly more durability, neutrons and Ideal Heat$(br2)Tooltips show exact values."
+      "text": "Unused U-235 Fission Fuel and one $(l:material/gem)gem$(/l) become infused fuel in the Centrifuge:$(br)$(thing)Metal$(): more neutrons, less durability$(br)$(thing)Life$(): more durability$(br)$(thing)Order$(): less heat$(br)$(thing)Fire$(): more heat and neutrons, higher ideal temperature$(br)$(thing)Earth$(): slightly more durability, neutrons and ideal temperature$(br2)Tooltips show exact values."
     },
     {
       "type": "patchouli:text",
-      "text": "Coolant comes in four grades: Basic, T1, T2 and T3, each made from the one before. Higher grades cool more and last longer.$(br2)Coolant in the Interface slows the heat growth of every Fuel Cell; Cooling Cells beside a Fuel Cell lower it further. Coolant is consumed faster with more Cooling Cells."
+      "text": "Coolant comes in four grades: Basic, T1, T2 and T3, each made from the one before. Higher grades cool more and last longer.$(br2)Every Cooling Cell beside a Fuel Cell uses the coolant in the Interface to carry heat away and turn it into energy. Stronger coolant carries more heat and yields more energy."
     },
     {
       "type": "patchouli:crafting",

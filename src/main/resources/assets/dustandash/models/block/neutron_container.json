@@ -1,0 +1,69 @@
+{
+  "parent": "block/block",
+  "textures": {
+    "particle": "dustandash:block/neutron_container_side",
+    "bottom": "dustandash:block/fission_reactor_controller_bottom",
+    "front": "dustandash:block/neutron_container_front",
+    "back": "dustandash:block/neutron_container_back",
+    "side": "dustandash:block/neutron_container_side",
+    "top": "dustandash:block/neutron_container_top",
+    "inside": "dustandash:block/neutron_container_inside"
+  },
+  "elements": [
+    {
+      "from": [0, 0, 0],
+      "to": [16, 16, 3],
+      "faces": {
+        "up": {"texture": "#top", "cullface": "up"},
+        "down": {"texture": "#bottom", "cullface": "down"},
+        "north": {"texture": "#front", "cullface": "north"},
+        "east": {"texture": "#side", "cullface": "east"},
+        "west": {"texture": "#side", "cullface": "west"},
+        "south": {"texture": "#inside"}
+      }
+    },
+    {
+      "from": [0, 0, 13],
+      "to": [16, 16, 16],
+      "faces": {
+        "up": {"texture": "#top", "cullface": "up"},
+        "down": {"texture": "#bottom", "cullface": "down"},
+        "south": {"texture": "#back", "cullface": "south"},
+        "east": {"texture": "#side", "cullface": "east"},
+        "west": {"texture": "#side", "cullface": "west"},
+        "north": {"texture": "#inside"}
+      }
+    },
+    {
+      "from": [0, 0, 3],
+      "to": [3, 16, 13],
+      "faces": {
+        "up": {"texture": "#top", "cullface": "up"},
+        "down": {"texture": "#bottom", "cullface": "down"},
+        "west": {"texture": "#side", "cullface": "west"},
+        "east": {"texture": "#inside"}
+      }
+    },
+    {
+      "from": [13, 0, 3],
+      "to": [16, 16, 13],
+      "faces": {
+        "up": {"texture": "#top", "cullface": "up"},
+        "down": {"texture": "#bottom", "cullface": "down"},
+        "east": {"texture": "#side", "cullface": "east"},
+        "west": {"texture": "#inside"}
+      }
+    },
+    {
+      "from": [3, 0, 3],
+      "to": [13, 3, 13],
+      "faces": {
+        "up": {"texture": "#inside"},
+        "down": {"texture": "#bottom", "cullface": "down"}
+      }
+    }
+  ],
+  "display": {
+    "gui": {"rotation": [30, 135, 0], "scale": [0.625, 0.625, 0.625]}
+  }
+}

@@ -10,7 +10,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "4. 细钛沙在高炉中烧炼 300 秒，成为$(item)钛碎片$()。$(br)5. 三片钛碎片合成一份$(item)钛块$()。$(br)6. 钛块在熔炉中烧炼为$(item)钛锭$()。$(br2)吸收满中子的铁锭与电子也能合成钛锭，见$(l:fission_reactor/neutron)中子轰击$(/l)。"
+      "text": "4. 细钛沙在高炉中烧炼 300 秒，成为$(item)钛碎片$()。$(br)5. 三片钛碎片合成一份$(item)钛块$()。$(br)6. 钛块在熔炉中烧炼为$(item)钛锭$()。$(br2)在$(l:fission_reactor/neutron)中子轰击仓$(/l)中，铁锭与电子也能变成钛锭。"
     },
     {
       "type": "patchouli:text",

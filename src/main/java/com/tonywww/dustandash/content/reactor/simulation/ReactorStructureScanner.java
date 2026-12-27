@@ -3,11 +3,15 @@ package com.tonywww.dustandash.content.reactor.simulation;
 import com.tonywww.dustandash.content.material.ModTags;
 import com.tonywww.dustandash.content.reactor.FissionReactorInterfaceEntity;
 import com.tonywww.dustandash.content.reactor.ReactorBlocks;
+import com.tonywww.dustandash.content.reactor.beam.NeutronPort;
+import com.tonywww.dustandash.content.reactor.rules.ReactorCore;
+import com.tonywww.dustandash.content.reactor.rules.ReactorCore.Cell;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
@@ -15,7 +19,6 @@ import java.util.List;
 import java.util.Optional;
 
 public final class ReactorStructureScanner {
-    private static final Direction[] NEIGHBORS = Direction.values();
     private static final Direction[] HORIZONTAL_SCAN_ORDER = {
             Direction.NORTH, Direction.EAST, Direction.SOUTH, Direction.WEST
     };
@@ -54,36 +57,32 @@ public final class ReactorStructureScanner {
         return ReactorStructureDiagnostic.formed(new ReactorStructureSnapshot(
                 radius,
                 height,
-                findInterface(level, controllerPos, radius, height)
+                findInterface(level, controllerPos, radius, height),
+                findPorts(level, controllerPos, radius, height)
         ));
     }
 
-    public static ReactorCoreSnapshot scanCore(Level level, BlockPos controllerPos,
-                                                ReactorStructureSnapshot structure) {
-        Block fuelCell = ReactorBlocks.FISSION_REACTOR_FUEL_CELL.get();
-        Block coolingCell = ReactorBlocks.FISSION_REACTOR_COOLING_CELL.get();
-        List<ReactorCoreSnapshot.FuelCellEnvironment> fuelCells = new ArrayList<>();
-        int coolingCellCount = 0;
-
-        for (int depth = 2; depth < structure.height(); depth++) {
-            for (int xOffset = 0; xOffset < structure.radius() * 2 - 1; xOffset++) {
-                for (int zOffset = 0; zOffset < structure.radius() * 2 - 1; zOffset++) {
-                    BlockPos cellPos = new BlockPos(
-                            controllerPos.getX() - structure.radius() + 1 + xOffset,
-                            controllerPos.getY() - depth,
-                            controllerPos.getZ() - structure.radius() + 1 + zOffset
-                    );
-                    Block cell = level.getBlockState(cellPos).getBlock();
-                    if (cell == fuelCell) {
-                        fuelCells.add(scanFuelCellEnvironment(level, cellPos, fuelCell, coolingCell));
-                    } else if (cell == coolingCell) {
-                        coolingCellCount++;
-                    }
+    /** What stands inside the shell. */
+    public static ReactorCore scanCore(Level level, BlockPos controllerPos, ReactorStructureSnapshot structure) {
+        ReactorCore core = new ReactorCore(structure.coreWidth(), structure.coreHeight());
+        for (int y = 0; y < core.height(); y++) {
+            for (int z = 0; z < core.width(); z++) {
+                for (int x = 0; x < core.width(); x++) {
+                    core.set(x, y, z, cell(level.getBlockState(structure.corePos(controllerPos, x, y, z))));
                 }
             }
         }
+        return core;
+    }
 
-        return new ReactorCoreSnapshot(fuelCells, coolingCellCount);
+    private static Cell cell(BlockState state) {
+        if (state.is(ReactorBlocks.FISSION_REACTOR_FUEL_CELL.get())) {
+            return Cell.FUEL;
+        }
+        if (state.is(ReactorBlocks.FISSION_REACTOR_COOLING_CELL.get())) {
+            return Cell.COOLING;
+        }
+        return state.isAir() ? Cell.AIR : Cell.OTHER;
     }
 
     private static int findRadius(Level level, BlockPos controllerPos, Block casing, int maxRadius) {
@@ -111,15 +110,16 @@ public final class ReactorStructureScanner {
     @Nullable
     private static BlockPos findInvalidCasing(Level level, BlockPos controllerPos, Block casing,
                                               int radius, int height) {
+        BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
         for (int depth = 1; depth <= height; depth++) {
             for (int xOffset = -radius; xOffset <= radius; xOffset++) {
                 for (int zOffset = -radius; zOffset <= radius; zOffset++) {
                     if (boundaryAxisCount(xOffset, depth, zOffset, radius, height) < 2) {
                         continue;
                     }
-                    BlockPos edgePos = controllerPos.offset(xOffset, -depth, zOffset);
-                    if (!level.getBlockState(edgePos).is(casing)) {
-                        return edgePos;
+                    pos.setWithOffset(controllerPos, xOffset, -depth, zOffset);
+                    if (!level.getBlockState(pos).is(casing)) {
+                        return pos.immutable();
                     }
                 }
             }
@@ -129,20 +129,52 @@ public final class ReactorStructureScanner {
 
     @Nullable
     private static BlockPos findInvalidWall(Level level, BlockPos controllerPos, int radius, int height) {
+        BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
         for (int depth = 1; depth <= height; depth++) {
             for (int xOffset = -radius; xOffset <= radius; xOffset++) {
                 for (int zOffset = -radius; zOffset <= radius; zOffset++) {
                     if (boundaryAxisCount(xOffset, depth, zOffset, radius, height) != 1) {
                         continue;
                     }
-                    BlockPos wallPos = controllerPos.offset(xOffset, -depth, zOffset);
-                    if (!isWall(level, wallPos)) {
-                        return wallPos;
+                    pos.setWithOffset(controllerPos, xOffset, -depth, zOffset);
+                    if (!isWall(level, pos)) {
+                        return pos.immutable();
                     }
                 }
             }
         }
         return null;
+    }
+
+    /** The ports in the walls, the top and the bottom that let neutrons out. One that faces another way is just a piece of wall. */
+    private static List<BlockPos> findPorts(Level level, BlockPos controllerPos, int radius, int height) {
+        List<BlockPos> ports = new ArrayList<>();
+        BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
+        for (int depth = 1; depth <= height; depth++) {
+            for (int xOffset = -radius; xOffset <= radius; xOffset++) {
+                for (int zOffset = -radius; zOffset <= radius; zOffset++) {
+                    if (boundaryAxisCount(xOffset, depth, zOffset, radius, height) != 1) {
+                        continue;
+                    }
+                    BlockState state = level.getBlockState(pos.setWithOffset(controllerPos, xOffset, -depth, zOffset));
+                    if (state.getBlock() instanceof NeutronPort && state.getValue(NeutronPort.FACING) == outward(xOffset, depth, zOffset, radius)) {
+                        ports.add(pos.immutable());
+                    }
+                }
+            }
+        }
+        return List.copyOf(ports);
+    }
+
+    /** The direction away from the core on a face of the shell. */
+    private static Direction outward(int xOffset, int depth, int zOffset, int radius) {
+        if (Math.abs(xOffset) == radius) {
+            return xOffset > 0 ? Direction.EAST : Direction.WEST;
+        }
+        if (Math.abs(zOffset) == radius) {
+            return zOffset > 0 ? Direction.SOUTH : Direction.NORTH;
+        }
+        return depth == 1 ? Direction.UP : Direction.DOWN;
     }
 
     private static int boundaryAxisCount(int xOffset, int depth, int zOffset, int radius, int height) {
@@ -173,21 +205,5 @@ public final class ReactorStructureScanner {
 
     private static BlockPos getInterfaceCenter(BlockPos controllerPos, int height) {
         return controllerPos.below((height / 2) + 1);
-    }
-
-    private static ReactorCoreSnapshot.FuelCellEnvironment scanFuelCellEnvironment(
-            Level level, BlockPos cellPos, Block fuelCell, Block coolingCell) {
-        int surroundingFuelCells = 0;
-        int surroundingCoolingCells = 0;
-        for (Direction direction : NEIGHBORS) {
-            Block neighbor = level.getBlockState(cellPos.relative(direction)).getBlock();
-            if (neighbor == fuelCell) {
-                surroundingFuelCells++;
-            }
-            if (neighbor == coolingCell) {
-                surroundingCoolingCells++;
-            }
-        }
-        return new ReactorCoreSnapshot.FuelCellEnvironment(surroundingFuelCells, surroundingCoolingCells);
     }
 }

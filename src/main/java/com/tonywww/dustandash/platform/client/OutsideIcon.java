@@ -94,6 +94,28 @@ final class OutsideIcon {
         return Squares.joined(Squares.enclosed(solid, wide), wide);
     }
 
+    private static OutsideAfter.Drawing drawing(List<Rectangle> holes, float wide) {
+        return (pose, consumer) -> holes.forEach(hole -> {
+            for (int corner = 0; corner < 4; corner++) {
+                float x = x(hole, corner, wide);
+                float y = y(hole, corner, wide);
+                //? if forge {
+                consumer.vertex(pose.pose(), x, y, DEPTH).color(0xFF000000).endVertex();
+                //?} else {
+                /*consumer.addVertex(pose, x, y, DEPTH).setColor(0xFF000000);
+                *///?}
+            }
+        });
+    }
+
+    private static float x(Rectangle hole, int corner, float wide) {
+        return (corner < 2 ? hole.west() : hole.east()) / wide;
+    }
+
+    private static float y(Rectangle hole, int corner, float wide) {
+        return 1 - (corner == 0 || corner == 3 ? hole.north() : hole.south()) / wide;
+    }
+
     //? if <26.1 {
     private static final IGeometryLoader<Geometry> LOADER = (json, context) -> new Geometry();
 
@@ -126,8 +148,10 @@ final class OutsideIcon {
             *///?}
             TextureAtlasSprite black = sprites.apply(new Material(TextureAtlas.LOCATION_BLOCKS, PlatformIdentifier.id("minecraft", "block/black_concrete")));
             SimpleBakedModel.Builder outside = empty(context, overrides).particle(picture);
-            holes(picture.contents()).forEach(hole -> outside.addUnculledFace(quad(hole, picture.contents().width(), black)));
-            return new Icon(icon.build(), new Holes(outside.build()));
+            List<Rectangle> holes = holes(picture.contents());
+            int wide = picture.contents().width();
+            holes.forEach(hole -> outside.addUnculledFace(quad(hole, wide, black)));
+            return new Icon(icon.build(), new Holes(outside.build()), drawing(holes, wide));
         }
 
         private static SimpleBakedModel.Builder empty(IGeometryBakingContext context, ItemOverrides overrides) {
@@ -138,8 +162,8 @@ final class OutsideIcon {
             int[] corners = new int[32];
             for (int corner = 0; corner < 4; corner++) {
                 int at = corner * 8;
-                corners[at] = Float.floatToRawIntBits((corner < 2 ? hole.west() : hole.east()) / wide);
-                corners[at + 1] = Float.floatToRawIntBits(1 - (corner == 0 || corner == 3 ? hole.north() : hole.south()) / wide);
+                corners[at] = Float.floatToRawIntBits(x(hole, corner, wide));
+                corners[at + 1] = Float.floatToRawIntBits(y(hole, corner, wide));
                 corners[at + 2] = Float.floatToRawIntBits(DEPTH);
                 corners[at + 3] = 0xFF000000;
                 corners[at + 4] = Float.floatToRawIntBits((black.getU0() + black.getU1()) / 2);
@@ -152,15 +176,22 @@ final class OutsideIcon {
 
     private static final class Icon extends BakedModelWrapper<BakedModel> {
         private final List<BakedModel> passes;
+        private final OutsideAfter.Drawing after;
 
-        private Icon(BakedModel icon, BakedModel holes) {
+        private Icon(BakedModel icon, BakedModel holes, OutsideAfter.Drawing after) {
             super(icon);
             this.passes = List.of(icon, holes);
+            this.after = after;
         }
 
         @Override
         public BakedModel applyTransform(ItemDisplayContext display, PoseStack poseStack, boolean leftHand) {
             super.applyTransform(display, poseStack, leftHand);
+            // Next the game does the same, and draws both passes.
+            poseStack.pushPose();
+            poseStack.translate(-0.5F, -0.5F, -0.5F);
+            OutsideAfter.hold(poseStack, after);
+            poseStack.popPose();
             return this;
         }
 
@@ -208,7 +239,7 @@ final class OutsideIcon {
             ModelRenderProperties properties = ModelRenderProperties.fromResolvedModel(context.blockModelBaker(), resolved, resolved.getTopTextureSlots());
             SpriteContents picture = properties.particleMaterial().sprite().contents();
             return new Icon(new CuboidItemModelWrapper.Unbaked(model, Optional.empty(), List.of()).bake(context, transformation),
-                new SpecialModelWrapper<>(new Holes(OutsideIcon.holes(picture), picture.width()), properties, transformation));
+                new SpecialModelWrapper<>(new Holes(drawing(holes(picture), picture.width())), properties, transformation));
         }
     }
 
@@ -223,15 +254,11 @@ final class OutsideIcon {
         }
     }
 
-    private record Holes(List<Rectangle> holes, float wide) implements NoDataSpecialModelRenderer {
+    private record Holes(OutsideAfter.Drawing holes) implements NoDataSpecialModelRenderer {
         @Override
         public void submit(PoseStack poseStack, SubmitNodeCollector collector, int light, int overlay, boolean foil, int outline) {
-            collector.submitCustomGeometry(poseStack, Outside.type(true), (pose, consumer) -> holes.forEach(hole -> {
-                for (int corner = 0; corner < 4; corner++) {
-                    consumer.addVertex(pose, (corner < 2 ? hole.west() : hole.east()) / wide, 1 - (corner == 0 || corner == 3 ? hole.north() : hole.south()) / wide,
-                        DEPTH).setColor(0xFF000000);
-                }
-            }));
+            collector.submitCustomGeometry(poseStack, Outside.type(true), holes::draw);
+            OutsideAfter.hold(poseStack, holes);
         }
 
         @Override

@@ -9,6 +9,16 @@
     "dustandash:apotheosis_crystal",
     "dustandash:depravity_crystal",
     "dustandash:eternal_light_crystal",
-    "dustandash:forever_dark_crystal"
+    "dustandash:forever_dark_crystal",
+    "#forge:ingots/aluminum",
+    "#forge:ingots/titanium",
+    "#forge:ingots/nickel",
+    "#forge:ingots/copper",
+    "#forge:ingots/silver",
+    "#forge:ingots/tin",
+    "#forge:ingots/tungsten",
+    "#forge:ingots/osmium",
+    "#forge:ingots/gold",
+    "#forge:ingots/lead"
   ]
 }

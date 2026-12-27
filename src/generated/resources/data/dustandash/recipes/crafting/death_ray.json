@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "dustandash:fission_reactor_casing"
+    },
+    "B": {
+      "item": "dustandash:forever_dark_crystal"
+    },
+    "C": {
+      "item": "dustandash:titanium_tungsten_alloy"
+    },
+    "D": {
+      "item": "dustandash:crystal_bend"
+    },
+    "E": {
+      "item": "dustandash:basic_machine_frame"
+    }
+  },
+  "pattern": [
+    "ABA",
+    "CDC",
+    "AEA"
+  ],
+  "result": {
+    "item": "dustandash:death_ray"
+  },
+  "show_notification": true
+}

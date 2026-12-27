@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "tag": "forge:ingots/nickel"
+    },
+    "B": {
+      "item": "dustandash:glass_container"
+    },
+    "C": {
+      "item": "dustandash:fission_reactor_casing"
+    }
+  },
+  "pattern": [
+    " A ",
+    "BCB",
+    " A "
+  ],
+  "result": {
+    "item": "dustandash:neutron_port"
+  },
+  "show_notification": true
+}

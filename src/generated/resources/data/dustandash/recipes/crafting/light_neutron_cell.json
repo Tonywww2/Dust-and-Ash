@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "dustandash:soul_of_light"
+    },
+    "B": {
+      "item": "dustandash:glass_container"
+    },
+    "C": {
+      "item": "dustandash:eternal_light_crystal"
+    }
+  },
+  "pattern": [
+    "ABA",
+    " C "
+  ],
+  "result": {
+    "item": "dustandash:light_neutron_cell"
+  },
+  "show_notification": true
+}

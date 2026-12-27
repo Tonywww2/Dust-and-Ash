@@ -1,0 +1,116 @@
+{
+  "type": "dustandash:bombardment",
+  "additions": [],
+  "material": {
+    "count": 1,
+    "ingredient": {
+      "tag": "forge:ingots/nickel"
+    }
+  },
+  "steps": [
+    {
+      "dose": 800,
+      "outputs": [
+        {
+          "count": 1,
+          "item": "minecraft:copper_ingot"
+        },
+        {
+          "count": 1,
+          "item": "dustandash:electron"
+        }
+      ]
+    },
+    {
+      "dose": 7840,
+      "outputs": [
+        {
+          "count": 1,
+          "item": "dustandash:silver_ingot"
+        },
+        {
+          "count": 1,
+          "item": "dustandash:electron"
+        }
+      ]
+    },
+    {
+      "dose": 9600,
+      "outputs": [
+        {
+          "count": 1,
+          "item": "dustandash:tin_ingot"
+        },
+        {
+          "count": 1,
+          "item": "dustandash:electron"
+        }
+      ]
+    },
+    {
+      "dose": 20000,
+      "outputs": [
+        {
+          "count": 1,
+          "item": "dustandash:tungsten_ingot"
+        },
+        {
+          "count": 1,
+          "item": "dustandash:electron"
+        }
+      ]
+    },
+    {
+      "dose": 20960,
+      "outputs": [
+        {
+          "count": 1,
+          "item": "dustandash:osmium_ingot"
+        },
+        {
+          "count": 1,
+          "item": "dustandash:electron"
+        }
+      ]
+    },
+    {
+      "dose": 22080,
+      "outputs": [
+        {
+          "count": 1,
+          "item": "minecraft:gold_ingot"
+        },
+        {
+          "count": 1,
+          "item": "dustandash:electron"
+        }
+      ]
+    },
+    {
+      "dose": 23680,
+      "outputs": [
+        {
+          "count": 1,
+          "item": "dustandash:lead_ingot"
+        },
+        {
+          "count": 1,
+          "item": "dustandash:electron"
+        }
+      ]
+    },
+    {
+      "dose": 28640,
+      "outputs": [
+        {
+          "count": 1,
+          "item": "dustandash:uranium_ingot"
+        },
+        {
+          "count": 1,
+          "item": "dustandash:electron"
+        }
+      ]
+    }
+  ]
+}

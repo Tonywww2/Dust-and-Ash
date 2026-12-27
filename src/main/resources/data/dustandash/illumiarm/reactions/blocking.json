@@ -1,0 +1,7 @@
+{
+  "first": "dustandash:order",
+  "second": "dustandash:earth",
+  "keeps": false,
+  "cooldown": 40,
+  "effects": [{"type": "dustandash:hold", "ticks": 20}]
+}

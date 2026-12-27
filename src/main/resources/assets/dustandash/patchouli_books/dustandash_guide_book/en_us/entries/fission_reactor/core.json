@@ -1,0 +1,48 @@
+{
+  "name": "Core Layout",
+  "icon": "dustandash:reactor_simulator",
+  "category": "dustandash:fission_reactor",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Every $(item)Fuel Cell$() sends neutrons in six directions. They pass through air until they meet the first thing, and what that is decides the output of the reactor.$(br2)The next page shows the four cases from top to bottom: escape, link, overheating and absorption."
+    },
+    {
+      "type": "patchouli:image",
+      "title": "Where Neutrons Go",
+      "images": [
+        "dustandash:patchouli_books/dustandash_guide_book/imgs/fr_core_rules.png"
+      ],
+      "text": "Fuel Cells are green, Cooling Cells are blue."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(thing)Escape$(): neutrons that reach the wall leave the core as output.$(br)$(thing)Link$(): exactly one Cooling Cell between two Fuel Cells adds 1 to the activity of both.$(br)$(thing)Overheating$(): each face that meets another Fuel Cell directly only adds half as much heat again.$(br)$(thing)Absorption$(): anything else swallows the neutrons.$(br2)More activity means more heat and more neutrons."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(item)Cooling Cells$() beside a Fuel Cell carry heat away and turn it into energy. They glow blue while they work.$(br2)Stronger cooling means a lower temperature. Efficiency is highest at the ideal temperature and falls on both sides of it. The reactor never explodes; it only wastes fuel."
+    },
+    {
+      "type": "patchouli:image",
+      "title": "Eight Corners",
+      "images": [
+        "dustandash:patchouli_books/dustandash_guide_book/imgs/fr_core_example.png"
+      ],
+      "text": "Left: top and bottom layer. Right: middle layer. A good first reactor."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "The deeper the $(thing)control rods$(), the weaker the reaction; fully inserted, they stop it. Set them with the arrows on the panel or with a redstone signal to the Controller. The deeper setting counts, and a signal from the wall below does not.$(br2)A comparator reads the temperature: 8 is the ideal one, 15 the highest."
+    },
+    {
+      "type": "patchouli:crafting",
+      "title": "Reactor Simulator",
+      "recipe": "dustandash:crafting/reactor_simulator"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "The $(item)Reactor Simulator$() tries out a core before anything is built. Choose a cell, click a place to put it there and scroll through the layers. Temperature, output and materials appear at once.$(br2)Used on the Controller of a finished reactor, it takes over that core."
+    }
+  ]
+}

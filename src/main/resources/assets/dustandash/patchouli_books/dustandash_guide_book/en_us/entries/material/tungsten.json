@@ -6,7 +6,7 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "A Netherite Ingot and $(l:material/solvent)Grind Solvents$(/l) yield $(item)Tungsten Dust$() in the Centrifuge. A blast furnace turns it into a $(item)Tungsten Ingot$().$(br2)It enters the $(l:material/titanium)tungsten alloy$(/l) and a higher $(l:ash/centrifuge_accelerator)Centrifuge Accelerator$(/l). Iron and Netherite full of neutrons also make tungsten."
+      "text": "A Netherite Ingot and $(l:material/solvent)Grind Solvents$(/l) yield $(item)Tungsten Dust$() in the Centrifuge. A blast furnace turns it into a $(item)Tungsten Ingot$().$(br2)It enters the $(l:material/titanium)tungsten alloy$(/l) and a higher $(l:ash/centrifuge_accelerator)Centrifuge Accelerator$(/l). Iron and Netherite also become tungsten in the $(l:fission_reactor/neutron)Bombardment Chamber$(/l)."
     },
     {
       "type": "patchouli:blasting",

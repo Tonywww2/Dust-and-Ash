@@ -1,0 +1,7 @@
+{
+  "first": "dustandash:life",
+  "second": "dustandash:metal",
+  "keeps": false,
+  "cooldown": 40,
+  "effects": [{"type": "dustandash:burst", "radius": 3, "damage": 1}]
+}

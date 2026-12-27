@@ -134,3 +134,9 @@ vec4 outsideThrough(vec4 color, vec3 direction, vec3 eye, float time) {
     }
     return color + vec4(black * outside(direction, eye, time), 0.0);
 }
+
+// Only what is seen through the black, to be drawn over a picture in which everything else is already there
+vec4 outsideOver(vec4 color, vec3 direction, vec3 eye, float time) {
+    float black = clamp(1.0 - 4.0 * min(color.r, min(color.g, color.b)), 0.0, 1.0);
+    return outsideThrough(color, direction, eye, time) * vec4(1.0, 1.0, 1.0, black);
+}

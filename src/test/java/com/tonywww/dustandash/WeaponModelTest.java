@@ -26,14 +26,18 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * The modelled weapons: four item models and three models that GeckoLib draws and animates. The game loads a wrong file
+ * The modelled weapons: four item models and the models that GeckoLib draws and animates. The game loads a wrong file
  * without a word and draws it badly, so this test reads the files themselves. Lengths are in pixels, 16 to a block.
  */
 class WeaponModelTest {
     private static final Path ASSETS = ArchitectureCheck.findRoot(Path.of("")).resolve("src/main/resources/assets/dustandash");
     private static final List<String> ITEM_MODELS = List.of("titanium_alloy_sword", "titanium_alloy_great_sword", "sunburn_mega_sword",
         "rotten_blade");
-    private static final List<String> GECKOLIB_MODELS = List.of("gale_otaijutsu", "lord_of_blood", "white_lightning");
+    private static final List<String> GECKOLIB_MODELS = List.of("gale_otaijutsu", "lord_of_blood", "white_lightning",
+        "ash_steel_illumiarm", "titanium_illumiarm", "ash_steel_melee_illumiarm", "titanium_melee_illumiarm");
+    /** The model of the items that share one and only have a picture of their own. */
+    private static final Map<String, String> SHARED_MODELS = Map.of("ash_steel_illumiarm", "illumiarm", "titanium_illumiarm", "illumiarm",
+        "ash_steel_melee_illumiarm", "illumiarm_melee", "titanium_melee_illumiarm", "illumiarm_melee");
     /** The slot reaches this far from its middle. */
     private static final double SLOT = 8;
     /** A spark or a drop of blood may fly this much further; the weapon itself may not. */
@@ -70,7 +74,7 @@ class WeaponModelTest {
         return Stream.concat(ITEM_MODELS.stream().map(name -> DynamicTest.dynamicTest(name, () -> checkIcon(name, cubes(name), Set.of()))),
             GECKOLIB_MODELS.stream().map(name -> DynamicTest.dynamicTest(name, () -> {
                 Map<String, JsonObject> loops = animations(name, true);
-                JsonObject idle = loops.get("animation." + name + ".idle");
+                JsonObject idle = loops.get("animation." + model(name) + ".idle");
                 Set<String> effects = new TreeSet<>(idle.keySet());
                 effects.removeIf(bone -> !isHidden(idle, bone));
                 for (Map.Entry<String, JsonObject> loop : loops.entrySet()) {
@@ -133,8 +137,8 @@ class WeaponModelTest {
         return GECKOLIB_MODELS.stream().map(name -> DynamicTest.dynamicTest(name, () -> {
             Set<String> bones = new TreeSet<>();
             for (JsonElement bone : bones(name)) bones.add(bone.getAsJsonObject().get("name").getAsString());
-            JsonObject animations = read("animations/item/" + name + ".animation.json").getAsJsonObject("animations");
-            assertTrue(animations.has("animation." + name + ".idle"), "no idle animation");
+            JsonObject animations = read("animations/item/" + model(name) + ".animation.json").getAsJsonObject("animations");
+            assertTrue(animations.has("animation." + model(name) + ".idle"), "no idle animation");
             for (String animation : animations.keySet()) {
                 Set<String> unknown = new TreeSet<>(animations.getAsJsonObject(animation).getAsJsonObject("bones").keySet());
                 unknown.removeAll(bones);
@@ -166,6 +170,29 @@ class WeaponModelTest {
                 }
             }
             assertTrue(glowing > 0, "nothing glows");
+        }));
+    }
+
+    /** The light of an illumiarm takes the colours of its cores, so that its two pictures hold only shades of grey. */
+    @TestFactory
+    Stream<DynamicTest> lightHasNoColourOfItsOwn() {
+        return SHARED_MODELS.entrySet().stream().map(item -> DynamicTest.dynamicTest(item.getKey(), () -> {
+            BufferedImage picture = ImageIO.read(ASSETS.resolve("textures/item/" + item.getKey() + ".png").toFile());
+            for (int layer = 1; layer <= 2; layer++) {
+                BufferedImage light = ImageIO.read(ASSETS.resolve("textures/item/" + item.getValue() + "_light_" + layer + ".png").toFile());
+                assertEquals(picture.getWidth(), light.getWidth(), "width");
+                assertEquals(picture.getHeight(), light.getHeight(), "height");
+                int lit = 0;
+                for (int x = 0; x < light.getWidth(); x++) {
+                    for (int y = 0; y < light.getHeight(); y++) {
+                        int pixel = light.getRGB(x, y);
+                        if (pixel >>> 24 == 0) continue;
+                        assertTrue((pixel >> 16 & 255) == (pixel >> 8 & 255) && (pixel >> 8 & 255) == (pixel & 255), "pixel " + x + ", " + y);
+                        lit++;
+                    }
+                }
+                assertTrue(lit > 0, "layer " + layer + " is dark");
+            }
         }));
     }
 
@@ -238,7 +265,7 @@ class WeaponModelTest {
             for (JsonElement element : model.getAsJsonArray("elements")) cubes.add(itemCube(element.getAsJsonObject(), picture));
             return cubes;
         }
-        return geckoLibCubes(name, animations(name, true).get("animation." + name + ".idle"), 0);
+        return geckoLibCubes(name, animations(name, true).get("animation." + model(name) + ".idle"), 0);
     }
 
     /** The cubes that can be seen at a time of a loop, in seconds, in the pose that they have then. */
@@ -319,7 +346,7 @@ class WeaponModelTest {
 
     /** What each loop, or each action, does with the bones that it names. */
     private static Map<String, JsonObject> animations(String name, boolean loops) throws IOException {
-        JsonObject all = read("animations/item/" + name + ".animation.json").getAsJsonObject("animations");
+        JsonObject all = read("animations/item/" + model(name) + ".animation.json").getAsJsonObject("animations");
         Map<String, JsonObject> result = new TreeMap<>();
         for (String animation : all.keySet()) {
             JsonObject content = all.getAsJsonObject(animation);
@@ -338,7 +365,7 @@ class WeaponModelTest {
 
     /** Seconds until a loop starts over. */
     private static double length(String name, String loop) throws IOException {
-        return read("animations/item/" + name + ".animation.json").getAsJsonObject("animations").getAsJsonObject(loop).get("animation_length").getAsDouble();
+        return read("animations/item/" + model(name) + ".animation.json").getAsJsonObject("animations").getAsJsonObject(loop).get("animation_length").getAsDouble();
     }
 
     /** Where a loop has a bone at a time, in seconds. All ways between two keys count as straight, which is near enough here. */
@@ -382,8 +409,12 @@ class WeaponModelTest {
         return vector[0] == 0 && vector[1] == 0 && vector[2] == 0;
     }
 
+    private static String model(String name) {
+        return SHARED_MODELS.getOrDefault(name, name);
+    }
+
     private static JsonArray bones(String name) throws IOException {
-        return read("geo/item/" + name + ".geo.json").getAsJsonArray("minecraft:geometry").get(0).getAsJsonObject().getAsJsonArray("bones");
+        return read("geo/item/" + model(name) + ".geo.json").getAsJsonArray("minecraft:geometry").get(0).getAsJsonObject().getAsJsonArray("bones");
     }
 
     private static JsonObject read(String file) throws IOException {

@@ -1,54 +1,37 @@
 {
   "name": "中子轰击",
-  "icon": "dustandash:pure_energy",
+  "icon": "dustandash:bombardment_chamber",
   "category": "dustandash:fission_reactor",
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "$(item)裂变反应堆控制器$()只有一个中子轰击槽。放入属于 $(thing)dustandash:neutron_container$() 数据标签的物品后，只要反应堆仍有中子，物品便会逐步吸收中子。$(br2)每次吸收都会使物品中的中子增加 1，并使反应堆中的中子减少 1。"
+      "text": "$(item)中子轰击仓$()让物品停留在中子束里。中子从后方进入，多余的从前方离开，可以流向下一台轰击仓或$(l:fission_reactor/neutron_container)中子容器$(/l)。$(br2)每件物品每秒最多吸收 160 个中子。一组物品同时吸收，只要中子充足，便与一件同样快。中子的来源见$(l:fission_reactor/beam)引出与输送中子$(/l)。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dustandash:crafting/bombardment_chamber"
     },
     {
       "type": "patchouli:text",
-      "text": "单件物品最多容纳 1280 个中子。物品说明里有一块与控制器同样的读数屏，显示当前的中子数与是否已满。$(br2)达到上限后，物品不再继续吸收；将其从控制器取出，便可用于需要中子材料的合成。"
+      "text": "材料放在左侧一格，附加材料放在中间九格，产物出现在右侧九格。漏斗可以从任意一面放入或取出。$(br2)顶部列出能得到的产物，点击即可选定，$(thing)每件剂量$()随之设定；箭头用于微调。附加材料用尽时，轰击仓停下等待，不会改做其他产物。"
+    },
+    {
+      "type": "patchouli:image",
+      "title": "铁的去向",
+      "images": ["dustandash:patchouli_books/dustandash_guide_book/imgs/fr_neutron_ladder.png"],
+      "text": "金属吸收中子后变重。数字为每件剂量。"
     },
     {
       "type": "patchouli:text",
-      "text": "现有中子合成都要求材料达到 1280 个中子，并会消耗充满的材料。可接受中子的具体物品由数据标签规定；JEI 会显示每种配方所需的物品、数量与附加材料。$(br2)以下页面列出当前九种中子合成。"
-    },
-    {
-      "type": "patchouli:crafting",
-      "recipe": "dustandash:crafting/neutron_diamond_block",
-      "recipe2": "dustandash:crafting/neutron_gold_block"
-    },
-    {
-      "type": "patchouli:crafting",
-      "title": "电子与金刚不坏",
-      "recipe": "dustandash:crafting/neutron_electron",
-      "recipe2": "dustandash:crafting/neutron_indestructible"
-    },
-    {
-      "type": "patchouli:crafting",
-      "recipe": "dustandash:crafting/neutron_titanium",
-      "recipe2": "dustandash:crafting/neutron_tungsten"
+      "text": "剂量决定金属停在哪一种，每件还会留下一个电子。任意两种金属之间的剂量，等于原子量之差乘以 160。$(br2)由轻到重依次为：铝、钛、铁、镍、铜、银、锡、钨、锇、金、铅、铀。"
     },
     {
       "type": "patchouli:text",
-      "text": "$(item)神化之结晶$()与$(item)腐化之结晶$()吸满中子后，可以分别与光之魂、纯暗合成$(item)光之结晶$()与$(item)黑之结晶$()。$(br2)光之结晶与黑之结晶再各自吸满中子，便可合成$(item)无之结晶$()。三者依次用于光铸法环、黑铸法环与虚数之戒。"
+      "text": "另有九种产物需要附加材料，剂量均为 1,280。除电子外：$(br)$(thing)煤炭块$()：钻石块$(br)$(thing)石头$()：金块$(br)$(thing)铀锭$()：42 个电子$(br)$(thing)铜头铁臂$()：金刚不坏$(br)$(thing)五个铁锭$()：六个钛锭$(br)$(thing)铁锭与下界合金锭$()：四个钨锭$(br2)其余三种是结晶。所需的电子数量见 JEI。"
     },
     {
-      "type": "patchouli:crafting",
-      "title": "光之结晶",
-      "recipe": "dustandash:crafting/neutron_eternal_light_crystal"
-    },
-    {
-      "type": "patchouli:crafting",
-      "title": "黑之结晶",
-      "recipe": "dustandash:crafting/neutron_forever_dark_crystal"
-    },
-    {
-      "type": "patchouli:crafting",
-      "title": "无之结晶",
-      "recipe": "dustandash:crafting/neutron_void_crystal"
+      "type": "patchouli:text",
+      "text": "$(item)神化之结晶$()与六份光之魂变成$(item)光之结晶$()，$(item)腐化之结晶$()与六份纯暗变成$(item)黑之结晶$()。$(br2)光之结晶、黑之结晶与一份纯净能量，变成$(item)无之结晶$()。三者依次用于光铸法环、黑铸法环与虚数之戒。"
     }
   ]
 }

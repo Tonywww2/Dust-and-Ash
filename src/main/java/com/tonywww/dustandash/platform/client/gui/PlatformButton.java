@@ -18,6 +18,15 @@ public abstract class PlatformButton extends Button {
     /** Draws the button in window coordinates. */
     protected abstract void draw(Canvas canvas);
 
+    /** Whether the mouse or the keyboard points at the button. */
+    protected boolean isPointedAt() {
+        //? if >=26.4 {
+        /*return isHighlighted();
+        *///?} else {
+        return isHoveredOrFocused();
+        //?}
+    }
+
     //? if <26.1 {
     @Override
     protected void renderWidget(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {

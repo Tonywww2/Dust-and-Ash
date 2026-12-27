@@ -26,6 +26,7 @@ val jeiVersion = property("deps.jei").toString()
 val geckolibVersion = property("deps.geckolib").toString()
 val patchouliVersion = property("deps.patchouli").toString()
 val curiosVersion = property("deps.curios").toString()
+val athenaVersion = property("deps.athena").toString()
 
 group = modGroup
 version = "$modVersion+$minecraftVersion"
@@ -102,6 +103,11 @@ repositories {
         name = "Curios"
         url = uri("https://maven.theillusivec4.top/")
     }
+    maven {
+        name = "Modrinth"
+        url = uri("https://api.modrinth.com/maven")
+        content { includeGroup("maven.modrinth") }
+    }
 }
 
 dependencies {
@@ -120,6 +126,8 @@ dependencies {
     "modRuntimeOnly"("vazkii.patchouli:Patchouli:$minecraftVersion-$patchouliVersion")
 
     "modImplementation"("top.theillusivec4.curios:curios-forge:$curiosVersion")
+
+    "modRuntimeOnly"("maven.modrinth:athena-ctm:$athenaVersion")
 
     testImplementation(platform("org.junit:junit-bom:5.11.4"))
     testImplementation("org.junit.jupiter:junit-jupiter")
@@ -234,7 +242,7 @@ publishMods {
         client = true
         server = true
         requires("geckolib", "curios")
-        optional("jei", "patchouli")
+        optional("jei", "patchouli", "athena")
     }
 }
 tasks.matching { it.name == "publishCurseforge" }.configureEach {

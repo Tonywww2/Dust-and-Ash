@@ -11,7 +11,6 @@ import net.minecraft.world.item.Items;
 import static com.tonywww.dustandash.core.datagen.CraftingRecipes.shaped;
 import static com.tonywww.dustandash.core.datagen.CraftingRecipes.shapeless;
 import static com.tonywww.dustandash.platform.datagen.DataFormat.commonTag;
-import static com.tonywww.dustandash.platform.datagen.DataFormat.partialData;
 
 /** Crafting recipes for vanilla items. */
 final class VanillaCrafting {
@@ -177,16 +176,6 @@ final class VanillaCrafting {
             .define('I', ElementItems.METAMORPHOSE_DUST)
             .define('S', Items.SOUL_SAND)
             .save(out, "crafting/nether_wart");
-
-        shapeless(Items.DIAMOND_BLOCK)
-            .input(partialData(Items.COAL_BLOCK, "{neutron:1280}"))
-            .input(MaterialItems.ELECTRON)
-            .save(out, "crafting/neutron_diamond_block");
-
-        shapeless(Items.GOLD_BLOCK)
-            .input(partialData(Items.STONE, "{neutron:1280}"))
-            .input(MaterialItems.ELECTRON)
-            .save(out, "crafting/neutron_gold_block");
 
         shaped(Items.OAK_SAPLING)
             .pattern("#D#", "#/#", "JBJ")

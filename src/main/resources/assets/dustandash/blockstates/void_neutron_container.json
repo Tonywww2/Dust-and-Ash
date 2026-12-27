@@ -1,0 +1,68 @@
+{
+  "multipart": [
+    {
+      "when": {"facing": "north"},
+      "apply": {"model": "dustandash:block/void_neutron_container"}
+    },
+    {
+      "when": {"facing": "east"},
+      "apply": {"model": "dustandash:block/void_neutron_container", "y": 90}
+    },
+    {
+      "when": {"facing": "south"},
+      "apply": {"model": "dustandash:block/void_neutron_container", "y": 180}
+    },
+    {
+      "when": {"facing": "west"},
+      "apply": {"model": "dustandash:block/void_neutron_container", "y": 270}
+    },
+    {
+      "when": {"facing": "north|south", "level": "1"},
+      "apply": {"model": "dustandash:block/neutron_container_level_1"}
+    },
+    {
+      "when": {"facing": "east|west", "level": "1"},
+      "apply": {"model": "dustandash:block/neutron_container_level_1", "y": 90}
+    },
+    {
+      "when": {"facing": "north|south", "level": "2"},
+      "apply": {"model": "dustandash:block/neutron_container_level_2"}
+    },
+    {
+      "when": {"facing": "east|west", "level": "2"},
+      "apply": {"model": "dustandash:block/neutron_container_level_2", "y": 90}
+    },
+    {
+      "when": {"facing": "north|south", "level": "3"},
+      "apply": {"model": "dustandash:block/neutron_container_level_3"}
+    },
+    {
+      "when": {"facing": "east|west", "level": "3"},
+      "apply": {"model": "dustandash:block/neutron_container_level_3", "y": 90}
+    },
+    {
+      "when": {"facing": "north|south", "level": "4"},
+      "apply": {"model": "dustandash:block/neutron_container_level_4"}
+    },
+    {
+      "when": {"facing": "east|west", "level": "4"},
+      "apply": {"model": "dustandash:block/neutron_container_level_4", "y": 90}
+    },
+    {
+      "when": {"facing": "north|south", "level": "5"},
+      "apply": {"model": "dustandash:block/neutron_container_level_5"}
+    },
+    {
+      "when": {"facing": "east|west", "level": "5"},
+      "apply": {"model": "dustandash:block/neutron_container_level_5", "y": 90}
+    },
+    {
+      "when": {"facing": "north|south", "level": "6"},
+      "apply": {"model": "dustandash:block/neutron_container_level_6"}
+    },
+    {
+      "when": {"facing": "east|west", "level": "6"},
+      "apply": {"model": "dustandash:block/neutron_container_level_6", "y": 90}
+    }
+  ]
+}

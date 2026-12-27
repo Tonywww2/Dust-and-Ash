@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "dustandash:pure_darkness"
+    },
+    "B": {
+      "item": "dustandash:light_neutron_cell"
+    },
+    "C": {
+      "item": "dustandash:void_crystal"
+    }
+  },
+  "pattern": [
+    "ABA",
+    " C "
+  ],
+  "result": {
+    "item": "dustandash:void_neutron_cell"
+  },
+  "show_notification": true
+}

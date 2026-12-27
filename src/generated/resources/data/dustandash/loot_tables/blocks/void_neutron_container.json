@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "dustandash:void_neutron_container"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "dustandash:blocks/void_neutron_container"
+}

@@ -1,0 +1,10 @@
+{
+  "first": "dustandash:fire",
+  "second": "dustandash:life",
+  "keeps": true,
+  "cooldown": 40,
+  "effects": [
+    {"type": "dustandash:spread_mark", "radius": 4, "targets": 3},
+    {"type": "dustandash:strengthen_mark", "strength": 0.3, "most": 1.5}
+  ]
+}

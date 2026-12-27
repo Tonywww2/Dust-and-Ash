@@ -2,39 +2,67 @@ package com.tonywww.dustandash.compat.jei;
 
 import com.tonywww.dustandash.core.recipe.MachineRecipe;
 import com.tonywww.dustandash.platform.client.gui.Canvas;
-import com.tonywww.dustandash.platform.recipe.PlatformIngredient;
 import com.tonywww.dustandash.platform.recipe.PlatformRecipes;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.material.Fluid;
+import org.jetbrains.annotations.Nullable;
 
+import java.util.List;
 import java.util.function.BiConsumer;
+import java.util.function.Function;
 import java.util.function.Supplier;
 
 /**
- * How JEI shows the recipes of a machine: on the upper part of the machine's own picture, with the slots at the same places.
+ * A kind of page in JEI. The pages explain themselves with pictures; the only writing on them is numbers and seconds.
  *
- * @param texture   the picture; its upper left {@code width} × {@code height} pixels are the background
- * @param slots     puts a recipe into slots
- * @param overlay   draws what else belongs to a recipe, relative to the corner of the background
- * @param clickArea the part of the machine's screen that opens the recipes
+ * @param name      the id of the kind is {@code dustandash:<name>}
+ * @param machine   the block that stands for the kind and that does the work
+ * @param recipes   what there is a page for
+ * @param slots     puts the items and fluids of a page into slots
+ * @param drawing   draws everything else on a page, below the slots and relative to its upper left corner
+ * @param clickArea the part of the machine's screen that opens the pages, if there is one
  */
-public record RecipeView<R extends MachineRecipe>(PlatformRecipes.Kind<R> kind, Supplier<Block> machine, String texture, int width, int height,
-                                                  BiConsumer<R, Slots> slots, BiConsumer<R, Canvas> overlay, ClickArea clickArea) {
-    /** Takes the slots of a recipe. Empty ingredients and stacks give empty slots. */
+public record RecipeView<R>(String name, Supplier<Component> title, Supplier<Block> machine, Function<Level, List<PlatformRecipes.Loaded<R>>> recipes,
+                            int width, int height, BiConsumer<R, Slots> slots, BiConsumer<R, Canvas> drawing, @Nullable ClickArea clickArea) {
+    /** The recipes of a machine. */
+    static <R extends MachineRecipe> RecipeView<R> of(PlatformRecipes.Kind<R> kind, Supplier<Block> machine, int width, int height,
+                                                      BiConsumer<R, Slots> slots, BiConsumer<R, Canvas> drawing, ClickArea clickArea) {
+        return new RecipeView<>(kind.name(), () -> machine.get().getName(), machine, kind::all, width, height, slots, drawing, clickArea);
+    }
+
+    /** What JEI finds a page by. */
+    public enum Role {
+        INPUT,
+        OUTPUT,
+        /** Needed, but not used up. */
+        KEPT,
+        /** Only there to be looked at: the page is not found by it. */
+        SHOWN
+    }
+
+    /** Takes the slots of a page. A slot is 16 × 16 pixels; without a stack it stays empty. */
     public interface Slots {
-        void input(int x, int y, PlatformIngredient ingredient);
-
-        void input(int x, int y, ItemStack stack);
-
-        void output(int x, int y, ItemStack stack);
+        Slot add(Role role, int x, int y, List<ItemStack> stacks);
 
         /** One block of a fluid. */
-        void input(int x, int y, Fluid fluid);
+        Slot add(Role role, int x, int y, Fluid fluid);
 
-        /** One block of a fluid. */
-        void output(int x, int y, Fluid fluid);
+        default Slot add(Role role, int x, int y, ItemStack stack) {
+            return add(role, x, y, List.of(stack));
+        }
+    }
+
+    /** A slot that has been added. */
+    public interface Slot {
+        /** Draws the usual frame around it, for places where the picture has none. */
+        Slot framed();
+
+        /** A line below the name of what is in it. */
+        Slot note(Component note);
     }
 
     /** A rectangle on a machine's screen. */

@@ -1,0 +1,10 @@
+{
+  "item": "dustandash:ash_steel_melee_illumiarm",
+  "style": "melee",
+  "form_slots": 1,
+  "cost": 4,
+  "light": 70,
+  "damage": 4,
+  "melee_light": 1.5,
+  "steady": true
+}

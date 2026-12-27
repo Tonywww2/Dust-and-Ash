@@ -1,6 +1,14 @@
 {
   "variants": {
     "": {"model": "dustandash:block/netherite_mud"}
+  },
+  "athena:loader": "athena:ctm",
+  "connect_to": {"type": "sameBlock"},
+  "ctm_textures": {
+    "particle": "dustandash:block/ctm/netherite_mud/alone",
+    "center": "dustandash:block/ctm/netherite_mud/center",
+    "vertical": "dustandash:block/ctm/netherite_mud/vertical",
+    "horizontal": "dustandash:block/ctm/netherite_mud/horizontal",
+    "empty": "dustandash:block/netherite_mud"
   }
-
 }

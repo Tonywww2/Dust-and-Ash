@@ -1,0 +1,7 @@
+{
+  "first": "dustandash:fire",
+  "second": "dustandash:order",
+  "keeps": false,
+  "cooldown": 40,
+  "effects": [{"type": "dustandash:finish_burn", "bonus": 0.5}]
+}

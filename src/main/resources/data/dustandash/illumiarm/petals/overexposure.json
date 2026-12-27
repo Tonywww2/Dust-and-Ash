@@ -1,0 +1,16 @@
+{
+  "item": "dustandash:overexposure_petal",
+  "cost": 4,
+  "when": {"type": "dustandash:overexposed"},
+  "effects": [
+    {"type": "dustandash:ring", "radius": 6, "damage": 4},
+    {"type": "dustandash:block_skills", "ticks": 100}
+  ],
+  "flower": {
+    "dust": "dustandash:fire_dust",
+    "minimum_light": 12,
+    "stage_seconds": 600,
+    "count": 1,
+    "seed_chance": 0.5
+  }
+}

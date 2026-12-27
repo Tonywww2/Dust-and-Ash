@@ -48,4 +48,4 @@ Token 通过当前进程的 `CURSEFORGE_TOKEN` 环境变量或用户级 Gradle �
 
 Forge 上传 Loom 的 `remapJar`，NeoForge 上传正式 `jar`，文件名为 `dustandash-<加载器>-<版本号>+<Minecraft版本>.jar`。不会选择旧版本包或 sources JAR。发布会校验加载器元数据，并拒绝含有 `com/tonywww/dustandash/dev/`（只属于开发环境的代码）的包。各上传任务顺序执行；若部分上传失败，先检查 CurseForge 上已有文件，再单独重试失败的目标，避免重复上传。
 
-发布元数据标注客户端与服务端、对应 Minecraft / Java / 加载器版本，以及必需依赖 GeckoLib、Curios，推荐安装的可选依赖 JEI、Patchouli（26.4.1 没有 Patchouli，不标注）。26.4.1 依赖的 NeoForge、Curios 和 JEI 目前是测试版；要把某次发布标为测试版，用 `-Pcurseforge.releaseType=beta`。依赖关系采用 [Mod Publish Plugin 的 CurseForge 配置](https://modmuss50.github.io/mod-publish-plugin/platforms/curseforge/)。
+发布元数据标注客户端与服务端、对应 Minecraft / Java / 加载器版本，以及必需依赖 GeckoLib、Curios，推荐安装的可选依赖 JEI、Athena、Patchouli（26.4.1 没有 Patchouli，不标注）。26.4.1 依赖的 NeoForge、Curios 和 JEI 目前是测试版；要把某次发布标为测试版，用 `-Pcurseforge.releaseType=beta`。依赖关系采用 [Mod Publish Plugin 的 CurseForge 配置](https://modmuss50.github.io/mod-publish-plugin/platforms/curseforge/)。

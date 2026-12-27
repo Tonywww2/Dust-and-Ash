@@ -12,7 +12,6 @@ import net.minecraft.world.item.Items;
 import static com.tonywww.dustandash.core.datagen.CraftingRecipes.shaped;
 import static com.tonywww.dustandash.core.datagen.CraftingRecipes.shapeless;
 import static com.tonywww.dustandash.platform.datagen.DataFormat.commonTag;
-import static com.tonywww.dustandash.platform.datagen.DataFormat.partialData;
 
 /** Crafting recipes for what players carry and for what gathers dust. */
 final class EquipmentCrafting {
@@ -62,11 +61,6 @@ final class EquipmentCrafting {
             .define('F', Items.IRON_TRAPDOOR)
             .define('G', Items.GLASS_BOTTLE)
             .save(out, "crafting/iron_vacuum");
-
-        shapeless(EquipmentItems.INDESTRUCTIBLE)
-            .input(partialData(EquipmentItems.ROCK_SOLID.get(), "{neutron:1280}"))
-            .input(MaterialItems.ELECTRON)
-            .save(out, "crafting/neutron_indestructible");
 
         shaped(WorldItems.RAIN_CRYSTAL)
             .pattern(" A ", "ABA", " A ")

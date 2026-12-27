@@ -18,6 +18,8 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.IntStream;
+import java.util.stream.Stream;
 //? if >=26.1 {
 /*import net.minecraft.client.color.block.BlockTintSource;
 import net.minecraft.client.model.geom.builders.UVPair;
@@ -103,23 +105,35 @@ public final class BlockTextures {
         }
         Vector3f looks = new Vector3f(places[3] - places[0], places[4] - places[1], places[5] - places[2])
             .cross(places[9] - places[0], places[10] - places[1], places[11] - places[2]).normalize();
-        boolean sways = Outside.hasShaderPack();
-        float more = sways ? SWAYS : MORE;
-        Vector3f before = new Vector3f(looks).mul(sways ? SWAYS / GRID : 0);
-        return Squares.joined(solid, GRID).stream().map(piece -> {
-            float[] made = new float[15];
+        float more = ShaderPack.inUse() ? SWAYS : MORE;
+        return Squares.joined(solid, GRID).stream().flatMap(piece -> {
+            Vector3f[] corners = new Vector3f[4];
             for (int corner = 0; corner < 4; corner++) {
                 float right = (corner == 0 || corner == 3 ? piece.west() - more : piece.east() + more) / GRID;
                 float down = (corner < 2 ? piece.north() - more : piece.south() + more) / GRID;
-                for (int axis = 0; axis < 3; axis++) {
-                    made[corner * 3 + axis] = between(places, 3, axis, right, down) + before.get(axis);
-                }
+                corners[corner] = new Vector3f(between(places, 3, 0, right, down), between(places, 3, 1, right, down), between(places, 3, 2, right, down));
             }
-            made[12] = looks.x();
-            made[13] = looks.y();
-            made[14] = looks.z();
-            return made;
+            return ShaderPack.inUse() ? swaying(corners, looks) : Stream.of(piece(looks, corners));
         }).toList();
+    }
+
+    /** One half of a box in which a piece can sway. The other is made of the piece for the other side. */
+    private static Stream<float[]> swaying(Vector3f[] corners, Vector3f looks) {
+        Vector3f before = new Vector3f(looks).mul(SWAYS / GRID);
+        Vector3f[] front = Stream.of(corners).map(corner -> new Vector3f(corner).add(before)).toArray(Vector3f[]::new);
+        return Stream.concat(Stream.of(piece(looks, front)), IntStream.range(0, 4).mapToObj(corner -> {
+            int next = (corner + 1) % 4;
+            Vector3f out = new Vector3f(corners[corner]).sub(corners[(corner + 3) % 4]).normalize();
+            return piece(out, front[corner], front[next], corners[next], corners[corner]);
+        }));
+    }
+
+    private static float[] piece(Vector3f looks, Vector3f... corners) {
+        float[] made = new float[15];
+        for (int i = 0; i < made.length; i++) {
+            made[i] = (i < 12 ? corners[i / 3] : looks).get(i % 3);
+        }
+        return made;
     }
 
     private static int pixel(float part, int pixels) {

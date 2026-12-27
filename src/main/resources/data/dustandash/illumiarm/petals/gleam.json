@@ -1,0 +1,13 @@
+{
+  "item": "dustandash:gleam_petal",
+  "cost": 1,
+  "when": {"type": "dustandash:kill"},
+  "effects": [{"type": "dustandash:drop_light", "light": 10, "ticks": 200}],
+  "flower": {
+    "dust": "dustandash:life_dust",
+    "maximum_light": 7,
+    "stage_seconds": 150,
+    "count": 1,
+    "seed_chance": 0.5
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "type": "dustandash:bombardment",
+  "additions": [],
+  "material": {
+    "count": 1,
+    "ingredient": {
+      "tag": "forge:ingots/iron"
+    }
+  },
+  "steps": [
+    {
+      "dose": 480,
+      "outputs": [
+        {
+          "count": 1,
+          "item": "dustandash:nickel_ingot"
+        },
+        {
+          "count": 1,
+          "item": "dustandash:electron"
+        }
+      ]
+    },
+    {
+      "dose": 1280,
+      "outputs": [
+        {
+          "count": 1,
+          "item": "minecraft:copper_ingot"
+        },
+        {
+          "count": 1,
+          "item": "dustandash:electron"
+        }
+      ]
+    },
+    {
+      "dose": 8320,
+      "outputs": [
+        {
+          "count": 1,
+          "item": "dustandash:silver_ingot"
+        },
+        {
+          "count": 1,
+          "item": "dustandash:electron"
+        }
+      ]
+    },
+    {
+      "dose": 10080,
+      "outputs": [
+        {
+          "count": 1,
+          "item": "dustandash:tin_ingot"
+        },
+        {
+          "count": 1,
+          "item": "dustandash:electron"
+        }
+      ]
+    },
+    {
+      "dose": 20480,
+      "outputs": [
+        {
+          "count": 1,
+          "item": "dustandash:tungsten_ingot"
+        },
+        {
+          "count": 1,
+          "item": "dustandash:electron"
+        }
+      ]
+    },
+    {
+      "dose": 21440,
+      "outputs": [
+        {
+          "count": 1,
+          "item": "dustandash:osmium_ingot"
+        },
+        {
+          "count": 1,
+          "item": "dustandash:electron"
+        }
+      ]
+    },
+    {
+      "dose": 22560,
+      "outputs": [
+        {
+          "count": 1,
+          "item": "minecraft:gold_ingot"
+        },
+        {
+          "count": 1,
+          "item": "dustandash:electron"
+        }
+      ]
+    },
+    {
+      "dose": 24160,
+      "outputs": [
+        {
+          "count": 1,
+          "item": "dustandash:lead_ingot"
+        },
+        {
+          "count": 1,
+          "item": "dustandash:electron"
+        }
+      ]
+    },
+    {
+      "dose": 29120,
+      "outputs": [
+        {
+          "count": 1,
+          "item": "dustandash:uranium_ingot"
+        },
+        {
+          "count": 1,
+          "item": "dustandash:electron"
+        }
+      ]
+    }
+  ]
+}

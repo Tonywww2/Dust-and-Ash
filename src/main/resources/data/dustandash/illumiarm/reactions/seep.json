@@ -1,0 +1,10 @@
+{
+  "first": "dustandash:order",
+  "second": "dustandash:metal",
+  "keeps": true,
+  "cooldown": 40,
+  "effects": [
+    {"type": "dustandash:restore_light", "light": 5},
+    {"type": "dustandash:strengthen_mark", "strength": 1, "most": 2}
+  ]
+}

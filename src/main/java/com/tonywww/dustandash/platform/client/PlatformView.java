@@ -1,11 +1,14 @@
 package com.tonywww.dustandash.platform.client;
 
+import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.util.Mth;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.material.FogType;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
+import org.joml.Quaternionf;
 
 import java.util.function.BooleanSupplier;
 import java.util.function.Supplier;
@@ -137,30 +140,41 @@ public final class PlatformView {
         tilt = hook;
     }
 
+    private static Camera camera() {
+        //? if >=26.4 {
+        /*return Minecraft.getInstance().gameRenderer.mainCamera();
+        *///?} else {
+        return Minecraft.getInstance().gameRenderer.getMainCamera();
+        //?}
+    }
+
     /** Where the camera is. */
     public static Vec3 eye() {
-        //? if >=26.4 {
-        /*return Minecraft.getInstance().gameRenderer.mainCamera().position();
-        *///?}
-        //? if >=26.1 && <26.4 {
-        /*return Minecraft.getInstance().gameRenderer.getMainCamera().position();
-        *///?}
-        //? if <26.1 {
-        return Minecraft.getInstance().gameRenderer.getMainCamera().getPosition();
+        //? if >=26.1 {
+        /*return camera().position();
+        *///?} else {
+        return camera().getPosition();
         //?}
+    }
+
+    /** Whether the player sees the world through the eyes of {@code entity}, with its hands in front of them. */
+    public static boolean isThroughEyesOf(Entity entity) {
+        Minecraft minecraft = Minecraft.getInstance();
+        return minecraft.options.getCameraType().isFirstPerson() && minecraft.getCameraEntity() == entity;
     }
 
     /** The direction in which the camera looks, one block long. */
     public static Vec3 look() {
-        //? if >=26.4 {
-        /*return new Vec3(Minecraft.getInstance().gameRenderer.mainCamera().forwardVector());
-        *///?}
-        //? if >=26.1 && <26.4 {
-        /*return new Vec3(Minecraft.getInstance().gameRenderer.getMainCamera().forwardVector());
-        *///?}
-        //? if <26.1 {
-        return new Vec3(Minecraft.getInstance().gameRenderer.getMainCamera().getLookVector());
+        //? if >=26.1 {
+        /*return new Vec3(camera().forwardVector());
+        *///?} else {
+        return new Vec3(camera().getLookVector());
         //?}
+    }
+
+    /** What turns a direction as the camera sees it into one in the world. */
+    static Quaternionf turn() {
+        return camera().rotation();
     }
 
     static void bind(IEventBus gameBus) {

@@ -1,0 +1,7 @@
+{
+  "item": "dustandash:solitude_petal",
+  "cost": 3,
+  "when": {"type": "dustandash:combo", "every": 5, "forms": 1},
+  "effects": [{"type": "dustandash:gain_bloom", "cells": 1}],
+  "flower": {"alone": 4, "stage_seconds": 450, "count": 1, "seed_chance": 0.5}
+}

@@ -11,21 +11,26 @@ import java.util.function.ToIntFunction;
  * them, the low half first.
  */
 enum ReactorReading {
-    HEAT(true),
-    EFFICIENCY(true),
+    TEMPERATURE(false),
+    IDEAL_TEMPERATURE(false),
+    EFFICIENCY(false),
     RADIUS(false),
     HEIGHT(false),
-    NEUTRON(false),
+    NEUTRON_RATE(true),
     FUEL_CELL_COUNT(false),
     COOLING_CELL_COUNT(false),
+    WORKING_CELL_COUNT(false),
+    SET_RODS(false),
+    SIGNAL_RODS(false),
     ENERGY(true),
+    ENERGY_RATE(true),
     OPERATING_STATE(false),
     STRUCTURE_ISSUE(false),
     PROBLEM_X(true),
     PROBLEM_Y(true),
     PROBLEM_Z(true),
-    NEUTRON_SLOT_STATE(false),
-    ENERGY_RATE(true);
+    PORTS(false),
+    NEUTRONS_TAKEN(true);
 
     /** What each data slot belongs to. */
     private static final List<ReactorReading> SLOTS = new ArrayList<>();

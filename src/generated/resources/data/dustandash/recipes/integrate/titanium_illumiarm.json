@@ -1,0 +1,34 @@
+{
+  "type": "dustandash:integrate",
+  "ingredients": [
+    {
+      "item": "dustandash:titanium_tungsten_alloy"
+    },
+    {
+      "item": "dustandash:titanium_tungsten_alloy"
+    },
+    {
+      "item": "dustandash:titanium_tungsten_alloy"
+    },
+    {
+      "item": "dustandash:titanium_heavy_plate"
+    },
+    {
+      "item": "dustandash:magnet"
+    },
+    {
+      "item": "dustandash:glass_container"
+    },
+    {
+      "item": "dustandash:redstone_vacuum_tube"
+    },
+    {
+      "item": "dustandash:ash_steel_lever"
+    }
+  ],
+  "level": 2,
+  "output": {
+    "count": 1,
+    "item": "dustandash:titanium_illumiarm"
+  }
+}

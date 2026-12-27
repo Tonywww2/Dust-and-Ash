@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "dustandash:avatar_of_azathoth",
+    "minecraft:ender_dragon",
+    "minecraft:wither",
+    {
+      "id": "#forge:bosses",
+      "required": false
+    }
+  ]
+}

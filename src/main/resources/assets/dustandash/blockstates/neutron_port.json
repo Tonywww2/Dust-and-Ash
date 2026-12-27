@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "facing=down": {"model": "dustandash:block/neutron_port", "x": 90},
+    "facing=up": {"model": "dustandash:block/neutron_port", "x": 270},
+    "facing=north": {"model": "dustandash:block/neutron_port"},
+    "facing=south": {"model": "dustandash:block/neutron_port", "y": 180},
+    "facing=west": {"model": "dustandash:block/neutron_port", "y": 270},
+    "facing=east": {"model": "dustandash:block/neutron_port", "y": 90}
+  }
+}

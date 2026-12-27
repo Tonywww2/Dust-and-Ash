@@ -1,19 +1,22 @@
 package com.tonywww.dustandash.content.reactor.client;
 
 import com.tonywww.dustandash.content.material.ModTags;
-import com.tonywww.dustandash.content.reactor.simulation.NeutronContainerUpdater;
+import com.tonywww.dustandash.content.reactor.chamber.NeutronStore;
+import com.tonywww.dustandash.content.reactor.item.ItemNeutrons;
 import com.tonywww.dustandash.platform.client.TooltipPart;
 import com.tonywww.dustandash.platform.client.gui.Canvas;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
+import java.util.Locale;
 
 /** The amount of neutrons an item has absorbed, at the end of its tooltip: a small copy of the reactor controller's terminal. */
 final class NeutronTooltip implements TooltipPart {
-    private static final int MAXIMUM = NeutronContainerUpdater.MAX_NEUTRON;
     private static final int MINIMUM_WIDTH = 122;
     private static final int PANEL_HEIGHT = 27;
     private static final int GAP_BELOW = 1;
@@ -37,39 +40,50 @@ final class NeutronTooltip implements TooltipPart {
     private static final int TEXT_DIM = 0xFF71977A;
 
     private final int neutron;
+    private final int maximum;
     private final Component label;
     private final Component amount;
 
-    private NeutronTooltip(int neutron) {
+    private NeutronTooltip(int neutron, int maximum) {
         this.neutron = neutron;
+        this.maximum = maximum;
         this.label = Component.literal("> ").append(Component.translatable(
             isFull() ? "tooltip.dustandash.neutron_full" : "tooltip.dustandash.neutron_amount"));
-        this.amount = Component.literal(neutron + " / " + MAXIMUM);
+        this.amount = Component.literal(String.format(Locale.ROOT, "%,d / %,d", neutron, maximum));
     }
 
-    /** The panel of a stack that has been in a reactor, otherwise {@code null}. */
+    /** The panel of a stack that has absorbed neutrons or is made to hold them, otherwise {@code null}. */
     @Nullable
     static TooltipPart of(ItemStack stack) {
-        return isCharged(stack) ? new NeutronTooltip(NeutronContainerUpdater.getNeutron(stack)) : null;
+        if (stack.getItem() instanceof NeutronStore store) {
+            return new NeutronTooltip(store.neutrons(stack, now()), store.neutronCapacity(stack));
+        }
+        return isCharged(stack) ? new NeutronTooltip(ItemNeutrons.get(stack), ItemNeutrons.MOST) : null;
     }
 
     /** Old versions wrote the amount into the item's description, which the panel replaces. */
     static void removeLegacyLore(ItemStack stack, List<Component> tooltip) {
-        int count = isCharged(stack) ? NeutronContainerUpdater.getLegacyLoreCount(stack) : 0;
+        int count = isCharged(stack) ? ItemNeutrons.getLegacyLoreCount(stack) : 0;
         for (int index = 1; index < tooltip.size() && count > 0; index++) {
-            if (NeutronContainerUpdater.isLegacyLoreText(tooltip.get(index).getString())) {
+            if (ItemNeutrons.isLegacyLoreText(tooltip.get(index).getString())) {
                 tooltip.remove(index--);
                 count--;
             }
         }
     }
 
+    /** The time of the world the player is in. Neutrons decay. */
+    static long now() {
+        Level level = Minecraft.getInstance().level;
+        return level == null ? 0 : level.getGameTime();
+    }
+
     private static boolean isCharged(ItemStack stack) {
-        return stack.is(ModTags.Items.NEUTRON_CONTAINER) && NeutronContainerUpdater.hasNeutronData(stack);
+        return stack.is(ModTags.Items.NEUTRON_CONTAINER) && ItemNeutrons.isPresent(stack);
     }
 
     private boolean isFull() {
-        return neutron >= MAXIMUM;
+        return neutron >= maximum;
     }
 
     @Override
@@ -109,7 +123,7 @@ final class NeutronTooltip implements TooltipPart {
         canvas.fill(left, top, right, bottom, TRACK);
         if (neutron > 0) {
             // The first neutron can be seen, and only the last one fills the bar.
-            canvas.fill(left, top, left + Math.max(1, width * neutron / MAXIMUM), bottom, NEUTRON);
+            canvas.fill(left, top, left + Math.max(1, (int) ((long) width * neutron / maximum)), bottom, NEUTRON);
         }
         for (int section = 1; section < BAR_SECTIONS; section++) {
             int mark = left + Math.round(width * section / (float) BAR_SECTIONS);

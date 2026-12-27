@@ -1,0 +1,90 @@
+{
+  "type": "dustandash:bombardment",
+  "additions": [],
+  "material": {
+    "count": 1,
+    "ingredient": {
+      "tag": "forge:ingots/silver"
+    }
+  },
+  "steps": [
+    {
+      "dose": 1760,
+      "outputs": [
+        {
+          "count": 1,
+          "item": "dustandash:tin_ingot"
+        },
+        {
+          "count": 1,
+          "item": "dustandash:electron"
+        }
+      ]
+    },
+    {
+      "dose": 12160,
+      "outputs": [
+        {
+          "count": 1,
+          "item": "dustandash:tungsten_ingot"
+        },
+        {
+          "count": 1,
+          "item": "dustandash:electron"
+        }
+      ]
+    },
+    {
+      "dose": 13120,
+      "outputs": [
+        {
+          "count": 1,
+          "item": "dustandash:osmium_ingot"
+        },
+        {
+          "count": 1,
+          "item": "dustandash:electron"
+        }
+      ]
+    },
+    {
+      "dose": 14240,
+      "outputs": [
+        {
+          "count": 1,
+          "item": "minecraft:gold_ingot"
+        },
+        {
+          "count": 1,
+          "item": "dustandash:electron"
+        }
+      ]
+    },
+    {
+      "dose": 15840,
+      "outputs": [
+        {
+          "count": 1,
+          "item": "dustandash:lead_ingot"
+        },
+        {
+          "count": 1,
+          "item": "dustandash:electron"
+        }
+      ]
+    },
+    {
+      "dose": 20800,
+      "outputs": [
+        {
+          "count": 1,
+          "item": "dustandash:uranium_ingot"
+        },
+        {
+          "count": 1,
+          "item": "dustandash:electron"
+        }
+      ]
+    }
+  ]
+}

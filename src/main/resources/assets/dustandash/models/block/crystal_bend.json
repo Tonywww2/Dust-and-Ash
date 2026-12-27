@@ -1,0 +1,18 @@
+{
+  "parent": "block/block",
+  "textures": {"particle": "dustandash:block/crystal_bend_side", "side": "dustandash:block/crystal_bend_side"},
+  "elements": [
+    {
+      "from": [2, 2, 2],
+      "to": [14, 14, 14],
+      "faces": {
+        "north": {"texture": "#side", "uv": [2, 2, 14, 14]},
+        "east": {"texture": "#side", "uv": [2, 2, 14, 14]},
+        "south": {"texture": "#side", "uv": [2, 2, 14, 14]},
+        "west": {"texture": "#side", "uv": [2, 2, 14, 14]},
+        "up": {"texture": "#side", "uv": [2, 2, 14, 14]},
+        "down": {"texture": "#side", "uv": [2, 2, 14, 14]}
+      }
+    }
+  ]
+}

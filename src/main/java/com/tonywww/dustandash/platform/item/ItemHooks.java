@@ -29,6 +29,11 @@ public interface ItemHooks {
         return UseStyle.NONE;
     }
 
+    /** Whether a click is over as soon as it has started a use. Otherwise it is the turn of the other hand as well. */
+    default boolean endsClick() {
+        return false;
+    }
+
     /** How long a use takes, in ticks. */
     default int useTicks(ItemStack stack) {
         return 0;

@@ -1,0 +1,15 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "particle": "dustandash:block/fission_reactor_casing",
+    "north": "dustandash:block/neutron_port_front",
+    "south": "dustandash:block/neutron_port_back",
+    "east": "dustandash:block/fission_reactor_casing",
+    "west": "dustandash:block/fission_reactor_casing",
+    "up": "dustandash:block/fission_reactor_casing",
+    "down": "dustandash:block/fission_reactor_casing"
+  },
+  "display": {
+    "gui": {"rotation": [30, 135, 0], "scale": [0.625, 0.625, 0.625]}
+  }
+}

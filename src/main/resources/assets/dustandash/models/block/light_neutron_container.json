@@ -1,0 +1,11 @@
+{
+  "parent": "dustandash:block/neutron_container",
+  "textures": {
+    "particle": "dustandash:block/light_neutron_container_side",
+    "front": "dustandash:block/light_neutron_container_front",
+    "back": "dustandash:block/light_neutron_container_back",
+    "side": "dustandash:block/light_neutron_container_side",
+    "top": "dustandash:block/light_neutron_container_top",
+    "inside": "dustandash:block/light_neutron_container_inside"
+  }
+}

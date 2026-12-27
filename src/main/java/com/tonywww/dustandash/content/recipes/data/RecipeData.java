@@ -17,6 +17,8 @@ public final class RecipeData {
         MillingRecipes.write(out);
         CentrifugeRecipes.write(out);
         IonizerRecipes.write(out);
+        BombardmentRecipes.write(out);
+        IllumiarmRecipes.write(out);
         CompatRecipes.write(out);
     }
 }

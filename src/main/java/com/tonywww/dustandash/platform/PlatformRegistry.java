@@ -24,6 +24,7 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -141,13 +142,15 @@ public final class PlatformRegistry {
         T create(BlockPos pos, BlockState state);
     }
 
-    /** Registers a block entity type valid for one block. */
-    public static <T extends BlockEntity> Supplier<BlockEntityType<T>> blockEntity(String name, BlockEntityFactory<T> factory, Supplier<? extends Block> block) {
+    /** Registers a block entity type valid for these blocks. */
+    @SafeVarargs
+    public static <T extends BlockEntity> Supplier<BlockEntityType<T>> blockEntity(String name, BlockEntityFactory<T> factory, Supplier<? extends Block>... blocks) {
         return register(Registries.BLOCK_ENTITY_TYPE, name, () -> {
+            Block[] valid = Arrays.stream(blocks).map(Supplier::get).toArray(Block[]::new);
             //? if >=26.1 {
-            /*return new BlockEntityType<>(factory::create, block.get());
+            /*return new BlockEntityType<>(factory::create, valid);
             *///?} else {
-            return BlockEntityType.Builder.of(factory::create, block.get()).build(null);
+            return BlockEntityType.Builder.of(factory::create, valid).build(null);
             //?}
         });
     }

@@ -1,0 +1,22 @@
+{
+  "item": "dustandash:divination_petal",
+  "cost": 3,
+  "when": {"type": "dustandash:combo", "every": 10},
+  "effects": [
+    {
+      "type": "dustandash:random",
+      "effects": [
+        {"type": "dustandash:gather", "radius": 5, "damage": 0.25, "ticks": 30, "every": 10, "pull": 0.35},
+        {"type": "dustandash:falling_light", "radius": 2.5, "damage": 1.6, "ticks": 12},
+        {"type": "dustandash:heal_field", "radius": 4, "health": 1, "ticks": 100, "every": 20}
+      ]
+    }
+  ],
+  "flower": {
+    "dust": "dustandash:earth_dust",
+    "minimum_light": 12,
+    "stage_seconds": 450,
+    "count": 1,
+    "seed_chance": 0.5
+  }
+}

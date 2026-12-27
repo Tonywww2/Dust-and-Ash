@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "dustandash:crystal_bend"
+    },
+    "B": {
+      "item": "minecraft:ender_eye"
+    }
+  },
+  "pattern": [
+    " A ",
+    "ABA",
+    " A "
+  ],
+  "result": {
+    "item": "dustandash:steering_crystal"
+  },
+  "show_notification": true
+}

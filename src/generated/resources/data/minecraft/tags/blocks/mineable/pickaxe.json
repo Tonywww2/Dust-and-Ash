@@ -24,6 +24,14 @@
     "dustandash:fission_reactor_cooling_cell",
     "dustandash:fission_reactor_fuel_cell",
     "dustandash:fission_reactor_interface",
+    "dustandash:neutron_port",
+    "dustandash:neutron_guide",
+    "dustandash:crystal_bend",
+    "dustandash:neutron_container",
+    "dustandash:light_neutron_container",
+    "dustandash:void_neutron_container",
+    "dustandash:bombardment_chamber",
+    "dustandash:death_ray",
     "dustandash:smooth_cobblestone"
   ]
 }

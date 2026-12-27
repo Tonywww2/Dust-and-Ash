@@ -1,0 +1,9 @@
+{
+  "first": "dustandash:metal",
+  "second": "dustandash:fire",
+  "keeps": false,
+  "cooldown": 40,
+  "effects": [
+    {"type": "dustandash:strike", "damage": 1, "ignores_armor": true}
+  ]
+}

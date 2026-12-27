@@ -1,0 +1,15 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "particle": "dustandash:block/bombardment_chamber_side",
+    "north": "dustandash:block/neutron_port_front",
+    "south": "dustandash:block/neutron_port_back",
+    "east": "dustandash:block/bombardment_chamber_side",
+    "west": "dustandash:block/bombardment_chamber_side",
+    "up": "dustandash:block/bombardment_chamber_top",
+    "down": "dustandash:block/fission_reactor_controller_bottom"
+  },
+  "display": {
+    "gui": {"rotation": [30, 225, 0], "scale": [0.625, 0.625, 0.625]}
+  }
+}

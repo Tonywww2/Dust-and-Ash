@@ -1,0 +1,33 @@
+{
+  "parent": "dustandash:illumiarm_assembled",
+  "criteria": {
+    "reaction": {
+      "conditions": {},
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "dustandash.advancements.illumiarm_reaction.description"
+    },
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+      "item": "dustandash:smelt_core"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "dustandash.advancements.illumiarm_reaction.title"
+    }
+  },
+  "requirements": [
+    [
+      "reaction"
+    ]
+  ],
+  "rewards": {
+    "experience": 10
+  },
+  "sends_telemetry_event": true
+}

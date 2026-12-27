@@ -1,0 +1,34 @@
+{
+  "name": "装配光杵",
+  "icon": "dustandash:ash_steel_illumiarm",
+  "category": "dustandash:illumiarm",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "光杵是一件可以拆装的武器。$(br)$(thing)杵头$()决定怎么打，$(thing)镜面$()决定光怎么走，$(thing)灯芯$()决定命中后发生什么，$(thing)花瓣$()决定什么时候多发生一件事，$(thing)杵身$()决定能装多少。$(br2)手持光杵潜行并按$(k:use)$()，打开装配界面。点击背包里的部件装上，点击光杵上的部件取下，部件不会损坏。"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "title": "杵身",
+      "item": "dustandash:ash_steel_illumiarm",
+      "text": "两种材料各有两种杵身，都在$(l:dust/integrated_block)聚合方块$(/l)中制作。$(br2)$(thing)综合型$()光能多，远近都合适。$(thing)近战型$()光能少一些，但近战命中回能更多，挥砍不会被打断。$(br2)烬钢杵身装一种形态，钛钨杵身装两种，COST 也更高。"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "title": "形态",
+      "item": "dustandash:pierce_head",
+      "text": "杵头在$(l:dust/milling_machine)铣床和装配台$(/l)中制作。$(br2)$(item)贯穿杵头$()：按住攻击键放出光束，技能蓄力后穿透整条线。$(br2)$(item)光刃杵头$()：三段连斩，技能向前冲刺斩。"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "title": "镜面",
+      "item": "dustandash:prism_mirror",
+      "text": "一把光杵装一枚镜面，对远近两种形态都有用。$(br2)$(item)直镜$()：光束多穿几个目标，光刃更长。$(br)$(item)棱镜$()：光分成三束，光刃多出副刃，每束弱一些。$(br)$(item)聚镜$()：只打一个目标，蓄得越久越重。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "部件的具体数值写在物品说明里，按住 $(thing)Alt$() 查看；JEI 的$(thing)光杵部件$()页也有。$(br2)光杵不接受增加伤害的附魔。战斗中更换部件会清空光能。$(br2)没有装杵头的光杵不能攻击，也不能放技能。"
+    }
+  ]
+}

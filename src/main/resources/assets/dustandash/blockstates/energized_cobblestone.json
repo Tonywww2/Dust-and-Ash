@@ -1,6 +1,14 @@
 {
   "variants": {
     "": {"model": "dustandash:block/energized_cobblestone"}
+  },
+  "athena:loader": "athena:ctm",
+  "connect_to": {"type": "sameBlock"},
+  "ctm_textures": {
+    "particle": "dustandash:block/ctm/energized_cobblestone/alone",
+    "center": "dustandash:block/ctm/energized_cobblestone/center",
+    "vertical": "dustandash:block/ctm/energized_cobblestone/vertical",
+    "horizontal": "dustandash:block/ctm/energized_cobblestone/horizontal",
+    "empty": "dustandash:block/energized_cobblestone"
   }
-
 }

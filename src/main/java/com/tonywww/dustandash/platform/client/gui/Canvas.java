@@ -186,6 +186,24 @@ public final class Canvas {
         //?}
     }
 
+    /**
+     * The same at a place between two pixels. Of items that overlap, the one with the greater {@code depth} is in front; it has
+     * to be drawn last, too, because newer versions only go by the order.
+     */
+    public void item(ItemStack stack, float x, float y, float depth) {
+        //? if >=26.1 {
+        /*graphics.pose().pushMatrix();
+        graphics.pose().translate(x, y);
+        graphics.item(stack, 0, 0);
+        graphics.pose().popMatrix();
+        *///?} else {
+        graphics.pose().pushPose();
+        graphics.pose().translate(x, y, depth);
+        graphics.renderItem(stack, 0, 0);
+        graphics.pose().popPose();
+        //?}
+    }
+
     /** A tooltip at the mouse. */
     public void tooltip(List<Component> lines, int mouseX, int mouseY) {
         //? if >=26.1 {

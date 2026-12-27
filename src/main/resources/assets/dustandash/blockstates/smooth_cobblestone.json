@@ -1,6 +1,14 @@
 {
   "variants": {
     "": {"model": "dustandash:block/smooth_cobblestone"}
+  },
+  "athena:loader": "athena:ctm",
+  "connect_to": {"type": "sameBlock"},
+  "ctm_textures": {
+    "particle": "dustandash:block/ctm/smooth_cobblestone/alone",
+    "center": "dustandash:block/ctm/smooth_cobblestone/center",
+    "vertical": "dustandash:block/ctm/smooth_cobblestone/vertical",
+    "horizontal": "dustandash:block/ctm/smooth_cobblestone/horizontal",
+    "empty": "dustandash:block/smooth_cobblestone"
   }
-
 }

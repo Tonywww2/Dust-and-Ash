@@ -1,0 +1,25 @@
+{
+  "type": "dustandash:integrate",
+  "ingredients": [
+    {
+      "item": "dustandash:inherit_dust"
+    },
+    {
+      "item": "dustandash:inherit_dust"
+    },
+    {
+      "item": "dustandash:glass_container"
+    },
+    {
+      "item": "minecraft:string"
+    },
+    {
+      "item": "dustandash:dust_with_energy"
+    }
+  ],
+  "level": 1,
+  "output": {
+    "count": 1,
+    "item": "dustandash:inherit_core"
+  }
+}

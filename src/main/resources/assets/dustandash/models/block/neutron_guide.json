@@ -1,0 +1,45 @@
+{
+  "parent": "block/block",
+  "textures": {
+    "particle": "dustandash:block/neutron_guide_side",
+    "side": "dustandash:block/neutron_guide_side",
+    "end": "dustandash:block/neutron_guide_end",
+    "metal": "dustandash:block/fission_reactor_controller_bottom"
+  },
+  "elements": [
+    {
+      "from": [3, 0, 3],
+      "to": [13, 2, 13],
+      "faces": {
+        "north": {"texture": "#side", "uv": [3, 13, 13, 15]},
+        "east": {"texture": "#side", "uv": [3, 13, 13, 15]},
+        "south": {"texture": "#side", "uv": [3, 13, 13, 15]},
+        "west": {"texture": "#side", "uv": [3, 13, 13, 15]},
+        "up": {"texture": "#metal", "uv": [3, 3, 13, 13]},
+        "down": {"texture": "#end", "uv": [3, 3, 13, 13], "cullface": "down"}
+      }
+    },
+    {
+      "from": [3, 14, 3],
+      "to": [13, 16, 13],
+      "faces": {
+        "north": {"texture": "#side", "uv": [3, 0, 13, 2]},
+        "east": {"texture": "#side", "uv": [3, 0, 13, 2]},
+        "south": {"texture": "#side", "uv": [3, 0, 13, 2]},
+        "west": {"texture": "#side", "uv": [3, 0, 13, 2]},
+        "up": {"texture": "#end", "uv": [3, 3, 13, 13], "cullface": "up"},
+        "down": {"texture": "#metal", "uv": [3, 3, 13, 13]}
+      }
+    },
+    {
+      "from": [4, 2, 4],
+      "to": [12, 14, 12],
+      "faces": {
+        "north": {"texture": "#side", "uv": [4, 2, 12, 14]},
+        "east": {"texture": "#side", "uv": [4, 2, 12, 14]},
+        "south": {"texture": "#side", "uv": [4, 2, 12, 14]},
+        "west": {"texture": "#side", "uv": [4, 2, 12, 14]}
+      }
+    }
+  ]
+}

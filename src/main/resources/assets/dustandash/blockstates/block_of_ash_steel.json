@@ -1,6 +1,14 @@
 {
   "variants": {
     "": {"model": "dustandash:block/block_of_ash_steel"}
+  },
+  "athena:loader": "athena:ctm",
+  "connect_to": {"type": "sameBlock"},
+  "ctm_textures": {
+    "particle": "dustandash:block/block_of_ash_steel",
+    "center": "dustandash:block/ctm/block_of_ash_steel/center",
+    "vertical": "dustandash:block/ctm/block_of_ash_steel/vertical",
+    "horizontal": "dustandash:block/ctm/block_of_ash_steel/horizontal",
+    "empty": "dustandash:block/ctm/block_of_ash_steel/empty"
   }
-
 }

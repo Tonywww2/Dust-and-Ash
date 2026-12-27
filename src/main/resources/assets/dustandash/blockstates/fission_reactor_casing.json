@@ -1,6 +1,20 @@
 {
   "variants": {
     "": {"model": "dustandash:block/fission_reactor_casing"}
+  },
+  "athena:loader": "athena:ctm",
+  "connect_to": {
+    "type": "or",
+    "conditions": [
+      {"type": "state", "block": "dustandash:fission_reactor_casing"},
+      {"type": "state", "block": "dustandash:neutron_port"}
+    ]
+  },
+  "ctm_textures": {
+    "particle": "dustandash:block/fission_reactor_casing",
+    "center": "dustandash:block/ctm/fission_reactor_casing/center",
+    "vertical": "dustandash:block/ctm/fission_reactor_casing/vertical",
+    "horizontal": "dustandash:block/ctm/fission_reactor_casing/horizontal",
+    "empty": "dustandash:block/ctm/fission_reactor_casing/empty"
   }
-
 }

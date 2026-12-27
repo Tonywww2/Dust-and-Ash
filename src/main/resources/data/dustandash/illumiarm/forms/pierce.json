@@ -1,0 +1,8 @@
+{
+  "item": "dustandash:pierce_head",
+  "action": "dustandash:pierce",
+  "melee": false,
+  "attack": {"damage": 1, "interval": 10, "reach": 24, "width": 0.2, "targets": 1, "light": 4},
+  "skill": {"damage": 6, "cost": 30, "charge": 20, "reach": 24, "width": 0.5},
+  "bloom": {"damage": 2, "interval": 10, "lasts": 60, "reach": 24, "width": 1.2}
+}

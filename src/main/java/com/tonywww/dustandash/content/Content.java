@@ -2,8 +2,10 @@ package com.tonywww.dustandash.content;
 
 import com.tonywww.dustandash.content.boss.Boss;
 import com.tonywww.dustandash.content.equipment.Equipment;
+import com.tonywww.dustandash.content.equipment.EquipmentConfig;
 import com.tonywww.dustandash.content.equipment.EquipmentItems;
 import com.tonywww.dustandash.content.equipment.utility.SharpenFlint;
+import com.tonywww.dustandash.content.illumiarm.Illumiarm;
 import com.tonywww.dustandash.content.machine.Machines;
 import com.tonywww.dustandash.content.material.Materials;
 import com.tonywww.dustandash.content.reactor.Reactor;
@@ -28,6 +30,7 @@ public final class Content {
         Equipment.bootstrap();
         Boss.bootstrap(EquipmentItems.SHARPEN_FLINT);
         SharpenFlint.onCut(Boss::bleed);
+        Illumiarm.bootstrap(() -> EquipmentConfig.IMBA_MODE.get());
         CreativeTabs.bootstrap();
     }
 }

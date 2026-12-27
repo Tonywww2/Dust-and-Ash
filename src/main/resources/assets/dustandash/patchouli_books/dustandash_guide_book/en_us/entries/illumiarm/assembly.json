@@ -1,0 +1,34 @@
+{
+  "name": "Assembling an Illumiarm",
+  "icon": "dustandash:ash_steel_illumiarm",
+  "category": "dustandash:illumiarm",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "An Illumiarm is a weapon that can be taken apart.$(br)The $(thing)head$() says how it fights, the $(thing)mirror$() where its light goes, the $(thing)core$() what a hit leaves behind, $(thing)petals$() when something more happens, and the $(thing)body$() how much fits on it.$(br2)Hold it, sneak and press $(k:use)$() to assemble it. A click puts a part on or takes it off again; parts never wear out."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "title": "Bodies",
+      "item": "dustandash:ash_steel_illumiarm",
+      "text": "There are two bodies of each metal, all made in the $(l:dust/integrated_block)Integrated Block$(/l).$(br2)The $(thing)balanced$() one holds more light and suits any distance. The $(thing)melee$() one holds less, but its close hits bring back more, and nothing interrupts its swings.$(br2)Ash steel takes one form, titanium-tungsten two, and more COST."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "title": "Forms",
+      "item": "dustandash:pierce_head",
+      "text": "Heads are made in the $(l:dust/milling_machine)Milling & Assembly Machine$(/l).$(br2)$(item)Pierce Head$(): hold the attack key for a beam; the skill charges up and goes through a whole line.$(br2)$(item)Blade Head$(): three slashes in a row; the skill dashes forward."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "title": "Mirrors",
+      "item": "dustandash:prism_mirror",
+      "text": "One mirror fits on an Illumiarm, and each helps beams as well as blades.$(br2)$(item)Straight Mirror$(): beams go through more targets, blades reach further.$(br)$(item)Prism Mirror$(): three weaker beams, or blades at both sides.$(br)$(item)Focus Mirror$(): a single target, but the longer the charge, the heavier the hit."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "The numbers of a part are in its tooltip while $(thing)Alt$() is held, and in JEI under $(thing)Illumiarm Parts$().$(br2)Illumiarms take no enchantments that add damage. Changing parts during a fight empties the light.$(br2)Without a head an Illumiarm neither attacks nor uses skills."
+    }
+  ]
+}

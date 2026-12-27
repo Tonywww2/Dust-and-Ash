@@ -1,0 +1,24 @@
+{
+  "name": "Light and Bloom",
+  "icon": "dustandash:blade_head",
+  "category": "dustandash:illumiarm",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(k:attack)$() attacks, again and again while held; $(k:use)$() uses the skill, held to charge it.$(br2)$(k:key.dustandash.illumiarm_switch)$() changes the form, and $(k:key.dustandash.illumiarm_bloom)$() sets off the bloom. All of them can be changed in the controls."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(thing)Light$()$(br)Skills use up light, and attacks that hit bring it back. A few seconds after a fight it returns by itself.$(br2)The golden bar above the hotbar shows how much is left."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(thing)Radiance$()$(br)Every light that is used makes it rise, and the bar turns white; it falls again once you pause.$(br2)Above the middle, skills do more, but you also take more damage. At the top you are $(thing)overexposed$() and cannot use skills for a moment."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(thing)Bloom$()$(br)A hit soon after a change of form lights a cell. Five cells make a bloom.$(br2)Pierce holds a wide beam, Blade sweeps all around. With a single form it takes the $(item)Solitude Petal$() to fill it."
+    }
+  ]
+}

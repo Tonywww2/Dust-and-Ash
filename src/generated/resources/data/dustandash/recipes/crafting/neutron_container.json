@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "dustandash:fission_reactor_casing"
+    },
+    "B": {
+      "tag": "forge:ingots/nickel"
+    },
+    "C": {
+      "item": "dustandash:glass_container"
+    }
+  },
+  "pattern": [
+    "A A",
+    "BCB",
+    "ABA"
+  ],
+  "result": {
+    "item": "dustandash:neutron_container"
+  },
+  "show_notification": true
+}

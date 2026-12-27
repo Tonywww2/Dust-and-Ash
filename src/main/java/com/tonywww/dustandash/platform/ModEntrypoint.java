@@ -3,6 +3,7 @@ package com.tonywww.dustandash.platform;
 import com.tonywww.dustandash.DustAndAsh;
 import com.tonywww.dustandash.core.ModInfo;
 import com.tonywww.dustandash.platform.client.PlatformClient;
+import com.tonywww.dustandash.platform.client.PlatformKeys;
 import com.tonywww.dustandash.platform.dev.PlatformGameTests;
 import com.tonywww.dustandash.platform.entity.PlatformEntityEvents;
 import com.tonywww.dustandash.platform.level.PlatformLevelEvents;
@@ -16,7 +17,8 @@ import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 //?} else {
-/*import com.tonywww.dustandash.platform.network.PlatformNetwork;
+/*import com.tonywww.dustandash.platform.client.AimPose;
+import com.tonywww.dustandash.platform.network.PlatformNetwork;
 import com.tonywww.dustandash.platform.recipe.CustomDataIngredient;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
@@ -24,6 +26,7 @@ import net.neoforged.fml.common.Mod;
 *///?}
 //? if neoforge && <26.1 {
 /*import com.tonywww.dustandash.platform.equipment.client.GeoSwordRendering;
+import com.tonywww.dustandash.platform.illumiarm.client.IllumiarmRendering;
 *///?}
 
 /**
@@ -51,8 +54,13 @@ public final class ModEntrypoint {
         *///?}
         if (Platform.isPhysicalClient()) {
             PlatformClient.bind(modBus);
+            PlatformKeys.bind(modBus);
             //? if neoforge && <26.1 {
             /*GeoSwordRendering.bind(modBus);
+            IllumiarmRendering.bind(modBus);
+            *///?}
+            //? if neoforge {
+            /*AimPose.bind(modBus);
             *///?}
         }
         if (Platform.isDevelopment()) {

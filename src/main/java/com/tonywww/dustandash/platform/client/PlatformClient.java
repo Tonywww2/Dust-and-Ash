@@ -13,6 +13,7 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.core.particles.SimpleParticleType;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.FormattedText;
 import net.minecraft.sounds.SoundEvent;
@@ -35,6 +36,7 @@ import net.minecraftforge.client.event.ClientPlayerNetworkEvent;
 import net.minecraftforge.client.event.EntityRenderersEvent;
 import net.minecraftforge.client.event.RegisterClientTooltipComponentFactoriesEvent;
 import net.minecraftforge.client.event.RegisterGuiOverlaysEvent;
+import net.minecraftforge.client.event.RegisterItemDecorationsEvent;
 import net.minecraftforge.client.event.RegisterParticleProvidersEvent;
 import net.minecraftforge.client.event.RenderTooltipEvent;
 import net.minecraftforge.common.MinecraftForge;
@@ -47,6 +49,7 @@ import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.RegisterClientTooltipComponentFactoriesEvent;
+import net.neoforged.neoforge.client.event.RegisterItemDecorationsEvent;
 import net.neoforged.neoforge.client.event.RenderTooltipEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
@@ -81,6 +84,7 @@ public final class PlatformClient {
     private static final List<Overlay> OVERLAYS = new ArrayList<>();
     private static final List<BiConsumer<ItemStack, List<Component>>> TOOLTIPS = new ArrayList<>();
     private static final List<Function<ItemStack, TooltipPart>> TOOLTIP_PARTS = new ArrayList<>();
+    private static final List<ItemMark> ITEM_MARKS = new ArrayList<>();
     private static final List<Runnable> LOGOUT = new ArrayList<>();
     private static final List<ParticleEntry> PARTICLES = new ArrayList<>();
 
@@ -104,6 +108,12 @@ public final class PlatformClient {
     @FunctionalInterface
     public interface OverlayDrawing {
         void draw(Canvas canvas, int screenWidth, int screenHeight);
+    }
+
+    /** Draws on the icon of an item, above it and its count. The icon's upper left corner is at (x, y). */
+    @FunctionalInterface
+    public interface ItemMark {
+        void draw(Canvas canvas, ItemStack stack, int x, int y);
     }
 
     /** Runs once, after registration and before the first world. */
@@ -161,6 +171,11 @@ public final class PlatformClient {
         TOOLTIP_PARTS.add(hook);
     }
 
+    /** Marks items wherever their icon is. It is asked about every item on the screen, so it has to be quick with most of them. */
+    public static void itemMark(ItemMark mark) {
+        ITEM_MARKS.add(mark);
+    }
+
     /** The player leaves a world or server. */
     public static void onLogout(Runnable task) {
         LOGOUT.add(task);
@@ -201,11 +216,14 @@ public final class PlatformClient {
         *///?}
         modBus.addListener((FMLClientSetupEvent event) -> event.enqueueWork(() -> SETUP.forEach(Runnable::run)));
         modBus.addListener((RegisterClientTooltipComponentFactoriesEvent event) -> event.register(PartComponent.class, DrawnPart::new));
+        // Neither tags nor data exist yet that could tell which items will need a mark.
+        modBus.addListener((RegisterItemDecorationsEvent event) -> BuiltInRegistries.ITEM.forEach(item -> event.register(item, PlatformClient::drawMarks)));
         gameBus.addListener((ItemTooltipEvent event) -> TOOLTIPS.forEach(hook -> hook.accept(event.getItemStack(), event.getToolTip())));
         gameBus.addListener((RenderTooltipEvent.GatherComponents event) -> gatherParts(event.getItemStack(), event.getTooltipElements()));
         gameBus.addListener((ClientPlayerNetworkEvent.LoggingOut event) -> LOGOUT.forEach(Runnable::run));
         PlatformView.bind(gameBus);
         Outside.bind(modBus);
+        OutsideAfter.bind(gameBus);
         OutsideIcon.bind(modBus);
         OutsideText.bind(modBus);
         bindRegistration(modBus);
@@ -300,6 +318,16 @@ public final class PlatformClient {
         overlay.drawing().draw(new Canvas(graphics, Minecraft.getInstance().font), width, height);
     }
 
+    /** Returns whether it has changed how the game draws, which it has not. */
+    private static boolean drawMarks(GuiGraphics graphics, Font font, ItemStack stack, int x, int y) {
+        graphics.pose().pushPose();
+        // As far in front of the item as its count.
+        graphics.pose().translate(0F, 0F, 200F);
+        ITEM_MARKS.forEach(mark -> mark.draw(new Canvas(graphics, font), stack, x, y));
+        graphics.pose().popPose();
+        return false;
+    }
+
     private record DrawnPart(TooltipPart part) implements ClientTooltipComponent {
         private DrawnPart(PartComponent component) {
             this(component.part());
@@ -323,6 +351,12 @@ public final class PlatformClient {
     //?} else {
     /*private static void draw(Overlay overlay, GuiGraphicsExtractor graphics, int width, int height) {
         overlay.drawing().draw(new Canvas(graphics, Minecraft.getInstance().font), width, height);
+    }
+
+    /^* Returns whether it has changed how the game draws, which it has not. ^/
+    private static boolean drawMarks(GuiGraphicsExtractor graphics, Font font, ItemStack stack, int x, int y) {
+        ITEM_MARKS.forEach(mark -> mark.draw(new Canvas(graphics, font), stack, x, y));
+        return false;
     }
 
     private record DrawnPart(TooltipPart part) implements ClientTooltipComponent {
