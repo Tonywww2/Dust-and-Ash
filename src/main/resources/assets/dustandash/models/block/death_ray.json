@@ -5,6 +5,7 @@
     "front": "dustandash:block/death_ray_front",
     "back": "dustandash:block/neutron_port_back",
     "side": "dustandash:block/death_ray_side",
+    "top": "dustandash:block/death_ray_top",
     "claw": "dustandash:block/death_ray_claw",
     "crystal": "dustandash:block/death_ray_crystal"
   },
@@ -17,8 +18,8 @@
         "east": {"uv": [3, 0, 13, 16], "texture": "#side", "cullface": "east"},
         "south": {"uv": [0, 0, 16, 16], "texture": "#back", "cullface": "south"},
         "west": {"uv": [3, 0, 13, 16], "texture": "#side", "cullface": "west"},
-        "up": {"uv": [0, 0, 16, 10], "texture": "#side", "cullface": "up"},
-        "down": {"uv": [0, 0, 16, 10], "texture": "#side", "cullface": "down"}
+        "up": {"uv": [0, 0, 16, 10], "texture": "#top", "cullface": "up"},
+        "down": {"uv": [0, 0, 16, 10], "texture": "#top", "cullface": "down"}
       }
     },
     {
@@ -26,10 +27,10 @@
       "to": [5, 5, 6],
       "faces": {
         "north": {"uv": [0, 0, 4, 4], "texture": "#claw", "cullface": "north"},
-        "east": {"uv": [0, 1, 6, 5], "texture": "#claw"},
-        "west": {"uv": [8, 1, 14, 5], "texture": "#claw"},
-        "up": {"uv": [0, 6, 4, 12], "texture": "#claw"},
-        "down": {"uv": [4, 10, 8, 16], "texture": "#claw"}
+        "east": {"uv": [10, 0, 16, 4], "texture": "#claw"},
+        "west": {"uv": [4, 0, 10, 4], "texture": "#claw"},
+        "up": {"uv": [0, 4, 4, 10], "texture": "#claw"},
+        "down": {"uv": [4, 4, 8, 10], "texture": "#claw"}
       }
     },
     {
@@ -37,10 +38,10 @@
       "to": [5, 15, 6],
       "faces": {
         "north": {"uv": [0, 0, 4, 4], "texture": "#claw", "cullface": "north"},
-        "east": {"uv": [0, 1, 6, 5], "texture": "#claw"},
-        "west": {"uv": [8, 1, 14, 5], "texture": "#claw"},
-        "up": {"uv": [0, 6, 4, 12], "texture": "#claw"},
-        "down": {"uv": [4, 10, 8, 16], "texture": "#claw"}
+        "east": {"uv": [10, 0, 16, 4], "texture": "#claw"},
+        "west": {"uv": [4, 0, 10, 4], "texture": "#claw"},
+        "up": {"uv": [0, 4, 4, 10], "texture": "#claw"},
+        "down": {"uv": [4, 4, 8, 10], "texture": "#claw"}
       }
     },
     {
@@ -48,10 +49,10 @@
       "to": [15, 5, 6],
       "faces": {
         "north": {"uv": [0, 0, 4, 4], "texture": "#claw", "cullface": "north"},
-        "east": {"uv": [0, 1, 6, 5], "texture": "#claw"},
-        "west": {"uv": [8, 1, 14, 5], "texture": "#claw"},
-        "up": {"uv": [0, 6, 4, 12], "texture": "#claw"},
-        "down": {"uv": [4, 10, 8, 16], "texture": "#claw"}
+        "east": {"uv": [10, 0, 16, 4], "texture": "#claw"},
+        "west": {"uv": [4, 0, 10, 4], "texture": "#claw"},
+        "up": {"uv": [0, 4, 4, 10], "texture": "#claw"},
+        "down": {"uv": [4, 4, 8, 10], "texture": "#claw"}
       }
     },
     {
@@ -59,21 +60,21 @@
       "to": [15, 15, 6],
       "faces": {
         "north": {"uv": [0, 0, 4, 4], "texture": "#claw", "cullface": "north"},
-        "east": {"uv": [0, 1, 6, 5], "texture": "#claw"},
-        "west": {"uv": [8, 1, 14, 5], "texture": "#claw"},
-        "up": {"uv": [0, 6, 4, 12], "texture": "#claw"},
-        "down": {"uv": [4, 10, 8, 16], "texture": "#claw"}
+        "east": {"uv": [10, 0, 16, 4], "texture": "#claw"},
+        "west": {"uv": [4, 0, 10, 4], "texture": "#claw"},
+        "up": {"uv": [0, 4, 4, 10], "texture": "#claw"},
+        "down": {"uv": [4, 4, 8, 10], "texture": "#claw"}
       }
     },
     {
       "from": [5, 5, 1],
       "to": [11, 11, 6],
       "faces": {
-        "north": {"uv": [1, 1, 7, 7], "texture": "#crystal"},
-        "east": {"uv": [0, 8, 5, 14], "texture": "#crystal"},
-        "west": {"uv": [7, 1, 12, 7], "texture": "#crystal"},
-        "up": {"uv": [7, 0, 13, 5], "texture": "#crystal"},
-        "down": {"uv": [1, 9, 7, 14], "texture": "#crystal"}
+        "north": {"uv": [0, 0, 6, 6], "texture": "#crystal"},
+        "east": {"uv": [11, 0, 16, 6], "texture": "#crystal"},
+        "west": {"uv": [6, 0, 11, 6], "texture": "#crystal"},
+        "up": {"uv": [0, 6, 6, 11], "texture": "#crystal"},
+        "down": {"uv": [6, 6, 12, 11], "texture": "#crystal"}
       }
     }
   ],

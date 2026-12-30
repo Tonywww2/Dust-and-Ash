@@ -223,7 +223,6 @@ public final class PlatformClient {
         gameBus.addListener((ClientPlayerNetworkEvent.LoggingOut event) -> LOGOUT.forEach(Runnable::run));
         PlatformView.bind(gameBus);
         Outside.bind(modBus);
-        OutsideAfter.bind(gameBus);
         OutsideIcon.bind(modBus);
         OutsideText.bind(modBus);
         bindRegistration(modBus);

@@ -102,6 +102,7 @@ sourceSets.main {
 tasks.processResources {
     dependsOn("stonecutterGenerate")
     val props = mapOf(
+        "java_version" to javaVersion,
         "mod_id" to modId,
         "mod_name" to project.property("mod.name"),
         "mod_version" to project.property("mod.version"),
@@ -115,7 +116,7 @@ tasks.processResources {
         "curios_version_range" to project.property("vers.curiosRange"),
     )
     inputs.properties(props)
-    filesMatching("META-INF/neoforge.mods.toml") { expand(props) }
+    filesMatching(listOf("META-INF/neoforge.mods.toml", "$modId.mixins.json")) { expand(props) }
     exclude("META-INF/mods.toml")
     exclude(".cache/**")
     includeEmptyDirs = false

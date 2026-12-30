@@ -69,6 +69,34 @@ public final class Squares {
         return reached;
     }
 
+    /**
+     * Everything that is not more than {@code by} squares away from a square that is there, made of squares that are {@code size} times as
+     * large. The first of them begins {@code by} squares before the first one here.
+     */
+    public static boolean[] enlarged(boolean[] squares, int wide, int by, int size) {
+        int across = (wide + 2 * by) / size;
+        boolean[] enlarged = new boolean[across * across];
+        for (int i = 0; i < squares.length; i++) {
+            if (squares[i]) {
+                for (int row = i / wide / size; row <= (i / wide + 2 * by) / size; row++) {
+                    Arrays.fill(enlarged, row * across + i % wide / size, row * across + (i % wide + 2 * by) / size + 1, true);
+                }
+            }
+        }
+        return enlarged;
+    }
+
+    /** The squares that are there, but have none beside them in one direction. */
+    public static boolean[] edge(boolean[] squares, int wide, int right, int down) {
+        boolean[] edge = squares.clone();
+        for (int i = 0; i < edge.length; i++) {
+            int column = i % wide + right;
+            int row = i / wide + down;
+            edge[i] &= column < 0 || column >= wide || row < 0 || row >= wide || !squares[row * wide + column];
+        }
+        return edge;
+    }
+
     private static boolean isWhole(boolean[] squares, int wide, int west, int east, int row) {
         for (int column = west; column < east; column++) {
             if (!squares[row * wide + column]) {

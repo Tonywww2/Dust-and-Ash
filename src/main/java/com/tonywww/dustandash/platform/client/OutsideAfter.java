@@ -9,15 +9,6 @@ import org.joml.Quaternionf;
 
 import java.util.ArrayList;
 import java.util.List;
-//? if forge {
-import net.minecraftforge.client.event.RenderLevelStageEvent;
-import net.minecraftforge.client.event.ViewportEvent;
-import net.minecraftforge.eventbus.api.IEventBus;
-//?} else {
-/*import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
-import net.neoforged.neoforge.client.event.ViewportEvent;
-*///?}
 //? if <26.1 {
 import com.mojang.blaze3d.vertex.BufferBuilder;
 import com.mojang.blaze3d.vertex.Tesselator;
@@ -48,7 +39,7 @@ import net.minecraft.client.renderer.feature.FeatureRenderDispatcher;
  * The outside with a shader pack. While the level is drawn only shaders of the pack may draw, and to them it is plain black. What is
  * seen through the black is drawn here, once the pack is done with the whole picture.
  */
-final class OutsideAfter {
+public final class OutsideAfter {
     private static final List<Held> HELD = new ArrayList<>();
 
     private OutsideAfter() {
@@ -68,20 +59,10 @@ final class OutsideAfter {
     }
     //?}
 
-    static void bind(IEventBus gameBus) {
-        gameBus.addListener((ViewportEvent.ComputeCameraAngles event) -> {
-            HELD.clear();
-            ShaderPack.level(true);
-        });
-        //? if >=26.1 {
-        /*gameBus.addListener((RenderLevelStageEvent.AfterLevel event) -> levelIsDone());
-        *///?} else {
-        gameBus.addListener((RenderLevelStageEvent event) -> {
-            if (event.getStage() == RenderLevelStageEvent.Stage.AFTER_LEVEL) {
-                levelIsDone();
-            }
-        });
-        //?}
+    /** To be called once in a frame, before anything of the level is drawn. */
+    public static void levelBegins() {
+        HELD.clear();
+        ShaderPack.level(true);
     }
 
     /** To be called for everything black that is drawn in the type {@link Outside#type}. Without a shader pack it does nothing. */
@@ -94,7 +75,8 @@ final class OutsideAfter {
         }
     }
 
-    private static void levelIsDone() {
+    /** To be called before any other mod takes the picture. */
+    public static void levelIsDone() {
         ShaderPack.level(false);
         for (int from = 0, to; from < HELD.size(); from = to) {
             to = from + 1;

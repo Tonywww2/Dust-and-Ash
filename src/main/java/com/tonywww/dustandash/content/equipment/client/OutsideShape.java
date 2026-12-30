@@ -5,6 +5,7 @@ import com.tonywww.dustandash.platform.client.PlatformView;
 import com.tonywww.dustandash.platform.client.WorldShape;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 import java.util.ArrayList;
@@ -49,7 +50,7 @@ record OutsideShape(Vec3 at, Vec3 middle, double out, double up, double block, d
         if (ground != null) {
             shapes.add(ground);
         }
-        if (open > 0 && middle.subtract(eye).dot(PlatformView.look()) > -out) {
+        if (open > 0 && PlatformView.sees(new AABB(middle, middle).inflate(out + 1))) {
             double block = Math.max(0.4, out / 6) * (seen < COARSE ? 1 : seen < COARSE * 2 ? 1.5 : 2.25);
             shapes.add(new OutsideShape(at, middle, out, Math.max(tall + 1.1, 1.9), block, open, eye, time));
         }

@@ -6,6 +6,7 @@ import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.material.FogType;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Quaternionf;
@@ -169,6 +170,15 @@ public final class PlatformView {
         /*return new Vec3(camera().forwardVector());
         *///?} else {
         return new Vec3(camera().getLookVector());
+        //?}
+    }
+
+    /** Whether anything in {@code box} could be on the screen. To be asked while the level is drawn. */
+    public static boolean sees(AABB box) {
+        //? if >=26.1 {
+        /*return camera().getCullFrustum().isVisible(box);
+        *///?} else {
+        return Minecraft.getInstance().levelRenderer.getFrustum().isVisible(box);
         //?}
     }
 

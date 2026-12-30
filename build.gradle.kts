@@ -42,6 +42,7 @@ java {
 
 loom {
     silentMojangMappingsLicense()
+    forge { mixinConfig("$modId.mixins.json") }
     runConfigs.named("server") { programArgs("--nogui") }
     // Runs the game tests in an empty world of its own and stops; the exit code is the number of failed tests.
     runConfigs.register("gameTestServer") {
@@ -166,6 +167,7 @@ tasks.named<ProcessResources>("processResources") {
         "forge_version_range" to project.property("vers.forgeRange"),
         "loader_version_range" to project.property("vers.loaderRange"),
         "curios_version_range" to project.property("vers.curiosRange"),
+        "java_version" to 17,
         "mod_id" to modId,
         "mod_name" to modName,
         "mod_license" to modLicense,
@@ -175,7 +177,7 @@ tasks.named<ProcessResources>("processResources") {
     )
     inputs.properties(replaceProperties)
 
-    filesMatching(listOf("META-INF/mods.toml", "pack.mcmeta")) {
+    filesMatching(listOf("META-INF/mods.toml", "pack.mcmeta", "$modId.mixins.json")) {
         expand(replaceProperties + mapOf("project" to project))
     }
     exclude("META-INF/neoforge.mods.toml")

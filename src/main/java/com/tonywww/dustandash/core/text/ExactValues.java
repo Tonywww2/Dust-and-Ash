@@ -39,6 +39,10 @@ public final class ExactValues {
         return Component.translatable(SYSTEM + "seconds", format(ticks / 20D, 2));
     }
 
+    public static Component minutes(double value) {
+        return highlighted(Component.translatable(SYSTEM + "minutes", format(value, 2)));
+    }
+
     public static Component blocks(double value) {
         return highlighted(Component.translatable(SYSTEM + "blocks", format(value, 2)));
     }

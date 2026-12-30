@@ -13,6 +13,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.SnowLayerBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 
@@ -46,6 +47,9 @@ public final class OutsideField {
     private static final double NEAR_LOOSE = 28;
     private static final double NEAR_RISING = 16;
     private static final double NEAR_PLANTS = 48;
+    /** What covers plants is rougher from here on, and still rougher from there on. */
+    private static final double ROUGH_PLANTS = 10;
+    private static final double ROUGHER_PLANTS = 20;
     /** With more blocks than that around the eye, everything that moves is only seen from closer by. */
     private static final double MANY = 1500;
     /** So many blocks above the ground a plant may be. */
@@ -87,7 +91,7 @@ public final class OutsideField {
     }
 
     /** What stands on a covered block without being in the way of anyone. */
-    private record Plant(BlockState state, double x, double y, double z) {
+    private record Plant(BlockState state, double x, double y, double z, AABB box) {
     }
 
     private static final class Section {
@@ -117,12 +121,9 @@ public final class OutsideField {
             return Math.hypot(x, z);
         }
 
-        /** Whether all of it is behind the eye. */
-        private boolean isBehind(Vec3 eye, Vec3 look) {
-            double x = (look.x() > 0 ? west + WIDE + 1 : west - 1) - eye.x();
-            double y = (look.y() > 0 ? up + 4 : down - 1) - eye.y();
-            double z = (look.z() > 0 ? north + WIDE + 1 : north - 1) - eye.z();
-            return x * look.x() + y * look.y() + z * look.z() < 0;
+        /** Whether anything of it could be on the screen, with all that goes up from it. */
+        private boolean isInView() {
+            return PlatformView.sees(new AABB(west - 1, down - 1, north - 1, west + WIDE + 1, up + 6, north + WIDE + 1));
         }
     }
 
@@ -394,7 +395,7 @@ public final class OutsideField {
                 return;
             }
             Vec3 aside = BlockTextures.aside(state, level, pos);
-            section.plants.add(new Plant(state, pos.getX() + aside.x(), pos.getY() + aside.y(), pos.getZ() + aside.z()));
+            section.plants.add(new Plant(state, pos.getX() + aside.x(), pos.getY() + aside.y(), pos.getZ() + aside.z(), new AABB(pos).inflate(0.5)));
             section.up = Math.max(section.up, pos.getY() + 1);
         }
     }
@@ -443,7 +444,7 @@ public final class OutsideField {
                     putTogether(section);
                 }
                 double away = section.away(eye);
-                if (away < FAR && !section.isBehind(eye, look)) {
+                if (away < FAR && section.isInView()) {
                     draw(pieces, section, away);
                 }
             }
@@ -472,7 +473,11 @@ public final class OutsideField {
             }
             if (away < NEAR_PLANTS * detail) {
                 for (Plant plant : section.plants) {
-                    pieces.plant(BlockTextures.outline(plant.state), plant.x, plant.y, plant.z);
+                    if (PlatformView.sees(plant.box)) {
+                        double far = plant.box.getCenter().distanceTo(eye);
+                        int rough = far < ROUGH_PLANTS ? 0 : far < ROUGHER_PLANTS ? 1 : 2;
+                        pieces.plant(BlockTextures.outline(plant.state, rough), plant.x, plant.y, plant.z);
+                    }
                 }
             }
         }

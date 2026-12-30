@@ -126,7 +126,10 @@ public final class RecipeViews {
             drawPlan(kind, canvas, 7 + (kind - 1) * FRAME_STEP, 75);
         }
         drawStructure(recipe.level(), canvas);
-        Icons.centered(canvas, Component.literal("×2"), 158, 87, Icons.GREEN);
+        // The beacon doubles the result.
+        canvas.text(Component.literal("×2"), 99, 10, Icons.GREEN);
+        Icons.left(canvas, 114, 14, 45, Icons.GREEN);
+        canvas.fill(157, 15, 159, 96, Icons.GREEN);
         // From the beacon's slot to its place.
         for (int x = 132; x < 148; x += 4) {
             canvas.fill(x, 107, x + 2, 108, Icons.GREY);

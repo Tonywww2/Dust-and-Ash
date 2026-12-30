@@ -43,6 +43,10 @@ public final class ShapeRendering {
     }
 
     private static void draw(WorldShape shape, PoseStack poseStack, SubmitNodeCollector collector, int light) {
+        // With a shader pack the level is drawn once more as the sun sees it. Holes cast no shadows.
+        if (showsOutside(shape.mode()) && ShaderPack.drawsShadows()) {
+            return;
+        }
         OutsideAfter.Drawing drawing = (pose, consumer) -> shape.draw(new PoseVertices(pose, consumer, light));
         collector.submitCustomGeometry(poseStack, renderType(shape.mode()), drawing::draw);
         if (showsOutside(shape.mode())) {
@@ -66,6 +70,10 @@ public final class ShapeRendering {
     }
 
     private static void draw(WorldShape shape, PoseStack poseStack, MultiBufferSource buffers, int light) {
+        // With a shader pack the level is drawn once more as the sun sees it. Holes cast no shadows.
+        if (showsOutside(shape.mode()) && ShaderPack.drawsShadows()) {
+            return;
+        }
         OutsideAfter.Drawing drawing = (pose, consumer) -> shape.draw(new PoseVertices(pose, consumer, light));
         drawing.draw(poseStack.last(), buffers.getBuffer(renderType(shape.mode())));
         if (showsOutside(shape.mode())) {

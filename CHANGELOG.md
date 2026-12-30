@@ -1,3 +1,17 @@
+# Dust and Ash 0.4.1
+
+Changed on all versions:
+
+- The JEI page of the Integrated Block shows the ×2 of the beacon next to the result, with an arrow from the beacon to it.
+
+Fixed on all versions:
+
+- With a shader pack and a mod that generates frames, such as GGTU, the Outside was plain black in the frames it generated.
+- With a shader pack and a mod that culls what is hidden, such as SketchRender, the Outside was plain black on the ground and around creatures.
+- With a shader pack, the Outside slowed the game down on ground full of grass and flowers. Now it takes only a small part of that time. What covers the plants is a little rougher, above all from farther away, and the Outside casts no shadow.
+
+Available for Minecraft 1.20.1 Forge and Minecraft 1.21.1, 26.1.2 and 26.4.1 NeoForge.
+
 # Dust and Ash 0.4.0
 
 New on all versions:
