@@ -1,3 +1,13 @@
+# Dust and Ash 0.4.2
+
+Changed on all versions:
+
+- The Neutron Port, the Neutron Guide, the Crystal Bend, the three Neutron Containers, the Bombardment Chamber and the Death Ray have descriptions. They say what the block does, with Alt how to use it, and with Shift the exact numbers.
+- New textures for these eight blocks. Where neutrons go in and where they come out looks alike on all of them.
+- The Neutron Guide has raised edges.
+
+Available for Minecraft 1.20.1 Forge and Minecraft 1.21.1, 26.1.2 and 26.4.1 NeoForge.
+
 # Dust and Ash 0.4.1
 
 Changed on all versions:
